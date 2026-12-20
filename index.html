@@ -552,12 +552,12 @@ async function idbGet(k){try{const db=await idb();return await new Promise(r=>{c
 async function idbPut(k,v){try{const db=await idb();await new Promise(r=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
 async function idbDel(k){try{const db=await idb();await new Promise(r=>{const t=db.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=r;t.onerror=r})}catch(e){}}
 function bookTab(){
- view.innerHTML=`<style>.bk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.bk button,.bk label{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;cursor:pointer}.bk .pri{background:var(--sf);color:#fff}
+ view.innerHTML=`<style>.bk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.bk button,.bk label,.bk a{text-decoration:none;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;cursor:pointer}.bk .pri{background:var(--sf);color:#fff}
  #pages{display:grid;gap:12px;overflow-x:auto}#pages canvas{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}</style>
  <div class="panel"><h2 style="font-size:26px">పుస్తకం</h2>
  <p class="small" id="bkmsg">Open your త్రికాల సంధ్యావందనము PDF here. It stays saved in this browser, so next time it opens straight away.</p>
  <div class="bk"><label class="pri" for="bkfile">Choose PDF</label><input id="bkfile" type="file" accept="application/pdf" style="position:absolute;opacity:0;width:1px;height:1px">
- <button id="bkout">− Zoom</button><button id="bkin">+ Zoom</button><button id="bkfit">Fit width</button><button id="bksplit">Split into book pages</button><button id="bkdel" style="display:none">Remove</button></div>
+ <a id="bkdl" href="book.pdf" download="Thrikala-Sandhyavandanam.pdf">Download PDF</a><button id="bkout">− Zoom</button><button id="bkin">+ Zoom</button><button id="bkfit">Fit width</button><button id="bksplit">Split into book pages</button><button id="bkdel" style="display:none">Remove</button></div>
  <div id="pages"></div></div>`;
  const $i=id=>document.getElementById(id);
  $i('bkfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();await idbPut('book',buf);openPdf(buf.slice(0))};
