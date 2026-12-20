@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8731a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="సంధ్యావందనం">
+<title>Sandhyavandanam actions</title>
+<meta name="claude:search" content="A Telugu sankalpam generator and panchangam that works out samvatsara, ayana, ritu, masa, paksha, tithi, vara, nakshatra, yoga and karana for a chosen place and time and fills them into the sankalpam text. Also a visual, step-by-step guide to the hand actions and body touches in Yajurveda Sandhyavandanam: achamanam with the 24 Kesava names, pranayama with a breath timer, karanyasa and anganyasa, Gayatri japa finger counting, arghya and abhivadana. Each step shows the Telugu mantra and highlights where to touch on a drawn figure or hand diagram. Works like an illustrated ritual manual or flashcard stepper.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@500;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1d120b);--card:light-dark(#ffffff,#2a1a10);--ink:light-dark(#2b1608,#f7e9d6);--mut:light-dark(#7a5a40,#c8ab8c);--sf:light-dark(#e8731a,#f08a35);--red:light-dark(#b3261e,#ff6b5e);--cu:light-dark(#9a5b2e,#d39361);--skin:light-dark(#f1c9a0,#c9946a);--line:light-dark(#e9d6bd,#4a3020);--hl:light-dark(#d81b60,#ff5c93);--ol:light-dark(#b9805a,#6e452a);--palm:light-dark(#f8dcc0,#d9a57d);--skinL:light-dark(#fbe0c4,#dcaa82);--skinD:light-dark(#dca275,#a06a44);--cloth:light-dark(#fbf7ee,#e9e1cf);--clothD:light-dark(#e6dcc6,#bfb59f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sf);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0}
+nav .short{display:none}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:6px 0 14px;opacity:.95;max-width:70ch}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;border:0;background:rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:12px 12px 0 0;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+</style>
+<header><div class="wrap">
+<h1>సంధ్యావందనం — సంకల్పం, క్రియలు</h1>
+<p>Today's sankalpam worked out from the Telugu panchangam for your place, plus step-by-step pictures of every action in your book (త్రికాల సంధ్యావందనము, pp. 16–49).</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+
+<style>
+main{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;position:sticky;top:10px}
+@media(max-width:820px){.stage{position:static}}
+.stage svg{width:100%;height:auto;display:block;max-height:62vh}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.count{color:var(--mut);font-size:14px}
+.mantra{font-family:"Anek Telugu",sans-serif;font-size:clamp(22px,3vw,28px);font-weight:700;color:var(--red);margin:4px 0 10px;line-height:1.25}
+.act{font-size:18px;font-weight:600;margin:0 0 6px}
+.te{color:var(--mut);margin:0 0 10px}
+.note{border-left:4px solid var(--sf);padding:6px 10px;background:light-dark(#fff1de,#3a2414);border-radius:0 8px 8px 0;font-size:15px;margin:10px 0 0}
+.ctl{display:flex;gap:10px;margin:14px 0}
+.ctl button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:600}
+.ctl button.pri{background:var(--sf);color:#fff}
+ol.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-height:330px;overflow:auto}
+ol.steps button{width:100%;text-align:start;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:10px;min-height:44px;display:flex;gap:10px}
+ol.steps button b{color:var(--mut);width:1.6em;flex:none}
+ol.steps button[aria-current=true]{background:light-dark(#ffe3c4,#4a2c16)}
+.pulse{animation:pl 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.6);opacity:.25}}
+.spin{animation:sp 2.4s linear infinite;transform-origin:160px 85px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lbl{font:600 12px "Noto Sans Telugu",sans-serif;fill:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+</style>
+<main><div class="wrap">
+<section id="view"></section>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px}
+@media(max-width:700px){
+ header{padding:calc(12px + env(safe-area-inset-top)) 0 12px}header h1{font-size:23px}header p{display:none}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:2px;overflow:visible;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+ nav button{flex:1 1 0;border-radius:10px;background:transparent;color:var(--mut);font-size:12.5px;padding:6px 2px;line-height:1.25;min-height:50px;white-space:normal}
+ nav button[aria-selected=true]{background:light-dark(#ffe3c4,#4a2c16);color:var(--ink)}
+ nav .full{display:none}nav .short{display:inline}
+ main{padding:14px 0 30px}.wrap{padding:0 12px}
+ .ctl{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin:8px 0;z-index:5}
+ ol.steps{max-height:none}
+ .panel{padding:14px;border-radius:14px}.stage{padding:6px;border-radius:14px}
+ .stage svg{max-height:52vh}
+ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .sk>.panel:last-child{order:-1}
+ .swipe{display:block!important}
+}
+.swipe{display:none;text-align:center;font-size:12px;color:var(--mut);margin-top:2px}
+</style>
+<footer><div class="wrap">
+The 24 Gayatri mudras and 8 closing mudras are already drawn in your book (pp. 37, 38 and 40), so they are not repeated here. Where the book leaves out a detail, such as which fingers close the nostrils, this guide shows the common practice and says so. For anything regional, follow your family or guru's tradition.
+</div></footer>
+
+<script>
+{
+const rad=d=>d*Math.PI/180, f1=n=>(+n).toFixed(1);
+/* ---------- hand model (local coords: wrist at 0,0, fingers up, back of RIGHT hand as someone facing you sees it: thumb on the left) ---------- */
+const F={t:{b:[-18,-10],a:-32,L:31,w:10.5},i:{b:[-14,-36],a:-4,L:32,w:9.5},m:{b:[-4.5,-37],a:0,L:36,w:10},r:{b:[5,-36],a:3,L:33,w:9.5},l:{b:[14,-34],a:7,L:26,w:8.5}};
+const TOUCH={i:[-15,13],m:[-12,14],r:[-10,13],l:[-8,11]};
+function geom(p){
+ const ext=p.ext||'',S={},tip={};
+ for(const k of 'imrl'){
+  const f=F[k];let a=p.a&&p.a[k]!=null?p.a[k]:f.a,L=p.L&&p.L[k]!=null?p.L[k]:f.L,e=ext.includes(k);
+  if(p.touch===k){[a,L]=TOUCH[k];e=true}
+  if(p.pinch){const P=[{i:-6,m:-3,r:0,l:3}[k],{i:-60,m:-64,r:-62,l:-58}[k]];S[k]={x1:f.b[0],y1:f.b[1],x2:P[0],y2:P[1],w:f.w,e:true};tip[k]=[P[0],P[1]-4];continue}
+  if(!e){L=6;a=f.a}
+  const x2=f.b[0]+L*Math.sin(rad(a)),y2=f.b[1]-L*Math.cos(rad(a));
+  S[k]={x1:f.b[0],y1:f.b[1],x2,y2,w:f.w,e};
+  tip[k]=[x2+f.w/2*Math.sin(rad(a)),y2-f.w/2*Math.cos(rad(a))];
+ }
+ const t=F.t;let tx,ty,te=ext.includes('t')||!!p.touch||!!p.pinch;
+ if(p.touch){tx=S[p.touch].x2;ty=S[p.touch].y2}
+ else if(p.pinch){tx=-9;ty=-56}
+ else if(p.tuck){tx=p.tuck[0];ty=p.tuck[1];te=true}
+ else if(te){const a=p.a&&p.a.t!=null?p.a.t:t.a,L=p.L&&p.L.t!=null?p.L.t:t.L;tx=t.b[0]+L*Math.sin(rad(a));ty=t.b[1]-L*Math.cos(rad(a))}
+ else{tx=-9;ty=-22}
+ S.t={x1:t.b[0],y1:t.b[1],x2:tx,y2:ty,w:t.w,e:te};
+ const d=Math.hypot(tx-t.b[0],ty-t.b[1])||1;tip.t=[tx+(tx-t.b[0])/d*t.w/2,ty+(ty-t.b[1])/d*t.w/2];
+ tip.p=[-3,-68];
+ return{S,tip};
+}
+const PALM='M-13 12 L-13 0 Q-23 -4 -22 -22 L-21 -35 Q-20 -42 -12 -42 L14 -40 Q21 -39 21 -32 L20 -14 Q19 -2 12 0 L13 12 Z';
+const DEFS=`<defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--skinL)"/><stop offset="1" style="stop-color:var(--skinD)"/></linearGradient>
+<radialGradient id="gH" cx=".42" cy=".36" r=".72"><stop offset="0" style="stop-color:var(--skinL)"/><stop offset="1" style="stop-color:var(--skinD)"/></radialGradient>
+<linearGradient id="gT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--skinD)"/><stop offset=".35" style="stop-color:var(--skinL)"/><stop offset=".7" style="stop-color:var(--skin)"/><stop offset="1" style="stop-color:var(--skinD)"/></linearGradient>
+<linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa6"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cloth)"/><stop offset="1" style="stop-color:var(--clothD)"/></linearGradient>
+<marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sf)"/></marker></defs>`;
+function seg(s,hl,palm){
+ const dx=s.x2-s.x1,dy=s.y2-s.y1,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,nx=-uy,ny=ux,wb=s.w/2+.3,wt=s.w*.42;
+ const B1=[s.x1+nx*wb,s.y1+ny*wb],B2=[s.x1-nx*wb,s.y1-ny*wb],T1=[s.x2+nx*wt,s.y2+ny*wt],T2=[s.x2-nx*wt,s.y2-ny*wt],k=wt*1.45;
+ const p=`M${f1(B1[0])} ${f1(B1[1])} L${f1(T1[0])} ${f1(T1[1])} C${f1(T1[0]+ux*k)} ${f1(T1[1]+uy*k)} ${f1(T2[0]+ux*k)} ${f1(T2[1]+uy*k)} ${f1(T2[0])} ${f1(T2[1])} L${f1(B2[0])} ${f1(B2[1])} C${f1(B2[0]-ux*wb)} ${f1(B2[1]-uy*wb)} ${f1(B1[0]-ux*wb)} ${f1(B1[1]-uy*wb)} ${f1(B1[0])} ${f1(B1[1])}Z`;
+ let o=`<path d="${p}" fill="${hl?'url(#gP)':palm?'var(--palm)':'url(#gS)'}" stroke="var(--ol)" stroke-width="1.1" stroke-linejoin="round"/>`;
+ if(s.e&&!palm&&d>12){const cx=s.x2-ux*1.2,cy=s.y2-uy*1.2;o+=`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(s.w*.25)}" ry="${f1(s.w*.36)}" transform="rotate(${f1(Math.atan2(dy,dx)*180/Math.PI+90)} ${f1(cx)} ${f1(cy)})" fill="light-dark(#fcebdc,#ecc9a8)" stroke="var(--ol)" stroke-width=".5" opacity=".95"/>`}
+ if(s.e&&d>12)for(const j of[.42,.74]){const cx=s.x1+dx*j,cy=s.y1+dy*j,ww=s.w*(.5-.08*j)*.75;o+=`<path d="M${f1(cx-nx*ww)} ${f1(cy-ny*ww)} Q${f1(cx+ux*1.6)} ${f1(cy+uy*1.6)} ${f1(cx+nx*ww)} ${f1(cy+ny*ww)}" stroke="var(--ol)" fill="none" stroke-width=".7" opacity=".55"/>`}
+ if(!s.e)o+=`<path d="M${f1(s.x2-nx*3.5)} ${f1(s.y2-ny*3.5)} Q${f1(s.x2+ux*3)} ${f1(s.y2+uy*3)} ${f1(s.x2+nx*3.5)} ${f1(s.y2+ny*3.5)}" stroke="var(--ol)" fill="none" stroke-width=".9"/>`;
+ if(!palm&&d>12)o+=`<line x1="${f1(s.x1+nx*wb*.45)}" y1="${f1(s.y1+ny*wb*.45)}" x2="${f1(s.x2+nx*wt*.45-ux*3)}" y2="${f1(s.y2+ny*wt*.45-uy*3)}" stroke="#fff" stroke-width="1.2" opacity=".25" stroke-linecap="round"/>`;
+ return o;
+}
+function handG(p,hl){
+ const g=geom(p),S=g.S,palm=p.view==='palm';hl=hl||'';let o='';
+ if(!S.t.e)o+=seg(S.t,hl.includes('t'),palm);
+ o+=`<path d="${PALM}" fill="${hl.includes('P')?'url(#gP)':palm?'var(--palm)':'url(#gS)'}" stroke="var(--ol)" stroke-width="1.2"/>`;
+ if(palm)o+=`<path d="M-18 -26 Q-2 -16 17 -28 M-17 -15 Q0 -8 15 -18 M-9 -2 Q-13 -20 -4 -36" stroke="var(--ol)" fill="none" stroke-width=".9" opacity=".7"/>`;
+ else o+=`<path d="M-10 -12 l3 -22 M0 -10 l0 -24 M9 -12 l-2 -22" stroke="var(--ol)" stroke-width=".7" opacity=".3"/><g fill="none" stroke="var(--ol)" stroke-width=".8" opacity=".5"><path d="M-17 -38 q3 -3 6 0"/><path d="M-7.5 -39 q3 -3 6 0"/><path d="M2 -38 q3 -3 6 0"/><path d="M11 -36 q3 -3 6 0"/></g><path d="M-8 6 Q0 9 8 6" stroke="var(--ol)" fill="none" stroke-width=".7" opacity=".5"/>`;
+ for(const k of 'lrmi')o+=seg(S[k],hl.includes(k),palm);
+ if(S.t.e)o+=seg(S.t,hl.includes('t'),palm);
+ if(p.extra)o+=p.extra;
+ return{o,g};
+}
+/* place a hand: h={side,pose,anchor,at,rot,s,hl,mx} */
+function place(h){
+ const s=h.s||.8,mx=h.mx!=null?h.mx:(h.side==='L'?-1:1),{o,g}=handG(h.pose||{},h.hl);
+ let A,rot=h.rot;
+ if(Array.isArray(h.anchor))A=h.anchor;
+ else if(h.anchor.startsWith('mid')){const [p,q]=h.anchor.slice(4).split(',');A=[(g.tip[p][0]+g.tip[q][0])/2,(g.tip[p][1]+g.tip[q][1])/2];if(rot==='auto'){const vx=(g.tip[q][0]-g.tip[p][0])*mx,vy=g.tip[q][1]-g.tip[p][1];rot=-Math.atan2(vy,vx)*180/Math.PI}}
+ else A=g.tip[h.anchor];
+ const th=rad(rot),T=(x,y)=>{const ax=x*mx*s,ay=y*s;return[ax*Math.cos(th)-ay*Math.sin(th),ax*Math.sin(th)+ay*Math.cos(th)]};
+ const r=T(A[0],A[1]),W=[h.at[0]-r[0],h.at[1]-r[1]];
+ const world=(x,y)=>{const q=T(x,y);return[W[0]+q[0],W[1]+q[1]]};
+ return{svg:`<g transform="translate(${f1(W[0])} ${f1(W[1])}) rotate(${f1(rot)}) scale(${mx*s} ${s})">${o}</g>`,wrist:world(0,10),world,g};
+}
+/* two-link arm */
+function arm(S,W,side){
+ const up=74,fo=68,dx=W[0]-S[0],dy=W[1]-S[1],D=Math.min(Math.hypot(dx,dy),up+fo-1),b=Math.atan2(dy,dx);
+ const al=Math.acos(Math.max(-1,Math.min(1,(up*up+D*D-fo*fo)/(2*up*D||1))));
+ const c=[b+al,b-al].map(q=>[S[0]+up*Math.cos(q),S[1]+up*Math.sin(q)]);
+ const sc=e=>(side==='R'?-e[0]:e[0])+e[1]*.7,E=sc(c[0])>sc(c[1])?c[0]:c[1];
+ const ln=(p,q,w,c,o)=>`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${o?` opacity="${o}"`:''}/>`;
+ const off=(p,q,k)=>{const L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/L*k,ny=(q[0]-p[0])/L*k;return[[p[0]+nx,p[1]+ny],[q[0]+nx,q[1]+ny]]};
+ const [s1,e1]=off(S,E,-4),[e2,w2]=off(E,W,-3),[s3,e3]=off(S,E,5),[e4,w4]=off(E,W,4);
+ return ln(S,E,22,'var(--ol)')+ln(E,W,17,'var(--ol)')+ln(S,E,19.5,'var(--skin)')+ln(E,W,14.5,'var(--skin)')
+  +ln(s3,e3,6,'var(--skinD)',.55)+ln(e4,w4,4.5,'var(--skinD)',.55)+ln(s1,e1,4,'var(--skinL)',.8)+ln(e2,w2,3,'var(--skinL)',.8)
+  +`<circle cx="${f1(E[0])}" cy="${f1(E[1])}" r="3" fill="var(--skinD)" opacity=".35"/>`;
+}
+const SH={R:[112,170],L:[208,170]};
+const REST={R:{side:'R',pose:{ext:'imrl',a:{i:-2,m:0,r:3,l:6}},anchor:'m',at:[70,364],rot:172},L:{side:'L',pose:{ext:'imrl',a:{i:-2,m:0,r:3,l:6}},anchor:'m',at:[250,364],rot:-172}};
+
+const drops=(x,y)=>[-7,0,7].map((d,i)=>`<path d="M${x+d} ${y-10+(i%2)*5} q-3.2 6 0 8.5 q3.2 -2.5 0 -8.5z" fill="#2f97dc"/>`).join('');
+const arrow=d=>`<path d="${d}" stroke="var(--sf)" stroke-width="2.6" fill="none" marker-end="url(#ar)"/>`;
+const circleHead=`<path d="M100 85 A60 60 0 1 1 112 121" stroke="var(--sf)" stroke-width="2.6" fill="none" stroke-dasharray="6 5" marker-end="url(#ar)"/>`;
+const ring=k=>{const [x,y]=P[k];return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--hl)" stroke-width="2.2" class="pulse"/>`};
+const sparks=(x,y)=>`<g stroke="var(--sf)" stroke-width="2.5" stroke-linecap="round">${[-50,-20,10,40].map(a=>`<line x1="${f1(x+Math.sin(rad(a))*10)}" y1="${f1(y-Math.cos(rad(a))*10)}" x2="${f1(x+Math.sin(rad(a))*18)}" y2="${f1(y-Math.cos(rad(a))*18)}"/>`).join('')}</g>`;
+
+const P={crown:[160,43],shikha:[174,40],brow:[160,72],eyeR:[145,81],eyeL:[175,81],earR:[116,88],earL:[204,88],nosR:[150,100],nosL:[170,100],mouth:[160,112],lipU:[160,109],lipD:[160,115],chin:[160,127],shR:[112,170],shL:[208,170],armR:[90,214],armL:[230,214],heart:[168,200],navel:[160,262],palmL:[196,262],feetR:[206,334],feetL:[114,340]};
+
+function figure(d){
+ d=d||{};
+ const hands={R:d.R||REST.R,L:d.L||REST.L};
+ let arms='',hs='';
+ for(const sd of['L','R']){const h=place(hands[sd]);arms+=arm(SH[sd],h.wrist,sd);hs+=h.svg}
+ const vb=d.z==='face'?'70 6 180 236':d.z==='chest'?'60 110 200 262':'0 0 320 420';
+ return `<svg viewBox="${vb}" role="img" aria-label="figure showing the action">${DEFS}
+ <ellipse cx="160" cy="396" rx="150" ry="14" fill="#000" opacity=".07"/>
+ <path d="M64 372 Q118 386 196 350" stroke="var(--ol)" stroke-width="27" fill="none" stroke-linecap="round"/><path d="M64 372 Q118 386 196 350" stroke="url(#gS)" stroke-width="24" fill="none" stroke-linecap="round"/>
+ <path d="M256 372 Q202 388 124 356" stroke="var(--ol)" stroke-width="27" fill="none" stroke-linecap="round"/><path d="M256 372 Q202 388 124 356" stroke="var(--skin)" stroke-width="24" fill="none" stroke-linecap="round"/>
+ <path d="M112 300 Q160 318 208 300 L262 336 Q300 352 286 376 Q270 390 236 372 Q200 352 160 352 Q120 352 84 372 Q50 390 34 376 Q20 352 58 336 Z" fill="url(#gC)" stroke="var(--ol)"/>
+ <path d="M126 316 Q120 340 96 356 M194 316 Q200 340 224 356 M160 322 Q158 336 160 350 M140 320 Q136 338 126 350 M180 320 Q184 338 194 350" stroke="var(--ol)" fill="none" stroke-width=".8" opacity=".45"/>
+ <g><path d="M232 330 Q214 316 194 326 Q182 334 190 344 Q200 352 224 346 Q238 342 232 330Z" fill="url(#gS)" stroke="var(--ol)"/><path d="M194 330 q-4 2 -5 6 M192 336 q-3 2 -3 5 M196 342 q-2 2 -1 4" stroke="var(--ol)" fill="none" stroke-width=".8"/><path d="M204 334 Q214 330 224 336" stroke="var(--red)" stroke-width="1" fill="none" opacity=".35"/></g>
+ <g><path d="M88 336 Q106 322 126 332 Q138 340 130 350 Q120 358 96 352 Q82 348 88 336Z" fill="url(#gS)" stroke="var(--ol)"/><path d="M126 336 q4 2 5 6 M128 342 q3 2 3 5 M124 348 q2 2 1 4" stroke="var(--ol)" fill="none" stroke-width=".8"/></g>
+ <path d="M108 166 Q160 150 212 166 Q216 230 204 304 Q160 316 116 304 Q104 230 108 166Z" fill="url(#gT)" stroke="var(--ol)"/>
+ <path d="M126 176 Q142 182 156 176 M164 176 Q178 182 194 176" stroke="var(--ol)" fill="none" stroke-width="1" opacity=".55"/>
+ <path d="M130 214 Q144 226 158 214 M162 214 Q176 226 190 214" stroke="var(--ol)" fill="none" stroke-width="1.1" opacity=".55"/>
+ <path d="M160 226 L160 286 M140 246 Q160 252 180 246 M142 270 Q160 276 178 270" stroke="var(--ol)" fill="none" stroke-width=".8" opacity=".25"/>
+ <ellipse cx="160" cy="262" rx="2.2" ry="3" fill="var(--ol)" opacity=".8"/>
+ <path d="M118 168 Q150 230 198 304" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M118 168 Q150 230 198 304" stroke="light-dark(#d9ccb2,#aaa)" stroke-width=".7" fill="none"/>
+ <path d="M114 298 Q160 314 206 298 L208 314 Q160 330 112 314Z" fill="url(#gC)" stroke="var(--ol)"/><path d="M130 308 q4 8 0 16 M190 308 q-4 8 0 16" stroke="var(--ol)" fill="none" stroke-width=".7" opacity=".5"/>
+ <path d="M148 116 L148 156 Q160 164 172 156 L172 116Z" fill="url(#gS)" stroke="var(--ol)" stroke-width=".8"/><path d="M150 140 Q160 150 170 140" stroke="var(--skinD)" fill="none" opacity=".6"/>
+ <ellipse cx="117" cy="88" rx="7.5" ry="12.5" fill="url(#gS)" stroke="var(--ol)"/><ellipse cx="203" cy="88" rx="7.5" ry="12.5" fill="url(#gS)" stroke="var(--ol)"/>
+ <path d="M118 82 q-4 6 0 12 M202 82 q4 6 0 12" stroke="var(--ol)" fill="none" stroke-width=".9"/>
+ <path d="M118 70 Q118 120 160 128 Q202 120 202 70 Q200 40 160 42 Q120 40 118 70Z" fill="url(#gH)" stroke="var(--ol)"/>
+ <path d="M119 74 Q160 22 201 74 Q194 50 160 46 Q126 50 119 74z" fill="#24130a"/><path d="M130 58 q14 -10 30 -12 M190 58 q-14 -10 -30 -12" stroke="#4a2a18" fill="none" stroke-width="1"/>
+ <path d="M172 44 q12 -12 3 -26" stroke="#24130a" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M154 54 v12 M160 52 v14 M166 54 v12" stroke="#fff" stroke-width="2"/><circle cx="160" cy="69" r="2.6" fill="var(--red)"/>
+ <path d="M135 73 q10 -5 19 0 M166 73 q10 -5 19 0" stroke="#24130a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="145" cy="81" rx="5.5" ry="3.4" fill="#fff"/><ellipse cx="175" cy="81" rx="5.5" ry="3.4" fill="#fff"/><circle cx="145" cy="81" r="2.5" fill="#3b2214"/><circle cx="175" cy="81" r="2.5" fill="#3b2214"/><circle cx="144" cy="80" r=".8" fill="#fff"/><circle cx="174" cy="80" r=".8" fill="#fff"/>
+ <path d="M139 79 q6 -4 12 0 M169 79 q6 -4 12 0" stroke="#3b2214" fill="none" stroke-width="1.1"/>
+ <path d="M160 82 Q157 94 150 99 Q160 106 170 99 Q163 94 160 82" fill="var(--skinD)" opacity=".75"/><path d="M158 84 Q156 92 153 96" stroke="var(--skinL)" fill="none" stroke-width="1.2"/>
+ <ellipse cx="155" cy="100" rx="2.6" ry="1.6" fill="#5a2c18"/><ellipse cx="165" cy="100" rx="2.6" ry="1.6" fill="#5a2c18"/>
+ <path d="M151 110 q4.5 -3.5 9 -1 q4.5 -2.5 9 1 q-9 2.5 -18 0z" fill="#b85a44"/><path d="M152 111 q8 6 16 0z" fill="#9c4334"/><path d="M150 120 Q160 124 170 120" stroke="var(--skinD)" fill="none" opacity=".5"/>
+ <path d="M128 98 q4 6 10 6 M192 98 q-4 6 -10 6" stroke="var(--skinD)" fill="none" opacity=".35"/>
+ ${d.z==='face'?'<text x="76" y="16" class="lbl" style="font-size:7.5px">its Right · కుడి</text><text x="244" y="16" text-anchor="end" class="lbl" style="font-size:7.5px">ఎడమ · its Left</text>':d.z==='chest'?'':'<text x="20" y="22" class="lbl">its Right · కుడి</text><text x="300" y="22" text-anchor="end" class="lbl">ఎడమ · its Left</text>'}
+ ${d.z?'':'<text x="160" y="412" text-anchor="middle" class="lbl">The figure faces you, so its right hand is on your left</text>'}
+ ${arms}${hs}${(d.ring||[]).map(ring).join('')}${d.ov||''}
+ </svg>`;
+}
+
+/* close-up of the right palm in gokarna, as you see your own palm */
+function gokarna(){
+ const pose={view:'palm',ext:'mrl',a:{m:-3,r:2,l:7},tuck:[-5,-31],
+  extra:`<path d="M-14 -37 Q-17 -52 -8 -51 Q-1 -49 -4 -35" stroke="var(--ol)" stroke-width="11.5" fill="none" stroke-linecap="round"/><path d="M-14 -37 Q-17 -52 -8 -51 Q-1 -49 -4 -35" stroke="var(--skin)" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="5" cy="-17" rx="10" ry="7" fill="#2f97dc" opacity=".75"/>`};
+ const h=place({mx:-1,s:2.7,pose,anchor:[0,10],at:[210,262],rot:0,hl:'t'});
+ const w=h.world,th=w(-12,-24),ix=w(-9,-52),fg=w(5,-74),wt=w(5,-17);
+ const lab=(p,x,y,t1,t2,anc)=>`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${x}" y2="${y}" stroke="var(--mut)" stroke-width="1"/><text x="${x+(anc==='end'?-4:4)}" y="${y-2}" class="lbl" text-anchor="${anc||'start'}" style="font-size:13px">${t1}</text><text x="${x+(anc==='end'?-4:4)}" y="${y+13}" class="lbl" text-anchor="${anc||'start'}">${t2}</text>`;
+ return `<svg viewBox="-34 0 488 290" role="img" aria-label="right hand in gokarna shape, palm up">${DEFS}
+ <text x="210" y="18" text-anchor="middle" class="lbl" style="font-size:14px">మీ కుడి అరచేయి — మీకు కనిపించేలా (your RIGHT palm, as you see it)</text>
+ ${h.svg}
+ ${lab(th,306,196,'బొటనవేలు (పింక్)','thumb folded into palm')}
+ ${lab(ix,306,96,'చూపుడువేలు వంచి','index bent over thumb')}
+ ${lab(fg,100,56,'మూడు వేళ్లు కలిపి','3 fingers straight','end')}
+ ${lab(wt,100,200,'నీరు ఇక్కడ','water sits here','end')}
+ </svg>`;
+}
+
+function sipSide(){
+ return `<svg viewBox="0 0 340 250" role="img" aria-label="side view of sipping water from the right palm">${DEFS}
+ <text x="160" y="16" text-anchor="middle" class="lbl" style="font-size:13px">ప్రక్క నుండి · side view</text>
+ <path d="M40 250 Q44 196 92 184 L150 176 Q186 182 196 250Z" fill="url(#gT)" stroke="var(--ol)"/>
+ <path d="M58 214 Q120 180 150 250" stroke="#fff" stroke-width="2.4" fill="none"/>
+ <path d="M112 150 L108 188 Q124 196 142 186 L140 146Z" fill="url(#gS)" stroke="var(--ol)"/>
+ <path d="M96 92 Q92 40 140 34 Q186 32 196 76 Q198 84 196 90 L210 108 Q212 113 204 115 L203 122 Q206 126 201 128 Q204 135 198 138 Q192 150 174 150 Q158 152 150 160 Q124 160 112 148 Q98 128 96 92Z" fill="url(#gH)" stroke="var(--ol)"/>
+ <path d="M98 92 Q96 46 140 38 Q176 34 190 64 Q170 52 150 56 Q120 62 116 96 Q108 98 98 92Z" fill="#24130a"/>
+ <path d="M110 50 q-14 -10 -10 -26" stroke="#24130a" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="128" cy="100" rx="9" ry="14" fill="url(#gS)" stroke="var(--ol)"/><path d="M127 92 q-5 8 0 16" stroke="var(--ol)" fill="none"/>
+ <path d="M172 74 q10 -4 18 2" stroke="#24130a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M178 88 q6 -5 13 0 q-6 3 -13 0z" fill="#fff" stroke="#3b2214" stroke-width="1"/><circle cx="186" cy="88" r="2" fill="#3b2214"/>
+ <path d="M188 64 v10" stroke="#fff" stroke-width="2"/>
+ <path d="M200 124 q4 2 2 5" stroke="#9c4334" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M168 250 Q170 214 186 190 L204 160" stroke="var(--ol)" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M168 250 Q170 214 186 190 L204 160" stroke="var(--skin)" stroke-width="16" fill="none" stroke-linecap="round"/>
+ <path d="M198 150 Q194 168 214 172 Q248 176 268 156 Q276 148 270 144 Q254 150 236 150 Q218 150 206 138 Q198 140 198 150Z" fill="url(#gS)" stroke="var(--ol)"/>
+ <path d="M236 150 Q252 146 270 144 M232 156 Q252 154 268 150 M230 162 Q250 162 264 156" stroke="var(--ol)" fill="none" stroke-width=".9" opacity=".7"/>
+ <path d="M204 140 Q212 128 226 134 Q230 142 222 146" stroke="var(--ol)" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M204 140 Q212 128 226 134 Q230 142 222 146" stroke="url(#gP)" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <ellipse cx="214" cy="150" rx="10" ry="4" fill="#2f97dc" opacity=".85"/>
+ <line x1="224" y1="128" x2="292" y2="104" stroke="var(--mut)"/><text x="336" y="86" text-anchor="end" class="lbl">lips touch</text><text x="336" y="100" text-anchor="end" class="lbl">the palm</text>
+ <line x1="222" y1="138" x2="290" y2="200" stroke="var(--mut)"/><text x="336" y="216" text-anchor="end" class="lbl">thumb folded (pink),</text><text x="336" y="230" text-anchor="end" class="lbl">fingers together</text>
+ </svg>`;
+}
+/* both palms as you see your own hands: left hand thumb on left, right hand thumb on right */
+function twoHands(pose,hl,note){
+ const Lh=place({mx:1,s:2.3,pose:{...pose,view:'palm'},anchor:[0,10],at:[105,240],rot:0,hl});
+ const Rh=place({mx:-1,s:2.3,pose:{...pose,view:'palm'},anchor:[0,10],at:[255,240],rot:0,hl});
+ return `<svg viewBox="0 0 360 262" role="img" aria-label="both palms">${DEFS}<text x="180" y="16" text-anchor="middle" class="lbl">Your own palms, as you look at them</text>
+ ${Lh.svg}${Rh.svg}${note||''}<text x="105" y="258" text-anchor="middle" class="lbl">ఎడమ చేయి (Left)</text><text x="255" y="258" text-anchor="middle" class="lbl">కుడి చేయి (Right)</text></svg>`;
+}
+
+const R=(pose,anchor,at,rot,hl)=>({side:'R',pose,anchor,at,rot,hl});
+const L=(pose,anchor,at,rot,hl)=>({side:'L',pose,anchor,at,rot,hl});
+const SPRINKLE={z:'body',R:R({ext:'imrl',a:{i:-8,r:8,l:16}},'m',[128,34],55),ov:drops(158,40),ring:['crown']};
+const PALMHEART=R({ext:'imrl'},[0,-28],[168,200],70);
+const HEADTOUCH=R({ext:'imrl',a:{i:4,m:0,r:-4,l:-10}},'m',[160,44],75);
+const LPALM=L({ext:'imrl',view:'palm'},'m',[194,258],-70);
+
+const A=[
+ {m:'ఓం పుండరీకాక్షాయ నమః (×3)',a:'Sprinkle water from the uddharini on your head, then over the rest of the body.',t:'ఉద్ధరిణితో నీటిని తీసుకుని శిరస్సు, శరీర భాగాలపై చల్లుకోవాలి.',d:{...SPRINKLE,ov:drops(158,40)+drops(160,215)}},
+ {m:'ఓం కేశవాయ స్వాహా · ఓం నారాయణాయ స్వాహా · ఓం మాధవాయ స్వాహా',a:'Pour a little water into the right palm held in the gokarna shape (shown above). Bring it to your lips and sip once for each name: 3 sips.',t:'గోకర్ణాకృతిలో కుడిచేతిలో నీరు పోసుకుని మూడుసార్లు లోపలికి తీసుకోవాలి.',gok:1,d:{z:'face',R:R({ext:'mrl',tuck:[-5,-31]},[-21,-20],[151,114],98),ov:'<ellipse cx="160" cy="116" rx="6" ry="3" fill="#2f97dc" opacity=".8"/>'},n:'To make gokarna, fold the thumb into the palm towards the base of the index and middle fingers. Bend the index finger over the thumb and keep the other three fingers straight and together. The palm forms a small cup.'},
+ {m:'ఓం గోవిందాయ నమః · ఓం విష్ణవే నమః',a:'Wash both hands. Pour water over them and rub them together.',t:'రెండు చేతులను కడుగుకోవాలి.',d:{z:'body',R:R({ext:'imrl'},'m',[156,258],28),L:L({ext:'imrl'},'m',[164,258],-28),ov:drops(160,226)}},
+ {m:'ఓం మధుసూదనాయ నమః',a:'Make a loose fist and stretch out the right thumb. Wipe your upper lip with it, from your right to your left.',t:'కుడి బొటనవేలితో పై పెదవిని తుడుచుకోవాలి.',d:{z:'face',R:R({ext:'t'},'t',[151,108],122,'t'),ov:arrow('M150 103 h20')}},
+ {m:'ఓం త్రివిక్రమాయ నమః',a:'Wipe your lower lip with the same thumb in the same way.',t:'కుడి బొటనవేలితో క్రింది పెదవిని తుడుచుకోవాలి.',d:{z:'face',R:R({ext:'t'},'t',[151,115],122,'t'),ov:arrow('M150 122 h20')}},
+ {m:'ఓం వామనాయ నమః · ఓం శ్రీధరాయ నమః',a:'Sprinkle water on your head twice, with darbha or your fingertips.',t:'దర్భలను నీటిలో ముంచి రెండుసార్లు శిరస్సుపై చల్లుకోవాలి.',d:{...SPRINKLE,ov:drops(158,40)+'<text x="196" y="40" class="lbl" style="font-size:16px;fill:var(--red)">×2</text>'}},
+ {m:'ఓం హృషీకేశాయ నమః',a:'Hold the left palm open and facing up. Sprinkle water onto it with the right fingers.',t:'ఎడమ అరచేతి మీద నీటిని ప్రోక్షించుకోవాలి.',d:{z:'body',L:LPALM,R:R({ext:'imrl',a:{i:-6,r:6,l:12}},'m',[180,226],135),ov:drops(196,246)}},
+ {m:'ఓం పద్మనాభాయ నమః',a:'Sprinkle water on both feet with the right fingers.',t:'పాదముల మీద నీటిని చల్లుకోవాలి.',d:{z:'body',R:R({ext:'imrl',a:{i:-6,r:6,l:12}},'m',[150,312],150),ov:drops(116,330)+drops(204,324)}},
+ {m:'ఓం దామోదరాయ నమః',a:'Sprinkle water on your head once more.',t:'శిరస్సు మీద నీటిని చల్లుకోవాలి.',d:SPRINKLE},
+ {m:'ఓం సంకర్షణాయ నమః',a:'Bring all the right fingertips together into a point and touch your chin.',t:'కుడిచేతి వేళ్లను ముడిచి, వేళ్ల కొనలతో గడ్డమును తాకాలి.',d:{z:'face',R:R({pinch:1},'p',[158,128],38,'imrlt'),ring:['chin']}},
+ {m:'ఓం వాసుదేవాయ నమః · ఓం ప్రద్యుమ్నాయ నమః',a:'Touch the right nostril with the thumb and the left nostril with the index finger.',t:'కుడిచేతి బొటనవేలితో కుడి, చూపుడువేలితో ఎడమ నాసికను తాకాలి.',d:{z:'face',R:R({ext:'ti',a:{t:-20,i:5},L:{t:32,i:26}},'mid:t,i',[160,99],'auto','ti')}},
+ {m:'ఓం అనిరుద్ధాయ నమః',a:'Touch your left eye with the right thumb (as your book says).',t:'ఎడమ నేత్రమును బొటనవేలితో తాకాలి.',d:{z:'face',R:R({ext:'t'},'t',[176,82],70,'t'),ring:['eyeL']},n:'Many families do అనిరుద్ధ and పురుషోత్తమ together, touching both eyes with the thumb and ring finger, right eye first. Follow your own tradition.'},
+ {m:'ఓం పురుషోత్తమాయ నమః',a:'Touch your right eye with the right ring finger.',t:'కుడి నేత్రమును అనామికతో తాకాలి.',d:{z:'face',R:R({ext:'r'},'r',[145,82],18,'r'),ring:['eyeR']}},
+ {m:'ఓం అధోక్షజాయ నమః',a:'Reach across and touch your left ear.',t:'ఎడమ చెవిని తాకాలి.',d:{z:'face',R:R({ext:'i'},'i',[205,88],62,'i'),ring:['earL']}},
+ {m:'ఓం నారసింహాయ నమః',a:'Touch your right ear.',t:'కుడి చెవిని తాకాలి.',d:{z:'face',R:R({ext:'i'},'i',[114,90],-8,'i'),ring:['earR']}},
+ {m:'ఓం అచ్యుతాయ నమః',a:'Touch your navel with the thumb and little finger together.',t:'బొటనవేలు, చిటికెనవేలితో నాభిని తాకాలి.',d:{z:'body',R:R({ext:'tl',a:{t:20,l:-40},L:{t:34,l:22}},'mid:t,l',[160,262],'auto','tl'),ring:['navel']}},
+ {m:'ఓం జనార్దనాయ నమః',a:'Place the flat right palm on your heart.',t:'అరచేతితో హృదయమును తాకాలి.',d:{z:'body',R:{...PALMHEART,hl:'P'}}},
+ {m:'ఓం ఉపేంద్రాయ నమః',a:'Touch the top of your head with the right fingertips.',t:'కరాగ్రముతో శిరస్సును తాకాలి.',d:{z:'face',R:{...HEADTOUCH,hl:'imrl'}}},
+ {m:'ఓం హరయే నమః',a:'With the right hand, touch the root of your left arm (the left shoulder).',t:'ఎడమ బాహు మూలమును తాకాలి.',d:{z:'body',R:R({ext:'imrl'},'m',[210,168],80,'imrl'),ring:['shL']}},
+ {m:'ఓం శ్రీకృష్ణాయ నమః',a:'With the LEFT hand\'s folded fingers (knuckles), touch the root of your right arm (the right shoulder).',t:'ముడిచిన వేళ్లతో కుడి బాహు మూలమును తాకాలి.',d:{z:'body',L:L({ext:''},[0,-44],[112,170],-82,'imrl'),ring:['shR']},n:'ఏవం ఆచమనం కృత్వా సాక్షాన్నారాయణో భవేత్. Achamanam is complete. Whenever the book later says "ఆచమనం చేయవలెను", do this whole sequence again.'}
+];
+
+const K=[
+ {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.',pose:{touch:'i'},hl:'t'},
+ {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'i'},hl:'i'},
+ {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'m'},hl:'m'},
+ {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'r'},hl:'r'},
+ {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'l'},hl:'l'},
+ {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.',pose:{ext:'timrl'},hl:'P',note:'<path d="M150 150 h60" stroke="var(--sf)" stroke-width="3" marker-start="url(#ar2)" marker-end="url(#ar2)"/><defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sf)"/></marker></defs><text x="180" y="140" text-anchor="middle" class="lbl">rub</text>'}
+];
+const G=[
+ {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః',a:'Place the right palm on your heart.',t:'హృదయమును స్పృశించాలి.',d:{z:'body',R:{...PALMHEART,hl:'P'}}},
+ {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా',a:'Touch the top of your head with the fingertips.',t:'శిరమును స్పృశించాలి.',d:{z:'face',R:{...HEADTOUCH,hl:'imrl'}}},
+ {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్',a:'Touch your shikha (the tuft at the back of the crown).',t:'శిఖను స్పృశించాలి.',d:{z:'face',R:R({ext:'imr'},'m',[172,40],48,'imr')}},
+ {m:'ఓం ధీమహి సత్యాత్మనే కవచాయ హుమ్',a:'Cross your arms over the chest, with the left hand on the right upper arm and the right hand on the left upper arm. Do it once.',t:'ఎడమచేతితో కుడిభుజమును, కుడిచేతితో ఎడమభుజమును ఒకసారి తాకాలి.',d:{z:'body',R:R({ext:'imrl'},[0,-30],[228,214],100,'P'),L:L({ext:'imrl'},[0,-30],[92,214],-100,'P')}},
+ {m:'ఓం ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్',a:'Touch both eyes and the point between the eyebrows with the right index, middle and ring fingers. Then circle the hand clockwise around your head and clap it into the left palm (see the next step).',t:'కుడిచేతి వేళ్లతో నేత్రాలు, భ్రూమధ్యమును తాకి, చేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతిలో కొట్టాలి.',d:{z:'face',R:R({ext:'imr',a:{i:-17,m:0,r:17},L:{i:34,r:34}},'m',[160,72],4,'imr'),ov:circleHead}},
+ {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయ ఫట్',a:'Circle the right hand clockwise around your head, then clap it into the open left palm.',t:'కుడిచేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతితో కొట్టాలి.',d:{z:'body',L:LPALM,R:R({ext:'imrl'},'m',[204,250],128,'P'),ov:circleHead+sparks(194,252)}},
+ {m:'ఓం భూర్భువస్సువరోమితి దిగ్బంధః',a:'Hold both hands up with palms facing each other, and snap the middle finger against the thumb. This seals the directions.',t:'అరచేతులను ఎదురెదురుగా ఉంచి, మధ్యవేళ్లను మెలిక వేయాలి (చిటిక).',d:{z:'chest',R:R({touch:'m'},'m',[146,214],12,'tm'),L:L({touch:'m'},'m',[174,214],-12,'tm'),ov:sparks(160,188)}}
+];
+const NY=[...K.map(x=>({...x,kind:'k'})),...G.map(x=>({...x,kind:'g'}))];
+
+const tabs=[['sankalpam','సంకల్పం · పంచాంగం','సంకల్పం'],['achaman','ఆచమనం','ఆచమనం'],['pranayam','ప్రాణాయామం','ప్రాణా యామం'],['nyasa','కర / అంగ న్యాసం','న్యాసం'],['japa','జపం లెక్క','జపం'],['arghya','అర్ఘ్యం · అభివాదం','అర్ఘ్యం'],['book','పుస్తకం (PDF)','పుస్తకం']];
+const st={tab:'sankalpam',a:0,k:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem('sv')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sv',JSON.stringify({tab:st.tab,a:st.a,k:st.k}))}catch(e){}};
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function renderTabs(){$('#tabs').innerHTML=tabs.map(([id,l,s])=>`<button role="tab" data-t="${id}" aria-selected="${st.tab===id}"><span class="full">${l}</span><span class="short">${s}</span></button>`).join('')}
+
+function stepper(list,idx,stageFn,title,intro){
+ const s=list[idx];
+ return `<div class="grid"><div class="stage" id="stg">${stageFn(s)}<div class="swipe">← swipe for next / previous step →</div></div>
+ <div class="panel"><h2 style="font-size:26px">${title}</h2>${intro?`<p class="small">${intro}</p>`:''}
+ <div class="count">Step ${idx+1} of ${list.length}</div>
+ <div class="mantra">${s.m}</div><p class="act">${s.a}</p><p class="te">${s.t}</p>${s.n?`<p class="note">${s.n}</p>`:''}
+ <div class="ctl"><button data-mv="-1" ${idx===0?'disabled':''}>← Previous</button><button class="pri" data-mv="1" ${idx===list.length-1?'disabled':''}>Next →</button></div>
+ <ol class="steps">${list.map((x,i)=>`<li><button data-go="${i}" aria-current="${i===idx}"><b>${i+1}</b><span>${x.m}</span></button></li>`).join('')}</ol></div></div>`;
+}
+
+let sx=null,sy=null;
+function bindSwipe(){const el=document.getElementById('stg');if(!el)return;
+ el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});}
+function move(n){const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;const v=Math.max(0,Math.min(Lst.length-1,st[key]+n));if(v===st[key])return;st[key]=v;render();toStage()}
+function toStage(){if(innerWidth<=700){const el=document.getElementById('stg');if(el){const y=el.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}}
+function render(){
+ renderTabs();save();
+ if(st.tab==='sankalpam')sankalpaTab();
+ else if(st.tab==='achaman')view.innerHTML=stepper(A,st.a,s=>s.gok?gokarna()+sipSide():figure(s.d),'ఆచమనం & కేశవాది నామాలు','Use the right hand for every touch unless a step says otherwise. The hand doing the action is shown in pink.');
+ else if(st.tab==='nyasa')view.innerHTML=stepper(NY,st.k,s=>s.kind==='k'?twoHands(s.pose,s.hl,s.note):figure(s.d),NY[st.k].kind==='k'?'కరన్యాసం':'అంగన్యాసం','Karanyasa (steps 1–6) uses both hands at the same time. Anganyasa (steps 7–13) touches the body. Both come right before Gayatri japa (book pp. 33–35).');
+ else if(st.tab==='pranayam')pranayama();
+ else if(st.tab==='japa')japa();
+ else if(st.tab==='book')bookTab();
+ else arghya();
+ if(st.tab==='achaman'||st.tab==='nyasa')bindSwipe();
+}
+
+/* Panchanga engine: Meeus low-precision Sun + truncated ELP Moon, Lahiri ayanamsa. All times in ms (UTC epoch). */
+const PANCH=(()=>{
+const D2R=Math.PI/180,norm=x=>((x%360)+360)%360,w180=x=>{x=norm(x);return x>180?x-360:x};
+const jd=ms=>ms/86400000+2440587.5;
+const TT=ms=>(jd(ms)+69.2/86400-2451545)/36525;
+function sun(ms){const T=TT(ms);const L0=280.46646+36000.76983*T+.0003032*T*T,M=(357.52911+35999.05029*T-.0001537*T*T)*D2R;
+ const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
+ const Om=(125.04-1934.136*T)*D2R;return norm(L0+C-.00569-.00478*Math.sin(Om));}
+const MT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487]];
+function moon(ms){const T=TT(ms),T2=T*T,T3=T2*T,T4=T3*T;
+ const Lp=218.3164477+481267.88123421*T-.0015786*T2+T3/538841-T4/65194000;
+ const D=297.8501921+445267.1114034*T-.0018819*T2+T3/545868-T4/113065000;
+ const M=357.5291092+35999.0502909*T-.0001536*T2+T3/24490000;
+ const Mp=134.9633964+477198.8675055*T+.0087414*T2+T3/69699-T4/14712000;
+ const F=93.272095+483202.0175233*T-.0036539*T2-T3/3526000+T4/863310000;
+ const E=1-.002516*T-.0000074*T2,A1=119.75+131.849*T,A2=53.09+479264.29*T;
+ let s=0;for(const [d,m,mp,f,c] of MT){let k=c;const am=Math.abs(m);if(am===1)k*=E;else if(am===2)k*=E*E;s+=k*Math.sin((d*D+m*M+mp*Mp+f*F)*D2R)}
+ s+=3958*Math.sin(A1*D2R)+1962*Math.sin((Lp-F)*D2R)+318*Math.sin(A2*D2R);
+ const Om=(125.04-1934.136*T)*D2R;
+ return norm(Lp+s/1e6-.00478*Math.sin(Om));}
+const ayan=ms=>{const T=(jd(ms)-2451545)/36525;return 23.85306+1.396042*T+.000308*T*T};
+const sid=x=>ms=>norm(x(ms)-ayan(ms));
+const fn={tithi:ms=>norm(moon(ms)-sun(ms))/12,nak:ms=>sid(moon)(ms)/(360/27),yoga:ms=>norm(sid(moon)(ms)+sid(sun)(ms))/(360/27),karana:ms=>norm(moon(ms)-sun(ms))/6};
+const MOD={tithi:30,nak:27,yoga:27,karana:60};
+/* time when quantity reaches next integer after ms */
+function endOf(kind,ms){const f=fn[kind],n=MOD[kind],v0=f(ms),target=Math.floor(v0)+1;
+ const diff=t=>{let d=f(t)-target;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d};
+ let lo=ms,hi=ms+3600e3*6;while(diff(hi)<0)hi+=3600e3*6;
+ for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(diff(mid)<0)lo=mid;else hi=mid}return hi;}
+function startOf(kind,ms){const f=fn[kind],n=MOD[kind],target=Math.floor(f(ms));
+ const diff=t=>{let d=f(t)-target;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d};
+ let hi=ms,lo=ms-3600e3*6;while(diff(lo)>=0)lo-=3600e3*6;
+ for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(diff(mid)<0)lo=mid;else hi=mid}return hi;}
+function newMoon(ms,dir){const el=t=>norm(moon(t)-sun(t));const e=el(ms);let t=dir<0?ms-e/12.19*86400e3:ms+(360-e)/12.19*86400e3;for(let i=0;i<8;i++){t-=w180(el(t))/12.19*86400e3}return t}
+/* sunrise / sunset (upper limb, refraction) for UTC day containing localNoonGuess */
+function solarEvent(ms,lat,lon,rise){ // ms: any time on the desired local date; iterate
+ let t=ms;for(let i=0;i<4;i++){const T=TT(t),L=sun(t)*D2R,eps=(23.439291-.0130042*T)*D2R;
+  const dec=Math.asin(Math.sin(eps)*Math.sin(L));const ra=Math.atan2(Math.cos(eps)*Math.sin(L),Math.cos(L));
+  const GMST=norm(280.46061837+360.98564736629*(jd(t)-2451545));
+  const cosH=(Math.sin(-.833*D2R)-Math.sin(lat*D2R)*Math.sin(dec))/(Math.cos(lat*D2R)*Math.cos(dec));if(cosH>1||cosH<-1)return null;
+  const H=Math.acos(cosH)/D2R;const transitLST=norm(ra/D2R);const target=norm(transitLST+(rise?-H:H));
+  const lst=norm(GMST+lon);let dt=w180(target-lst)/360.98564736629;t+=dt*86400e3}
+ return t;}
+function noon(ms,lat,lon){const r=solarEvent(ms,lat,lon,true),s=solarEvent(ms,lat,lon,false);return r&&s?(r+s)/2:ms}
+const TN=['పాడ్యమి','విదియ','తదియ','చవితి','పంచమి','షష్ఠి','సప్తమి','అష్టమి','నవమి','దశమి','ఏకాదశి','ద్వాదశి','త్రయోదశి','చతుర్దశి'];
+const TS=['ప్రథమాయాం','ద్వితీయాయాం','తృతీయాయాం','చతుర్థ్యాం','పంచమ్యాం','షష్ఠ్యాం','సప్తమ్యాం','అష్టమ్యాం','నవమ్యాం','దశమ్యాం','ఏకాదశ్యాం','ద్వాదశ్యాం','త్రయోదశ్యాం','చతుర్దశ్యాం'];
+const NK=['అశ్విని','భరణి','కృత్తిక','రోహిణి','మృగశిర','ఆర్ద్ర','పునర్వసు','పుష్యమి','ఆశ్లేష','మఖ','పుబ్బ','ఉత్తర','హస్త','చిత్త','స్వాతి','విశాఖ','అనూరాధ','జ్యేష్ఠ','మూల','పూర్వాషాఢ','ఉత్తరాషాఢ','శ్రవణం','ధనిష్ఠ','శతభిషం','పూర్వాభాద్ర','ఉత్తరాభాద్ర','రేవతి'];
+const YG=['విష్కంభ','ప్రీతి','ఆయుష్మాన్','సౌభాగ్య','శోభన','అతిగండ','సుకర్మ','ధృతి','శూల','గండ','వృద్ధి','ధ్రువ','వ్యాఘాత','హర్షణ','వజ్ర','సిద్ధి','వ్యతీపాత','వరీయాన్','పరిఘ','శివ','సిద్ధ','సాధ్య','శుభ','శుక్ల','బ్రహ్మ','ఐంద్ర','వైధృతి'];
+const KR=['బవ','బాలవ','కౌలవ','తైతుల','గరజ','వణిజ','విష్టి'];
+const MS=['చైత్ర','వైశాఖ','జ్యేష్ఠ','ఆషాఢ','శ్రావణ','భాద్రపద','ఆశ్వయుజ','కార్తీక','మార్గశిర','పుష్య','మాఘ','ఫాల్గుణ'];
+const RT=['వసంత','గ్రీష్మ','వర్ష','శరద్','హేమంత','శిశిర'];
+const RS=['మేష','వృషభ','మిథున','కర్కాటక','సింహ','కన్య','తుల','వృశ్చిక','ధనుస్సు','మకర','కుంభ','మీన'];
+const VR=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+const VS=['భాను','ఇందు','భౌమ','సౌమ్య','బృహస్పతి','భృగు','స్థిర'];
+const SM='ప్రభవ,విభవ,శుక్ల,ప్రమోదూత,ప్రజోత్పత్తి,ఆంగీరస,శ్రీముఖ,భావ,యువ,ధాత,ఈశ్వర,బహుధాన్య,ప్రమాది,విక్రమ,వృష,చిత్రభాను,స్వభాను,తారణ,పార్థివ,వ్యయ,సర్వజిత్,సర్వధారి,విరోధి,వికృతి,ఖర,నందన,విజయ,జయ,మన్మథ,దుర్ముఖి,హేవిళంబి,విళంబి,వికారి,శార్వరి,ప్లవ,శుభకృత్,శోభకృత్,క్రోధి,విశ్వావసు,పరాభవ,ప్లవంగ,కీలక,సౌమ్య,సాధారణ,విరోధికృత్,పరీధావి,ప్రమాదీచ,ఆనంద,రాక్షస,నల,పింగళ,కాళయుక్తి,సిద్ధార్థి,రౌద్రి,దుర్మతి,దుందుభి,రుధిరోద్గారి,రక్తాక్షి,క్రోధన,అక్షయ'.split(',');
+function karanaName(k){if(k===0)return'కింస్తుఘ్న';if(k>=57)return['శకుని','చతుష్పాత్','నాగవ'][k-57];return KR[(k-1)%7]}
+function compute(ms,lat,lon,tzOff){ // tzOff minutes east of UTC for local date math
+ const local=d=>new Date(d+tzOff*60e3);
+ // sunrise of local date, and vara by sunrise
+ const ld=local(ms);const dayStart=Date.UTC(ld.getUTCFullYear(),ld.getUTCMonth(),ld.getUTCDate())-tzOff*60e3;
+ let sr=solarEvent(dayStart+6*3600e3-lon/15*3600e3+tzOff*60e3*0,lat,lon,true);
+ sr=solarEvent(dayStart+(12-lon/15)*3600e3,lat,lon,true);const ss=solarEvent(dayStart+(12-lon/15)*3600e3,lat,lon,false);
+ let varaDate=ld;let effSr=sr;if(sr&&ms<sr){varaDate=local(ms-86400e3);effSr=solarEvent(dayStart-86400e3+(12-lon/15)*3600e3,lat,lon,true)}
+ const vara=varaDate.getUTCDay();
+ const tv=fn.tithi(ms),ti=Math.floor(tv),paksha=ti<15?0:1,tn=ti%15;
+ const tithiName=ti===14?'పౌర్ణమి':ti===29?'అమావాస్య':TN[tn];
+ const tithiSk=ti===14?'పూర్ణిమాయాం':ti===29?'అమావాస్యాయాం':TS[tn];
+ const ni=Math.floor(fn.nak(ms)),yi=Math.floor(fn.yoga(ms)),ki=Math.floor(fn.karana(ms));
+ const pn=newMoon(ms,-1),nn=newMoon(pn+86400e3*20,1);
+ const r1=Math.floor(sid(sun)(pn)/30),r2=Math.floor(sid(sun)(nn)/30);
+ const masa=(r1+1)%12,adhika=r1===r2;
+ const ss2=sid(sun)(ms),rasi=Math.floor(ss2/30),mrasi=Math.floor(sid(moon)(ms)/30);
+ const ayana=(ss2>=270||ss2<90)?'ఉత్తరాయణ':'దక్షిణాయన';
+ const gy=local(ms).getUTCFullYear(),gm=local(ms).getUTCMonth()+1;
+ const sy=(gm<=4&&masa>=8)?gy-1:gy;const sam=SM[(((sy-1987)%60)+60)%60];
+ const ritu=RT[Math.floor(masa/2)];
+ return{ms,sunrise:sr,sunset:ss,vara,varaName:VR[vara],varaSk:VS[vara]+' వాసరే',
+  tithi:ti,tithiName,tithiSk,paksha,pakshaName:paksha?'కృష్ణ':'శుక్ల',tithiStart:startOf('tithi',ms),tithiEnd:endOf('tithi',ms),
+  nak:NK[ni],nakEnd:endOf('nak',ms),yoga:YG[yi],yogaEnd:endOf('yoga',ms),karana:karanaName(ki),karanaEnd:endOf('karana',ms),
+  masa:MS[masa],adhika,ritu,ayana,samvatsara:sam,sunRasi:RS[rasi],moonRasi:RS[mrasi],prevNM:pn,nextNM:nn,ayanamsa:ayan(ms),sunSid:ss2,moonSid:sid(moon)(ms)};
+}
+return{compute,sun,moon,ayan,solarEvent,noon};
+})();
+
+
+/* ---------- Sankalpam ---------- */
+const CITIES=[['హైదరాబాద్ · Hyderabad',17.385,78.4867],['వరంగల్ · Warangal',17.9689,79.5941],['కరీంనగర్ · Karimnagar',18.4386,79.1288],['నిజామాబాద్ · Nizamabad',18.6725,78.0941],['ఖమ్మం · Khammam',17.2473,80.1514],['నల్గొండ · Nalgonda',17.0575,79.2684],['మహబూబ్‌నగర్ · Mahabubnagar',16.7488,77.9855],['ఆదిలాబాద్ · Adilabad',19.6641,78.532],['విజయవాడ · Vijayawada',16.5062,80.648],['గుంటూరు · Guntur',16.3067,80.4365],['విశాఖపట్నం · Visakhapatnam',17.6868,83.2185],['రాజమహేంద్రవరం · Rajahmundry',17.0005,81.804],['కాకినాడ · Kakinada',16.9891,82.2475],['ఏలూరు · Eluru',16.7107,81.0952],['ఒంగోలు · Ongole',15.5057,80.0499],['నెల్లూరు · Nellore',14.4426,79.9865],['తిరుపతి · Tirupati',13.6288,79.4192],['కర్నూలు · Kurnool',15.8281,78.0373],['అనంతపురం · Anantapur',14.6819,77.6006],['కడప · Kadapa',14.4673,78.8242],['శ్రీకాకుళం · Srikakulam',18.2949,83.8938],['విజయనగరం · Vizianagaram',18.1067,83.3956],['బెంగళూరు · Bengaluru',12.9716,77.5946],['చెన్నై · Chennai',13.0827,80.2707],['ముంబై · Mumbai',19.076,72.8777],['పుణె · Pune',18.5204,73.8567],['ఢిల్లీ · Delhi',28.6139,77.209],['కోల్‌కతా · Kolkata',22.5726,88.3639]];
+const DIRS=['ఉత్తర','ఈశాన్య','పూర్వ','ఆగ్నేయ','దక్షిణ','నైరృతి','పశ్చిమ','వాయవ్య'];
+const RIVERS=['కృష్ణా గోదావర్యోః మధ్య ప్రదేశే','కృష్ణా కావేర్యోః మధ్య ప్రదేశే','గోదావర్యాః ఉత్తర తీరే'];
+const PLACES=['స్వగృహే','గృహే','సమస్త దేవతా బ్రాహ్మణ హరిహర గురుచరణ సన్నిధౌ'];
+const SANDHYA=[['ప్రాతః','ప్రాతః సంధ్యాముపాసిష్యే'],['మాధ్యాహ్నిక','మాధ్యాహ్నిక సంధ్యాముపాసిష్యే'],['సాయం','సాయం సంధ్యాముపాసిష్యే']];
+function bearingDir(lat,lon){const SL=16.0733,SO=78.8684;const y=Math.sin((lon-SO)*Math.PI/180)*Math.cos(lat*Math.PI/180),x=Math.cos(SL*Math.PI/180)*Math.sin(lat*Math.PI/180)-Math.sin(SL*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.cos((lon-SO)*Math.PI/180);
+ const b=(Math.atan2(y,x)*180/Math.PI+360)%360;let best=0,bd=999;for(let i=0;i<8;i++){const c=i*45;let d=Math.abs(((b-c+540)%360)-180);if(i%2===0)d+=15;if(d<bd){bd=d;best=i}}return{dir:best,b}}
+function riverGuess(lat,lon){const god=18.9-(Math.min(Math.max(lon,78),81.8)-78)*(2/3.8);const kri=lon>80?16.45:16.15;if(lat>god)return 2;if(lat>=kri)return 0;return 1}
+const IN_CLAUDE=/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)||location.protocol==='file:';
+function nearestCity(lat,lon){let bi=0,bd=1e9;CITIES.forEach((c,i)=>{const d=Math.hypot(c[1]-lat,(c[2]-lon)*Math.cos(lat*Math.PI/180));if(d<bd){bd=d;bi=i}});return{name:CITIES[bi][0],km:Math.round(bd*111)}}
+const sk=(()=>{let d={geoTried:false,city:0,lat:17.385,lon:78.4867,gotra:'',name:'',dirO:null,rivO:null,place:0,basis:'now',useDetail:true,custom:''};try{Object.assign(d,JSON.parse(localStorage.getItem('sk')||'{}'))}catch(e){}return d})();
+const skSave=()=>{try{const {custom,...k}=sk;localStorage.setItem('sk',JSON.stringify(k))}catch(e){}};
+let skTimer=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmtT=(ms,ref)=>{if(!ms)return'—';const d=new Date(ms),r=new Date(ref);let s=d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});if(d.toDateString()!==r.toDateString())s+=' ('+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+')';return s};
+function skMoment(){if(sk.custom){const t=Date.parse(sk.custom);if(!isNaN(t))return t}return Date.now()}
+function sankalpaTab(){
+ view.innerHTML=`<style>
+ .sk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
+ .f{display:grid;gap:4px;margin:0 0 10px}.f label{font-size:14px;color:var(--mut)}
+ .f input,.f select{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+ .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ table.pc{width:100%;border-collapse:collapse;font-size:15px}table.pc td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}table.pc td:first-child{color:var(--mut);width:34%}table.pc b{font-size:17px}
+ .skt{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;font-size:clamp(19px,2.2vw,23px);line-height:1.75}
+ .skt mark{background:light-dark(#ffe1bf,#5a3518);color:var(--red);padding:0 3px;border-radius:5px;font-weight:700}
+ .skt .ph{background:light-dark(#eee,#3a2a20);color:var(--mut);font-weight:400}
+ .pill{display:inline-block;background:var(--sf);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;margin-inline-end:6px}
+ .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btns button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:600}.btns button.pri{background:var(--sf);color:#fff}
+ details summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+ </style>
+ <div class="sk">
+ <div class="panel">
+  <h2 style="font-size:26px">పంచాంగం</h2>
+  <p class="small" id="skwhen"></p>
+  <div class="f"><label for="skcity">ప్రాంతం · Place</label><select id="skcity">${CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}<option value="-1">Other (enter latitude / longitude)</option></select></div>
+  <div class="row2" id="skll" style="display:none"><div class="f"><label for="sklat">Latitude</label><input id="sklat" inputmode="decimal"></div><div class="f"><label for="sklon">Longitude</label><input id="sklon" inputmode="decimal"></div></div>
+  <div class="btns" style="margin-top:0"><button id="skgeo">📍 Use my location</button></div>
+  <div class="f"><label for="skdt">తేదీ, సమయం · Date & time (empty = now)</label><input id="skdt" type="datetime-local"></div>
+  <table class="pc" id="skpc"></table>
+  <p class="small" style="margin-top:10px">Chandramana (amanta) Telugu calendar with Lahiri ayanamsa. Tithi and other timings are accurate to about a minute; the vara changes at sunrise.</p>
+ </div>
+ <div class="panel">
+  <h2 style="font-size:26px">సంకల్పం</h2>
+  <div class="row2"><div class="f"><label for="skgot">గోత్రం · Gotra</label><input id="skgot" placeholder="ఉదా: భారద్వాజ"></div><div class="f"><label for="sknm">నామధేయం · Name</label><input id="sknm" placeholder="ఉదా: నవీన్ శర్మ"></div></div>
+  <div class="row2"><div class="f"><label for="sksan">సంధ్య</label><select id="sksan"><option value="auto">Automatic (by time)</option>${SANDHYA.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')}</select></div>
+  <div class="f"><label for="skplace">ఎక్కడ</label><select id="skplace">${PLACES.map((p,i)=>`<option value="${i}">${p.length>20?'దేవతా సన్నిధౌ':p}</option>`).join('')}</select></div></div>
+  <div class="skt" id="sktext"></div>
+  <div class="btns"><button class="pri" id="skcopy">Copy sankalpam</button><button id="skinst" style="display:none">Install as app</button></div>
+  <details><summary>Region and tithi options</summary>
+   <div class="row2"><div class="f"><label for="skdir">శ్రీశైలస్య … ప్రదేశే</label><select id="skdir">${DIRS.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
+   <div class="f"><label for="skriv">నదుల మధ్య</label><select id="skriv">${RIVERS.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div></div>
+   <div class="row2"><div class="f"><label for="skbasis">Tithi, nakshatra taken</label><select id="skbasis"><option value="now">At the time of sankalpam</option><option value="sunrise">At sunrise (udaya)</option></select></div>
+   <div class="f"><label for="skdet">Nakshatra / yoga / karana</label><select id="skdet"><option value="1">Say the actual names</option><option value="0">Say "శుభ" (as printed in book)</option></select></div></div>
+   <p class="small" id="skdirnote"></p>
+  </details>
+ </div></div>`;
+ const $i=id=>document.getElementById(id);
+ $i('skcity').value=sk.city;$i('sklat').value=sk.lat;$i('sklon').value=sk.lon;$i('skgot').value=sk.gotra;$i('sknm').value=sk.name;$i('skplace').value=sk.place;$i('skbasis').value=sk.basis;$i('skdet').value=sk.useDetail?'1':'0';$i('skdt').value=sk.custom||'';
+ $i('skll').style.display=+sk.city===-1?'grid':'none';
+ const upd=()=>{skCompute()};
+ $i('skcity').onchange=e=>{sk.city=+e.target.value;if(sk.city>=0){sk.lat=CITIES[sk.city][1];sk.lon=CITIES[sk.city][2];$i('sklat').value=sk.lat;$i('sklon').value=sk.lon}sk.dirO=null;sk.rivO=null;$i('skll').style.display=sk.city===-1?'grid':'none';skSave();upd()};
+ for(const id of['sklat','sklon'])$i(id).oninput=()=>{const a=parseFloat($i('sklat').value),b=parseFloat($i('sklon').value);if(!isNaN(a)&&!isNaN(b)&&Math.abs(a)<=66&&Math.abs(b)<=180){sk.lat=a;sk.lon=b;sk.dirO=null;sk.rivO=null;skSave();upd()}};
+ $i('skgot').oninput=e=>{sk.gotra=e.target.value;skSave();upd()};$i('sknm').oninput=e=>{sk.name=e.target.value;skSave();upd()};
+ $i('skplace').onchange=e=>{sk.place=+e.target.value;skSave();upd()};$i('sksan').onchange=upd;
+ $i('skdir').onchange=e=>{sk.dirO=+e.target.value;skSave();upd()};$i('skriv').onchange=e=>{sk.rivO=+e.target.value;skSave();upd()};
+ $i('skbasis').onchange=e=>{sk.basis=e.target.value;skSave();upd()};$i('skdet').onchange=e=>{sk.useDetail=e.target.value==='1';skSave();upd()};
+ $i('skdt').oninput=e=>{sk.custom=e.target.value;upd()};
+ $i('skgeo').onclick=()=>{const b=$i('skgeo');if(!navigator.geolocation){b.textContent='Location not available here — pick a city';return}b.textContent='Finding…';
+  try{navigator.geolocation.getCurrentPosition(p=>{sk.city=-1;sk.lat=+p.coords.latitude.toFixed(4);sk.lon=+p.coords.longitude.toFixed(4);sk.dirO=null;sk.rivO=null;$i('skcity').value=-1;$i('sklat').value=sk.lat;$i('sklon').value=sk.lon;$i('skll').style.display='grid';b.textContent='📍 Location set';skSave();upd()},()=>{b.textContent='Location blocked here — pick a city or type lat/long'},{timeout:10000})}catch(e){b.textContent='Location blocked here — pick a city or type lat/long'}};
+ $i('skcopy').onclick=async()=>{const t=$i('sktext').innerText;try{await navigator.clipboard.writeText(t);$i('skcopy').textContent='Copied ✓'}catch(e){$i('skcopy').textContent='Select the text to copy'}setTimeout(()=>$i('skcopy').textContent='Copy sankalpam',1800)};
+ (async()=>{try{const dk=await window.claude?.use?.('desktop');const st=await dk?.install?.state?.();if(st==='available'){$i('skinst').style.display='';$i('skinst').onclick=()=>dk.install.request()}else if(st==='installed'&&dk.install.open){$i('skinst').style.display='';$i('skinst').textContent='Open app';$i('skinst').onclick=()=>dk.install.open()}}catch(e){}})();
+ if(!IN_CLAUDE&&!sk.geoTried&&navigator.geolocation){sk.geoTried=true;skSave();$i('skgeo').click()}
+ skCompute();clearInterval(skTimer);skTimer=setInterval(()=>{if(!sk.custom&&st.tab==='sankalpam')skCompute()},60000);
+}
+function skCompute(){
+ const $i=id=>document.getElementById(id);if(!$i('skpc'))return;
+ const ms=skMoment(),tz=-new Date(ms).getTimezoneOffset();
+ let r=PANCH.compute(ms,sk.lat,sk.lon,tz);
+ const basisMs=sk.basis==='sunrise'&&r.sunrise?r.sunrise:ms;const rb=basisMs===ms?r:PANCH.compute(basisMs+1000,sk.lat,sk.lon,tz);
+ const bd=bearingDir(sk.lat,sk.lon),dir=sk.dirO!=null?sk.dirO:bd.dir,riv=sk.rivO!=null?sk.rivO:riverGuess(sk.lat,sk.lon);
+ $i('skdir').value=dir;$i('skriv').value=riv;
+ $i('skdirnote').textContent=`From Srisailam, this place lies at a bearing of ${Math.round(bd.b)}°. Many families follow their own custom for this phrase, so change it if yours differs; your choice is remembered.`;
+ // sandhya auto
+ let sv=$i('sksan').value,si;
+ if(sv==='auto'){const nn=r.sunrise&&r.sunset?(r.sunrise+r.sunset)/2:ms;si=!r.sunrise?0:ms<nn-2*3600e3?0:ms<r.sunset-90*60e3?1:2}else si=+sv;
+ const d=new Date(ms);
+ $i('skwhen').textContent=(sk.custom?'For ':'Now · ')+d.toLocaleString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
+ const row=(k,v,e)=>`<tr><td>${k}</td><td><b>${esc(v)}</b>${e?`<div class="small">${e}</div>`:''}</td></tr>`;
+ $i('skpc').innerHTML=row('సంవత్సరం',r.samvatsara+' నామ సంవత్సరం')+row('అయనం',r.ayana+'ం')+row('ఋతువు',r.ritu+' ఋతువు')+row('మాసం',(r.adhika?'అధిక ':'')+r.masa+' మాసం',r.adhika?'Adhika masa (no sankranti in this lunar month)':'')
+  +row('పక్షం',r.pakshaName+' పక్షం')+row('తిథి',r.tithiName,'until '+fmtT(r.tithiEnd,ms))+row('వారం',r.varaName)
+  +row('నక్షత్రం',r.nak,'until '+fmtT(r.nakEnd,ms))+row('యోగం',r.yoga,'until '+fmtT(r.yogaEnd,ms))+row('కరణం',r.karana,'until '+fmtT(r.karanaEnd,ms))
+  +(+sk.city===-1?row('స్థలం',`${sk.lat.toFixed(3)}, ${sk.lon.toFixed(3)}`,(()=>{const n=nearestCity(sk.lat,sk.lon);return n.km<25?'near '+n.name:n.km+' km from '+n.name})()):'')+row('సూర్యోదయం / అస్తమయం',fmtT(r.sunrise,ms)+' / '+fmtT(r.sunset,ms))+row('సూర్య / చంద్ర రాశి',r.sunRasi+' / '+r.moonRasi);
+ const M=x=>`<mark>${esc(x)}</mark>`,PH=x=>`<mark class="ph">${esc(x)}</mark>`;
+ const g=sk.gotra.trim(),n=sk.name.trim();
+ const ay=rb.ayana==='ఉత్తరాయణ'?'ఉత్తరాయణే':'దక్షిణాయనే';
+ const det=sk.useDetail?`${M(rb.nak+' నక్షత్ర')}, ${M(rb.yoga+' యోగ')}, ${M(rb.karana+' కరణ')}`:'శుభనక్షత్ర, శుభయోగ, శుభకరణ';
+ $i('sktext').innerHTML=`మమ ఉపాత్త సమస్త దురితక్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం శుభే శోభనే అభ్యుదయ ముహూర్తే శ్రీ మహావిష్ణో రాజ్ఞయా ప్రవర్తమానస్య అద్య బ్రహ్మణః ద్వితీయ పరార్థే శ్వేత వరాహకల్పే వైవస్వత మన్వంతరే కలియుగే ప్రథమపాదే జంబూద్వీపే భరత వర్షే భరతఖండే మేరోర్దక్షిణ దిగ్భాగే శ్రీశైలస్య ${M(DIRS[dir]+' ప్రదేశే')} ${M(RIVERS[riv])} ${M(PLACES[sk.place])} అస్మిన్ వర్తమాన వ్యావహారిక చాంద్రమానేన ${M(rb.samvatsara+' నామ సంవత్సరే')} ${M(ay)} ${M(rb.ritu+' ఋతౌ')} ${M((rb.adhika?'అధిక ':'')+rb.masa+' మాసే')} ${M(rb.pakshaName+' పక్షే')} ${M(rb.tithiSk)} ${M(r.varaSk)} ${det} ఏవం గుణ విశేషణ విశిష్టాయాం శుభతిథౌ శుభసమయే శ్రీమాన్ ${g?M(g+' గోత్రః'):PH('… గోత్రః')} ${n?M(n+' నామధేయః'):PH('… నామధేయః')} ${g?M(g+' గోత్రస్య'):PH('… గోత్రస్య')} ${n?M(n+' నామధేయోహం'):PH('… నామధేయోహం')} ${M(SANDHYA[si][1])} ॥`;
+}
+
+
+/* ---------- Book (PDF) ---------- */
+const PDFJS=IN_CLAUDE?'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/':'./';
+let pdfLib=null,pdfDoc=null,pdfZoom=1,pdfObs=null;
+function loadPdfLib(){return pdfLib?Promise.resolve(pdfLib):new Promise((res,rej)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{pdfLib=window.pdfjsLib;pdfLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';res(pdfLib)};s.onerror=rej;document.head.appendChild(s)})}
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('sandhya',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbGet(k){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function idbPut(k,v){try{const db=await idb();await new Promise(r=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+async function idbDel(k){try{const db=await idb();await new Promise(r=>{const t=db.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+function bookTab(){
+ view.innerHTML=`<style>.bk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.bk button,.bk label{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:600;display:inline-flex;align-items:center;cursor:pointer}.bk .pri{background:var(--sf);color:#fff}
+ #pages{display:grid;gap:12px;overflow-x:auto}#pages canvas{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.08)}</style>
+ <div class="panel"><h2 style="font-size:26px">పుస్తకం</h2>
+ <p class="small" id="bkmsg">Open your త్రికాల సంధ్యావందనము PDF here. It stays saved in this browser, so next time it opens straight away.</p>
+ <div class="bk"><label class="pri" for="bkfile">Choose PDF</label><input id="bkfile" type="file" accept="application/pdf" style="position:absolute;opacity:0;width:1px;height:1px">
+ <button id="bkout">− Zoom</button><button id="bkin">+ Zoom</button><button id="bkfit">Fit width</button><button id="bksplit">Split into book pages</button><button id="bkdel" style="display:none">Remove</button></div>
+ <div id="pages"></div></div>`;
+ const $i=id=>document.getElementById(id);
+ $i('bkfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();await idbPut('book',buf);openPdf(buf.slice(0))};
+ $i('bkin').onclick=()=>{pdfZoom=Math.min(4,pdfZoom*1.3);drawPages()};$i('bkout').onclick=()=>{pdfZoom=Math.max(.5,pdfZoom/1.3);drawPages()};$i('bkfit').onclick=()=>{pdfZoom=1;drawPages()};$i('bksplit').onclick=()=>{pdfSplit=!pdfSplit;drawPages()};
+ $i('bkdel').onclick=async()=>{await idbDel('book');pdfDoc=null;$i('pages').innerHTML='';$i('bkdel').style.display='none';$i('bkmsg').textContent='Removed. Choose the PDF again to open it.'};
+ (async()=>{if(pdfDoc){$i('bkdel').style.display='';$i('bkmsg').textContent=pdfDoc.numPages+' pages. Pinch or use the zoom buttons to read closely.';drawPages();return}
+  let buf=await idbGet('book');
+  if(!buf&&!IN_CLAUDE){try{const r=await fetch('book.pdf');if(r.ok)buf=await r.arrayBuffer()}catch(e){}}
+  if(buf)openPdf(buf)})();
+}
+async function openPdf(buf){const msg=document.getElementById('bkmsg');try{msg.textContent='Opening…';const lib=await loadPdfLib();pdfDoc=await lib.getDocument({data:new Uint8Array(buf)}).promise;msg.textContent=`${pdfDoc.numPages} pages. Pinch or use the zoom buttons to read closely.`;document.getElementById('bkdel').style.display='';drawPages()}catch(e){msg.textContent='Could not open this PDF. Please try choosing it again.'}}
+let pdfSplit=null;
+function drawPages(){const box=document.getElementById('pages');if(!box||!pdfDoc)return;box.innerHTML='';if(pdfObs)pdfObs.disconnect();
+ const W=box.clientWidth||340,dpr=Math.min(devicePixelRatio||1,2);if(pdfSplit===null)pdfSplit=W<700;
+ const sb=document.getElementById('bksplit');if(sb)sb.textContent=pdfSplit?'Show whole PDF pages':'Split into book pages';
+ pdfObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;renderPage(e.target)}},{rootMargin:'800px'});
+ for(let n=1;n<=pdfDoc.numPages;n++){const d=document.createElement('div');d.dataset.n=n;d.style.minHeight=(W*pdfZoom*(pdfSplit?1.4:.7))+'px';d.style.display='grid';d.style.gap='12px';box.appendChild(d);pdfObs.observe(d)}
+ async function renderPage(d){const p=await pdfDoc.getPage(+d.dataset.n),v0=p.getViewport({scale:1}),cssW=W*pdfZoom;
+  const k=pdfSplit?4:1,sc=Math.min(cssW*k*dpr,7000)/v0.width,v=p.getViewport({scale:sc});
+  const big=document.createElement('canvas');big.width=Math.round(v.width);big.height=Math.round(v.height);await p.render({canvasContext:big.getContext('2d'),viewport:v}).promise;
+  d.style.minHeight='';const tiles=pdfSplit?splitTiles(big):[[0,0,big.width,big.height]];
+  for(const [x,y,w,h] of tiles){const c=document.createElement('canvas');const tw=Math.min(cssW*dpr,w);c.width=Math.round(tw);c.height=Math.round(h*tw/w);c.getContext('2d').drawImage(big,x,y,w,h,0,0,c.width,c.height);c.style.width=cssW+'px';c.style.height=(cssW*h/w)+'px';d.appendChild(c)}}
+}
+function splitTiles(big){
+ const sw=480,sh=Math.round(sw*big.height/big.width),s=document.createElement('canvas');s.width=sw;s.height=sh;const g=s.getContext('2d');g.drawImage(big,0,0,sw,sh);
+ const px=g.getImageData(0,0,sw,sh).data,L=new Uint8Array(sw*sh);for(let i=0;i<sw*sh;i++)L[i]=(px[i*4]*.3+px[i*4+1]*.59+px[i*4+2]*.11)>185?1:0;
+ const rowW=y0=>{let c=0;for(let x=0;x<sw;x++)c+=L[y0*sw+x];return c/sw};
+ let ys=-1,best=0;for(let y=Math.round(sh*.35);y<Math.round(sh*.72);y++){const r=rowW(y);if(r>best){best=r;ys=y}}
+ const bands=best>.9?[[0,ys],[ys,sh]]:[[0,sh]];const out=[];const f=big.width/sw;
+ for(const [y0,y1] of bands){const colW=x=>{let c=0;for(let y=y0;y<y1;y++)c+=L[y*sw+x];return c/(y1-y0)};
+  const cuts=[0];for(const t of[.25,.5,.75]){let bx=-1,bv=0;for(let x=Math.round(sw*(t-.08));x<Math.round(sw*(t+.08));x++){const v=colW(x);if(v>bv){bv=v;bx=x}}if(bv>=.95)cuts.push(bx)}cuts.push(sw);
+  for(let i=0;i<cuts.length-1;i++){const x0=cuts[i],x1=cuts[i+1];if(x1-x0<sw*.08)continue;let ink=0,n=0;for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){ink+=1-L[y*sw+x];n++}if(ink/n<.02)continue;
+   out.push([Math.round(x0*f),Math.round(y0*f),Math.round((x1-x0)*f),Math.round((y1-y0)*f)])}}
+ return out.length?out:[[0,0,big.width,big.height]];
+}
+
+/* Pranayama */
+let pt=null;
+function praFig(phase){
+ const hl=phase==='in'?'t':phase==='hold'?'trl':'rl';
+ const air=phase==='in'?arrow('M184 136 Q176 118 170 104'):phase==='out'?arrow('M150 104 Q144 120 136 136'):'';
+ const lab=phase==='in'?'<text x="186" y="146" class="lbl" style="font-size:8px">air in</text>':phase==='out'?'<text x="104" y="146" class="lbl" style="font-size:8px">air out</text>':'<text x="196" y="146" class="lbl" style="font-size:8px">both closed · hold</text>';
+ return figure({z:'face',R:R({ext:'trl',a:{t:-20,r:-15,l:-22},L:{t:32,r:30,l:24}},'mid:t,r',[160,99],'auto',hl),ov:air+lab});
+}
+function pranayama(){
+ view.innerHTML=`<div class="grid"><div class="stage" id="pst"></div>
+ <div class="panel"><h2 style="font-size:26px">ప్రాణాయామం</h2>
+ <p class="small">Sit steady in padmasana or another firm seat, back straight. Fold the right index and middle fingers in. The thumb closes the right nostril; the ring and little fingers close the left. Fingers shown in pink are pressing.</p>
+ <div style="display:grid;gap:8px;margin:12px 0" id="phs"></div>
+ <div style="font:700 64px 'Anek Telugu';text-align:center;color:var(--red)" id="pc">8</div>
+ <div style="text-align:center" class="small" id="pr">Round 1 of 3</div>
+ <div class="ctl"><button class="pri" id="pgo">▶ Start timer</button><button id="pstop">Reset</button></div>
+ <p class="note">The book only says "close the right nostril". The fingering shown here (thumb on the right nostril; ring and little fingers on the left) is the common method.</p>
+ <p class="te">మనసులో జపించే మంత్రం: ఓం భూః ఓం భువః ఓగ్ం సువః ఓం మహః ఓం జనః ఓం తపః ఓగ్ం సత్యమ్ । ఓం తత్సవితుర్వరేణ్యం … ప్రచోదయాత్ । ఓమాపో జ్యోతీ రసోఽమృతం బ్రహ్మ భూర్భువస్సువరోమ్</p></div></div>`;
+ const PH=[['in',8,'పూరకం — Breathe in through the LEFT nostril','Thumb presses the right nostril'],['hold',32,'కుంభకం — Hold the breath and recite the mantra mentally','Both nostrils closed'],['out',16,'రేచకం — Breathe out slowly through the RIGHT nostril','Ring and little fingers press the left nostril']];
+ const draw=p=>{$('#phs').innerHTML=PH.map((x,i)=>`<div style="padding:10px 12px;border-radius:12px;background:${i===p?'light-dark(#ffe3c4,#4a2c16)':'transparent'};border:1px solid var(--line)"><b>${x[1]}s</b> · ${x[2]}<div class="small">${x[3]}</div></div>`).join('');$('#pst').innerHTML=praFig(PH[p][0])};
+ draw(0);
+ $('#pstop').onclick=()=>{clearInterval(pt);pt=null;draw(0);$('#pc').textContent=8;$('#pr').textContent='Round 1 of 3';$('#pgo').disabled=false};
+ $('#pgo').onclick=()=>{let r=0,p=0,c=PH[0][1];$('#pgo').disabled=true;draw(0);$('#pc').textContent=c;
+  pt=setInterval(()=>{c--;if(c<=0){p++;if(p>2){p=0;r++;if(r>2){clearInterval(pt);pt=null;$('#pc').textContent='✓';$('#pr').textContent='3 rounds done';$('#pgo').disabled=false;return}}c=PH[p][1];draw(p);$('#pr').textContent=`Round ${r+1} of 3`}$('#pc').textContent=c},1000)};
+}
+
+/* Japa counting on own right palm */
+const JO=[['r',1],['r',2],['l',2],['l',1],['l',0],['r',0],['m',0],['i',0],['i',1],['i',2]];
+let jt=null;
+function japa(){
+ const h=place({mx:-1,s:2.5,pose:{view:'palm',ext:'timrl',a:{t:-40},L:{t:30}},anchor:[0,10],at:[170,268],rot:0,hl:'t'});
+ const pos=JO.map(([k,sg])=>{const s=h.g.S[k],f=[5/6,1/2,1/6][sg];return h.world(s.x1+(s.x2-s.x1)*f,s.y1+(s.y2-s.y1)*f)});
+ view.innerHTML=`<div class="grid"><div class="stage"><svg viewBox="40 0 280 290" role="img" aria-label="right palm finger counting order">${DEFS}
+ <text x="180" y="16" text-anchor="middle" class="lbl">your RIGHT palm, as you see it</text>${h.svg}
+ <path d="M${pos.map(p=>p.map(f1).join(' ')).join(' L')}" fill="none" stroke="var(--sf)" stroke-width="2.5" stroke-dasharray="4 4"/>
+ ${pos.map((p,i)=>`<g id="j${i}"><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="9.5" fill="var(--card)" stroke="var(--red)" stroke-width="2"/><text x="${f1(p[0])}" y="${f1(p[1]+4)}" text-anchor="middle" style="font:700 11px sans-serif;fill:var(--red)">${i+1}</text></g>`).join('')}
+ <text x="180" y="286" text-anchor="middle" class="lbl">The thumb (pink) does the counting</text></svg></div>
+ <div class="panel"><h2 style="font-size:26px">గాయత్రీ జపం — వేళ్లపై లెక్క</h2>
+ <p class="act">Touch one finger segment with the tip of the right thumb for each Gayatri. The 10 segments make one round of 10.</p>
+ <p class="te">అనామిక మధ్య పర్వము మొదలుకొని, తర్జని మొదటి (మూల) పర్వము వరకు గల పది పర్వములతో లెక్కించాలి. కుడిచేతి మీద వస్త్రము కప్పి జపించాలి.</p>
+ <ol style="padding-inline-start:1.3em;margin:8px 0"><li>Ring finger, middle segment</li><li>Ring finger, base</li><li>Little finger, base</li><li>Little finger, middle</li><li>Little finger, tip</li><li>Ring finger, tip</li><li>Middle finger, tip</li><li>Index finger, tip</li><li>Index finger, middle</li><li>Index finger, base</li></ol>
+ <div class="ctl"><button class="pri" id="jgo">▶ Animate order</button></div>
+ <p class="note">Cover the right hand with a cloth during japa. The book asks for 108 Gayatris (or at least 28) at each sandhya; 108 is 10 full rounds plus 8 more. Show the 24 mudras before japa and the 8 after (pictures in your book, pp. 37–40).</p></div></div>`;
+ $('#jgo').onclick=()=>{clearInterval(jt);let i=0;const hi=n=>JO.forEach((_,j)=>{const c=document.querySelector(`#j${j} circle`);if(c)c.setAttribute('fill',j===n?'var(--hl)':'var(--card)')});hi(0);jt=setInterval(()=>{i++;if(i>=JO.length){clearInterval(jt);setTimeout(()=>hi(-1),900);return}hi(i)},900)};
+}
+
+/* Arghya (standing) + Abhivadana */
+function person(extra,arms){
+ return `<path d="M80 188 L84 268 M120 188 L116 268" stroke="light-dark(#f8f1e2,#e2d8c2)" stroke-width="18" stroke-linecap="round"/>
+ <path d="M74 98 Q100 90 126 98 L122 192 L78 192Z" fill="var(--skin)" stroke="var(--ol)"/><path d="M80 100 L118 186" stroke="#fff" stroke-width="2"/><rect x="92" y="84" width="16" height="16" fill="var(--skin)"/>
+ <circle cx="100" cy="70" r="22" fill="var(--skin)" stroke="var(--ol)"/><circle cx="78" cy="72" r="5" fill="var(--skin)"/><circle cx="122" cy="72" r="5" fill="var(--skin)"/>
+ <path d="M80 64 Q100 38 120 64 Q112 50 100 49 Q88 50 80 64z" fill="#24130a"/>
+ <path d="M96 56 v10 M100 55 v11 M104 56 v10" stroke="#fff" stroke-width="1.5"/>${arms}${extra}`;
+}
+function arghya(){
+ const ar=`<svg viewBox="0 0 220 300" role="img" aria-label="offering arghya"><circle cx="186" cy="40" r="22" fill="var(--sf)"/><g stroke="var(--sf)" stroke-width="3">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="${f1(186+Math.cos(a*Math.PI/180)*28)}" y1="${f1(40+Math.sin(a*Math.PI/180)*28)}" x2="${f1(186+Math.cos(a*Math.PI/180)*36)}" y2="${f1(40+Math.sin(a*Math.PI/180)*36)}"/>`).join('')}</g>
+ ${person(`<ellipse cx="82" cy="274" rx="14" ry="6" fill="var(--skin)"/><ellipse cx="120" cy="268" rx="14" ry="6" fill="var(--skin)" transform="rotate(-18 120 268)"/>
+ <g fill="#2f97dc"><path d="M120 34 q-4 8 0 11 q4 -3 0 -11z"/><path d="M130 46 q-4 8 0 11 q4 -3 0 -11z"/><path d="M124 60 q-4 8 0 11 q4 -3 0 -11z"/></g>`,`<path d="M76 102 Q46 70 92 30 M124 102 Q154 70 108 30" stroke="var(--skin)" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M86 28 Q100 40 114 28 Z" fill="var(--skin)"/><ellipse cx="100" cy="26" rx="14" ry="5" fill="#2f97dc"/>`)}
+ <text x="136" y="272" class="lbl">right heel lifted</text><text x="110" y="296" text-anchor="middle" class="lbl">Facing the sun, water poured from joined palms</text></svg>`;
+ const ab=figure({z:'face',R:R({ext:'imrl',a:{i:-4,m:0,r:4,l:8}},[0,-26],[204,88],28,'P'),L:L({ext:'imrl',a:{i:-4,m:0,r:4,l:8}},[0,-26],[116,88],-28)});
+ view.innerHTML=`<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}.two .stage{position:static}.two .stage svg{max-height:360px}</style>
+ <div class="two"><div class="panel"><div class="stage" style="border:0;padding:0">${ar}</div>
+ <h2 style="font-size:24px;margin-top:8px">అర్ఘ్యప్రదానం</h2>
+ <p class="act">Fill both joined palms with water. Face the sun, lift the right heel slightly, lean a little forward, and let the water fall as you say Gayatri.</p>
+ <p class="te">దోసిలి నిండుగ నీటిని తీసుకుని, సూర్యాభిముఖముగా లేచి నిలబడి, కుడి మడమను కొంచెము ఎత్తి, గాయత్రీ మంత్రముతో వదలాలి.</p>
+ <p class="note">Stand for the morning and midday arghyas, and sit for the evening one. Offer 3 each time; at midday the first uses the ఓం హగ్ంసః శుచిషత్ mantra and the other two use Gayatri. Afterwards do sajala pradakshina: turn around in place with water in your hand, then touch the water to your head.</p></div>
+ <div class="panel"><div class="stage" style="border:0;padding:0">${ab}</div>
+ <h2 style="font-size:24px;margin-top:8px">అభివాదం</h2>
+ <p class="act">Cross your arms: the right hand (pink) holds the left ear and the left hand holds the right ear. Recite your pravara, gotra, sutra, shakha and name, then bow.</p>
+ <p class="te">చతుస్సాగర పర్యంతం … ప్రవరాన్విత … గోత్రః … సూత్రః … శాఖాధ్యాయీ … శర్మా అహం భో అభివాదయే ।</p>
+ <p class="note">Fill in the pravara, gotra and name from the handwritten page at the end of your book.</p></div></div>`;
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t],[data-mv],[data-go]');if(!t)return;
+ if(t.dataset.t){if(st.tab===t.dataset.t)return;clearInterval(pt);clearInterval(jt);st.tab=t.dataset.t}
+ const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;
+ if(t.dataset.mv)st[key]=Math.max(0,Math.min(Lst.length-1,st[key]+ +t.dataset.mv));
+ if(t.dataset.go)st[key]=+t.dataset.go;
+ render();if(t.dataset.mv||t.dataset.go)toStage();else if(t.dataset.t)scrollTo({top:0});
+});
+document.addEventListener('keydown',e=>{if(!['achaman','nyasa'].includes(st.tab))return;const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;if(e.key==='ArrowRight'){st[key]=Math.min(Lst.length-1,st[key]+1);render()}if(e.key==='ArrowLeft'){st[key]=Math.max(0,st[key]-1);render()}});
+if(!IN_CLAUDE){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(st.a>=A.length)st.a=0;if(st.k>=NY.length)st.k=0;
+render();
+}
+</script>
+
+</body>
+</html>
