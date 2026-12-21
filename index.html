@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8731a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="సంధ్యావందనం">
-<title>Sandhyavandanam actions</title>
+<title>సంధ్యావందనం · Sandhyavandanam</title>
 <meta name="claude:search" content="A Telugu sankalpam generator and panchangam that works out samvatsara, ayana, ritu, masa, paksha, tithi, vara, nakshatra, yoga and karana for a chosen place and time and fills them into the sankalpam text. Also a visual, step-by-step guide to the hand actions and body touches in Yajurveda Sandhyavandanam: achamanam with the 24 Kesava names, pranayama with a breath timer, karanyasa and anganyasa, Gayatri japa finger counting, arghya and abhivadana. Each step shows the Telugu mantra and highlights where to touch on a drawn figure or hand diagram. Works like an illustrated ritual manual or flashcard stepper.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@500;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
@@ -21,21 +21,6 @@ button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 </style>
 </head>
 <body>
-
-<style>
-header{background:var(--sf);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0}
-nav .short{display:none}
-header h1{font-size:clamp(30px,5vw,46px)}
-header p{margin:6px 0 14px;opacity:.95;max-width:70ch}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
-nav button{flex:none;border:0;background:rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:12px 12px 0 0;min-height:44px}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
-</style>
-<header><div class="wrap">
-<h1>సంధ్యావందనం — సంకల్పం, క్రియలు</h1>
-<p>Today's sankalpam worked out from the Telugu panchangam for your place, plus step-by-step pictures of every action in your book (త్రికాల సంధ్యావందనము, pp. 16–49).</p>
-<nav id="tabs" role="tablist"></nav>
-</div></header>
 
 <style>
 main{padding:22px 0 40px}
@@ -64,32 +49,71 @@ ol.steps button[aria-current=true]{background:light-dark(#ffe3c4,#4a2c16)}
 .lbl{font:600 12px "Noto Sans Telugu",sans-serif;fill:var(--mut)}
 .small{font-size:14px;color:var(--mut)}
 </style>
-<main><div class="wrap">
-<section id="view"></section>
-</div></main>
-
 <style>
-footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:14px}
-@media(max-width:700px){
- header{padding:calc(12px + env(safe-area-inset-top)) 0 12px}header h1{font-size:23px}header p{display:none}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:2px;overflow:visible;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
- nav button{flex:1 1 0;border-radius:10px;background:transparent;color:var(--mut);font-size:12.5px;padding:6px 2px;line-height:1.25;min-height:50px;white-space:normal}
- nav button[aria-selected=true]{background:light-dark(#ffe3c4,#4a2c16);color:var(--ink)}
- nav .full{display:none}nav .short{display:inline}
- main{padding:14px 0 30px}.wrap{padding:0 12px}
- .ctl{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--card);padding:8px 0;margin:8px 0;z-index:5}
- ol.steps{max-height:none}
- .panel{padding:14px;border-radius:14px}.stage{padding:6px;border-radius:14px}
- .stage svg{max-height:52vh}
- footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
- .sk>.panel:last-child{order:-1}
- .swipe{display:block!important}
-}
-.swipe{display:none;text-align:center;font-size:12px;color:var(--mut);margin-top:2px}
+header.top{position:sticky;top:0;z-index:20;background:var(--sf);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 0 0;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topin{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:24px;flex:1 1 auto;white-space:nowrap}
+.seg{display:flex;background:rgba(0,0,0,.16);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:#fff;min-height:40px;padding:0 10px;border-radius:9px;font-size:14px;line-height:1.15}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.hb{border:0;background:rgba(255,255,255,.2);color:#fff;min-height:40px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:600}
+.bar{height:5px;background:rgba(255,255,255,.3);margin-top:8px}.bar i{display:block;height:100%;background:#fff;transition:width .25s}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+nav.side{position:sticky;top:84px;max-height:calc(100vh - 190px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
+nav.side .close{display:none}
+nav.side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.side button.st{width:100%;text-align:start;border:0;background:transparent;color:var(--ink);padding:7px 8px;border-radius:10px;min-height:44px;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+nav.side button.st b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:light-dark(#fbe7d0,#3a2414);color:var(--mut);font-size:13px}
+nav.side button.st.done b{background:var(--sf);color:#fff}
+nav.side button.st[aria-current=true]{background:light-dark(#ffe3c4,#4a2c16);font-weight:700}
+nav.side button.st small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+nav.side .tk{margin-inline-start:auto;font-size:13px}
+@media(max-width:999px){.layout{grid-template-columns:minmax(0,1fr)}nav.side{display:none}
+ nav.side.open{display:block;position:fixed;inset:0;z-index:50;max-height:none;border-radius:0;border:0;padding:calc(12px + env(safe-area-inset-top)) 12px 24px}
+ nav.side.open .close{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px}
+ nav.side .close button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:700}}
+.kick{color:var(--mut);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kick .pg{margin-inline-start:auto}
+h2.sth{font-size:clamp(28px,4vw,38px);margin:2px 0 4px}
+h2.sth small{display:block;font:500 15px "Noto Sans Telugu",system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.tpill{display:inline-block;background:light-dark(#fff1de,#3a2414);border:1px solid var(--sf);color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13.5px;margin:6px 0 2px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 12px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sf);transform:scale(1.35)}.dots i.past{background:light-dark(#f3b77f,#8a5426)}
+.dots span{font-size:13px;color:var(--mut);margin-inline-start:6px}
+.mantra{white-space:pre-line}.panel .act{font-weight:500}
+.mantra.long{font-weight:600;color:var(--ink);font-size:clamp(19px,2.2vw,22px);line-height:1.8;background:light-dark(#fffaf2,#24160d);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:12px;padding:10px 14px}
+.lab{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
+.foot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.footin{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.foot button{flex:1;min-height:54px;border-radius:14px;border:2px solid var(--sf);background:transparent;color:var(--ink);font-weight:700;font-size:17px;line-height:1.15}
+.foot button small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.foot .pri{background:var(--sf);color:#fff;flex:1.5}.foot .pri small{color:#fff;opacity:.9}
+.foot .mid{flex:0 0 58px;font-size:22px}
+.foot button:disabled{opacity:.4}
+.vini{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vini figure{margin:0;text-align:center;font-size:13px;color:var(--mut)}.vini svg{max-height:none}
+.mud{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mud img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+ol.mini{margin:6px 0;padding-inline-start:1.4em}ol.mini li{margin:2px 0}
+ol.mini details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
+ol.mini details[open]{background:var(--bg);border-radius:10px;padding:0 8px 8px}
+ol.mini details .fg svg{max-height:240px;width:100%}
+.jc{display:flex;gap:10px;align-items:center;margin:12px 0}.jc button{min-height:64px;flex:1;border-radius:16px;border:0;background:var(--sf);color:#fff;font:700 22px "Anek Telugu",sans-serif}
+.jc .n{font:700 34px "Anek Telugu";color:var(--red);min-width:4.5em;text-align:center;line-height:1}.jc .n small{display:block;font:400 13px sans-serif;color:var(--mut)}
+.jc .rs{flex:0 0 auto;background:transparent;color:var(--ink);border:2px solid var(--sf);font-size:15px;padding:0 12px}
+.fin{text-align:center;padding:16px}.fin .big{font:700 40px "Anek Telugu";color:var(--red)}
+@media(max-width:700px){.top h1{font-size:19px}.seg button{padding:0 7px;font-size:13px}.hb{padding:0 9px}.layout{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+ .stage svg{max-height:31vh}.grid{gap:12px}.hb .bt{display:none}.topin{gap:6px}.panel{padding:14px;border-radius:14px}.stage{padding:6px;border-radius:14px}
+ .ctl{position:static}.sk>.panel:last-child{order:-1}}
 </style>
-<footer><div class="wrap">
-The 24 Gayatri mudras and 8 closing mudras are already drawn in your book (pp. 37, 38 and 40), so they are not repeated here. Where the book leaves out a detail, such as which fingers close the nostrils, this guide shows the common practice and says so. For anything regional, follow your family or guru's tradition.
-</div></footer>
+<header class="top"><div class="topin">
+<h1>సంధ్యావందనం</h1>
+<div class="seg" role="group" aria-label="Which sandhya" id="seg"></div>
+<button class="hb" id="bookb" aria-label="Book">📖<span class="bt"> పుస్తకం</span></button>
+</div><div class="bar"><i id="barf"></i></div></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="All stages"></nav>
+<main id="main"></main>
+</div>
+<div class="foot"><div class="footin"><button id="prev">← వెనుకకు<small>Previous</small></button><button class="mid" id="listb" aria-label="All stages">☰</button><button class="pri" id="next">తరువాత →<small>Next</small></button></div></div>
 
 <script>
 {
@@ -321,41 +345,7 @@ const G=[
 ];
 const NY=[...K.map(x=>({...x,kind:'k'})),...G.map(x=>({...x,kind:'g'}))];
 
-const tabs=[['sankalpam','సంకల్పం · పంచాంగం','సంకల్పం'],['achaman','ఆచమనం','ఆచమనం'],['pranayam','ప్రాణాయామం','ప్రాణా యామం'],['nyasa','కర / అంగ న్యాసం','న్యాసం'],['japa','జపం లెక్క','జపం'],['arghya','అర్ఘ్యం · అభివాదం','అర్ఘ్యం'],['book','పుస్తకం (PDF)','పుస్తకం']];
-const st={tab:'sankalpam',a:0,k:0};
-try{Object.assign(st,JSON.parse(localStorage.getItem('sv')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('sv',JSON.stringify({tab:st.tab,a:st.a,k:st.k}))}catch(e){}};
-const $=s=>document.querySelector(s);
-const view=$('#view');
-function renderTabs(){$('#tabs').innerHTML=tabs.map(([id,l,s])=>`<button role="tab" data-t="${id}" aria-selected="${st.tab===id}"><span class="full">${l}</span><span class="short">${s}</span></button>`).join('')}
-
-function stepper(list,idx,stageFn,title,intro){
- const s=list[idx];
- return `<div class="grid"><div class="stage" id="stg">${stageFn(s)}<div class="swipe">← swipe for next / previous step →</div></div>
- <div class="panel"><h2 style="font-size:26px">${title}</h2>${intro?`<p class="small">${intro}</p>`:''}
- <div class="count">Step ${idx+1} of ${list.length}</div>
- <div class="mantra">${s.m}</div><p class="act">${s.a}</p><p class="te">${s.t}</p>${s.n?`<p class="note">${s.n}</p>`:''}
- <div class="ctl"><button data-mv="-1" ${idx===0?'disabled':''}>← Previous</button><button class="pri" data-mv="1" ${idx===list.length-1?'disabled':''}>Next →</button></div>
- <ol class="steps">${list.map((x,i)=>`<li><button data-go="${i}" aria-current="${i===idx}"><b>${i+1}</b><span>${x.m}</span></button></li>`).join('')}</ol></div></div>`;
-}
-
-let sx=null,sy=null;
-function bindSwipe(){const el=document.getElementById('stg');if(!el)return;
- el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
- el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});}
-function move(n){const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;const v=Math.max(0,Math.min(Lst.length-1,st[key]+n));if(v===st[key])return;st[key]=v;render();toStage()}
-function toStage(){if(innerWidth<=700){const el=document.getElementById('stg');if(el){const y=el.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}}
-function render(){
- renderTabs();save();
- if(st.tab==='sankalpam')sankalpaTab();
- else if(st.tab==='achaman')view.innerHTML=stepper(A,st.a,s=>s.gok?gokarna()+sipSide():figure(s.d),'ఆచమనం & కేశవాది నామాలు','Use the right hand for every touch unless a step says otherwise. The hand doing the action is shown in pink.');
- else if(st.tab==='nyasa')view.innerHTML=stepper(NY,st.k,s=>s.kind==='k'?twoHands(s.pose,s.hl,s.note):figure(s.d),NY[st.k].kind==='k'?'కరన్యాసం':'అంగన్యాసం','Karanyasa (steps 1–6) uses both hands at the same time. Anganyasa (steps 7–13) touches the body. Both come right before Gayatri japa (book pp. 33–35).');
- else if(st.tab==='pranayam')pranayama();
- else if(st.tab==='japa')japa();
- else if(st.tab==='book')bookTab();
- else arghya();
- if(st.tab==='achaman'||st.tab==='nyasa')bindSwipe();
-}
+const $=s=>document.querySelector(s);let view=null;
 
 /* Panchanga engine: Meeus low-precision Sun + truncated ELP Moon, Lahiri ayanamsa. All times in ms (UTC epoch). */
 const PANCH=(()=>{
@@ -500,7 +490,7 @@ function sankalpaTab(){
   </details>
  </div></div>`;
  const $i=id=>document.getElementById(id);
- $i('skcity').value=sk.city;$i('sklat').value=sk.lat;$i('sklon').value=sk.lon;$i('skgot').value=sk.gotra;$i('sknm').value=sk.name;$i('skplace').value=sk.place;$i('skbasis').value=sk.basis;$i('skdet').value=sk.useDetail?'1':'0';$i('skdt').value=sk.custom||'';
+ $i('skcity').value=sk.city;$i('sklat').value=sk.lat;$i('sklon').value=sk.lon;$i('skgot').value=sk.gotra;$i('sknm').value=sk.name;$i('skplace').value=sk.place;$i('skbasis').value=sk.basis;$i('skdet').value=sk.useDetail?'1':'0';$i('skdt').value=sk.custom||'';$i('sksan').value=st.time;
  $i('skll').style.display=+sk.city===-1?'grid':'none';
  const upd=()=>{skCompute()};
  $i('skcity').onchange=e=>{sk.city=+e.target.value;if(sk.city>=0){sk.lat=CITIES[sk.city][1];sk.lon=CITIES[sk.city][2];$i('sklat').value=sk.lat;$i('sklon').value=sk.lon}sk.dirO=null;sk.rivO=null;$i('skll').style.display=sk.city===-1?'grid':'none';skSave();upd()};
@@ -515,7 +505,7 @@ function sankalpaTab(){
  $i('skcopy').onclick=async()=>{const t=$i('sktext').innerText;try{await navigator.clipboard.writeText(t);$i('skcopy').textContent='Copied ✓'}catch(e){$i('skcopy').textContent='Select the text to copy'}setTimeout(()=>$i('skcopy').textContent='Copy sankalpam',1800)};
  (async()=>{try{const dk=await window.claude?.use?.('desktop');const st=await dk?.install?.state?.();if(st==='available'){$i('skinst').style.display='';$i('skinst').onclick=()=>dk.install.request()}else if(st==='installed'&&dk.install.open){$i('skinst').style.display='';$i('skinst').textContent='Open app';$i('skinst').onclick=()=>dk.install.open()}}catch(e){}})();
  if(!IN_CLAUDE&&!sk.geoTried&&navigator.geolocation){sk.geoTried=true;skSave();$i('skgeo').click()}
- skCompute();clearInterval(skTimer);skTimer=setInterval(()=>{if(!sk.custom&&st.tab==='sankalpam')skCompute()},60000);
+ skCompute();clearInterval(skTimer);skTimer=setInterval(()=>{if(!sk.custom)skCompute()},60000);
 }
 function skCompute(){
  const $i=id=>document.getElementById(id);if(!$i('skpc'))return;
@@ -635,8 +625,10 @@ function japa(){
  <p class="act">Touch one finger segment with the tip of the right thumb for each Gayatri. The 10 segments make one round of 10.</p>
  <p class="te">అనామిక మధ్య పర్వము మొదలుకొని, తర్జని మొదటి (మూల) పర్వము వరకు గల పది పర్వములతో లెక్కించాలి. కుడిచేతి మీద వస్త్రము కప్పి జపించాలి.</p>
  <ol style="padding-inline-start:1.3em;margin:8px 0"><li>Ring finger, middle segment</li><li>Ring finger, base</li><li>Little finger, base</li><li>Little finger, middle</li><li>Little finger, tip</li><li>Ring finger, tip</li><li>Middle finger, tip</li><li>Index finger, tip</li><li>Index finger, middle</li><li>Index finger, base</li></ol>
- <div class="ctl"><button class="pri" id="jgo">▶ Animate order</button></div>
+ <div class="ctl"><button id="jgo">▶ Show counting order</button></div><div class="jc"><button id="jplus">+1 జపం</button><div class="n" id="jn">0<small>of 108</small></div><button class="rs" id="jrs">Reset</button></div>
  <p class="note">Cover the right hand with a cloth during japa. The book asks for 108 Gayatris (or at least 28) at each sandhya; 108 is 10 full rounds plus 8 more. Show the 24 mudras before japa and the 8 after (pictures in your book, pp. 37–40).</p></div></div>`;
+ let jn=0;const jd=()=>{$('#jn').innerHTML=`${jn}<small>${jn>=108?'108 పూర్తి ✓':jn>=28?'28 ✓ · of 108':'of 108'}</small>`;const k=jn%10;JO.forEach((_,j)=>{const c=document.querySelector(`#j${j} circle`);if(c)c.setAttribute('fill',jn&&j===(k+9)%10?'var(--hl)':'var(--card)')})};
+ $('#jplus').onclick=()=>{jn++;jd();navigator.vibrate?.(jn%108===0?200:15)};$('#jrs').onclick=()=>{jn=0;jd()};
  $('#jgo').onclick=()=>{clearInterval(jt);let i=0;const hi=n=>JO.forEach((_,j)=>{const c=document.querySelector(`#j${j} circle`);if(c)c.setAttribute('fill',j===n?'var(--hl)':'var(--card)')});hi(0);jt=setInterval(()=>{i++;if(i>=JO.length){clearInterval(jt);setTimeout(()=>hi(-1),900);return}hi(i)},900)};
 }
 
@@ -654,32 +646,235 @@ function arghya(){
  <g fill="#2f97dc"><path d="M120 34 q-4 8 0 11 q4 -3 0 -11z"/><path d="M130 46 q-4 8 0 11 q4 -3 0 -11z"/><path d="M124 60 q-4 8 0 11 q4 -3 0 -11z"/></g>`,`<path d="M76 102 Q46 70 92 30 M124 102 Q154 70 108 30" stroke="var(--skin)" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M86 28 Q100 40 114 28 Z" fill="var(--skin)"/><ellipse cx="100" cy="26" rx="14" ry="5" fill="#2f97dc"/>`)}
  <text x="136" y="272" class="lbl">right heel lifted</text><text x="110" y="296" text-anchor="middle" class="lbl">Facing the sun, water poured from joined palms</text></svg>`;
  const ab=figure({z:'face',R:R({ext:'imrl',a:{i:-4,m:0,r:4,l:8}},[0,-26],[204,88],28,'P'),L:L({ext:'imrl',a:{i:-4,m:0,r:4,l:8}},[0,-26],[116,88],-28)});
- view.innerHTML=`<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}.two .stage{position:static}.two .stage svg{max-height:360px}</style>
- <div class="two"><div class="panel"><div class="stage" style="border:0;padding:0">${ar}</div>
- <h2 style="font-size:24px;margin-top:8px">అర్ఘ్యప్రదానం</h2>
- <p class="act">Fill both joined palms with water. Face the sun, lift the right heel slightly, lean a little forward, and let the water fall as you say Gayatri.</p>
- <p class="te">దోసిలి నిండుగ నీటిని తీసుకుని, సూర్యాభిముఖముగా లేచి నిలబడి, కుడి మడమను కొంచెము ఎత్తి, గాయత్రీ మంత్రముతో వదలాలి.</p>
- <p class="note">Stand for the morning and midday arghyas, and sit for the evening one. Offer 3 each time; at midday the first uses the ఓం హగ్ంసః శుచిషత్ mantra and the other two use Gayatri. Afterwards do sajala pradakshina: turn around in place with water in your hand, then touch the water to your head.</p></div>
- <div class="panel"><div class="stage" style="border:0;padding:0">${ab}</div>
- <h2 style="font-size:24px;margin-top:8px">అభివాదం</h2>
- <p class="act">Cross your arms: the right hand (pink) holds the left ear and the left hand holds the right ear. Recite your pravara, gotra, sutra, shakha and name, then bow.</p>
- <p class="te">చతుస్సాగర పర్యంతం … ప్రవరాన్విత … గోత్రః … సూత్రః … శాఖాధ్యాయీ … శర్మా అహం భో అభివాదయే ।</p>
- <p class="note">Fill in the pravara, gotra and name from the handwritten page at the end of your book.</p></div></div>`;
+ return {ar,ab};
 }
 
+/* ================= Journey ================= */
+const TM=['ప్రాతః','మాధ్యాహ్నికం','సాయం'],TMI=['🌅','☀️','🌇'],TME=['Morning','Midday','Evening'];
+const V=(p,m,s)=>({V:[p,m,s]});
+const rv=x=>x&&x.V?x.V[st.time]:x;
+const fg=d=>()=>figure(d);
+const fx=(d,ov)=>({...d,ov:(d.ov||'')+ov});
+const times=n=>`<text x="250" y="60" class="lbl" style="font-size:22px;fill:var(--red)">×${n}</text>`;
+const POT=`<path d="M136 322 q-16 26 6 44 h36 q22 -18 6 -44z" fill="#c57b3a" stroke="var(--ol)"/><ellipse cx="160" cy="322" rx="24" ry="6" fill="#2f97dc" stroke="var(--ol)"/>`;
+const TOUCHPOT={z:'body',R:R({ext:'r'},'r',[160,318],178,'r'),ov:POT};
+const SIP=()=>gokarna()+sipSide();
+const VINI_A='While saying it, touch: the head at ఋషిః, the mouth at ఛందః, the heart at దేవతా, and sweep both hands from feet to head at వినియోగః.';
+const VINI_T='ఋషి — శిరస్సు, ఛందస్సు — నోరు, దేవత — హృదయము, వినియోగము — ఆపాదమస్తకము తాకవలెను.';
+function vini(){
+ const c=[['శిరస్సు · head',{z:'face',R:{...HEADTOUCH,hl:'imrl'}}],['నోరు · mouth',{z:'face',R:R({ext:'imrl',a:{i:-4,m:0,r:4,l:8}},'m',[160,112],60,'imrl'),ring:['mouth']}],
+  ['హృదయం · heart',{z:'body',R:{...PALMHEART,hl:'P'}}],['ఆపాదమస్తకం · feet to head',{z:'body',R:R({ext:'imrl'},'m',[118,336],170,'imrl'),L:L({ext:'imrl'},'m',[202,336],-170,'imrl'),ov:arrow('M296 390 L296 40')}]];
+ return `<div class="vini">${c.map(([t,d])=>`<figure>${figure(d)}<figcaption>${t}</figcaption></figure>`).join('')}</div>`;
+}
+function standing(arms,extra,cap){
+ return `<svg viewBox="0 0 220 300" role="img" aria-label="${cap}"><circle cx="186" cy="40" r="20" fill="var(--sf)"/>${person(extra||'',arms)}<text x="110" y="296" text-anchor="middle" class="lbl">${cap}</text></svg>`;
+}
+const NAMASKAR=`<path d="M78 104 Q62 150 96 142 M122 104 Q138 150 104 142" stroke="var(--ol)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M78 104 Q62 150 96 142 M122 104 Q138 150 104 142" stroke="var(--skin)" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M94 148 Q100 104 106 148Z" fill="var(--skin)" stroke="var(--ol)"/>`;
+const namaskarFig=()=>standing(NAMASKAR,'','Stand with palms joined · నమస్కారం');
+function compass(k){
+ const P4=[[300,150,'తూర్పు','East'],[180,270,'దక్షిణం','South'],[60,150,'పడమర','West'],[180,30,'ఉత్తరం','North']];
+ let o=`<circle cx="180" cy="150" r="92" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+ P4.forEach(([x,y,t,e],i)=>{const on=k===i||k===6;o+=`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${on?18:14}px 'Noto Sans Telugu';fill:${on?'var(--red)':'var(--mut)'}">${t}</text><text x="${x}" y="${y+16}" text-anchor="middle" class="lbl">${e}</text>`;
+  if(on)o+=`<path d="M180 150 L${180+(x-180)*.62} ${150+(y-150)*.62}" stroke="var(--sf)" stroke-width="5" marker-end="url(#ar)"/>`});
+ if(k===6)for(const a of[45,135,225,315]){const r=a*Math.PI/180;o+=`<path d="M180 150 L${f1(180+Math.cos(r)*70)} ${f1(150+Math.sin(r)*70)}" stroke="var(--sf)" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#ar)"/>`}
+ if(k===4)o+=`<text x="180" y="110" text-anchor="middle" style="font:700 18px 'Noto Sans Telugu';fill:var(--red)">ఆకాశం ↑</text><text x="180" y="128" text-anchor="middle" class="lbl">look up · the sky</text>`;
+ if(k===5)o+=`<text x="180" y="190" text-anchor="middle" style="font:700 18px 'Noto Sans Telugu';fill:var(--red)">భూమి ↓</text><text x="180" y="208" text-anchor="middle" class="lbl">bow down · the earth</text>`;
+ return `<svg viewBox="0 0 360 300" role="img" aria-label="direction to face">${DEFS}${o}<circle cx="180" cy="150" r="13" fill="var(--sf)"/><text x="180" y="155" text-anchor="middle" style="font:700 11px sans-serif;fill:#fff">you</text></svg>`;
+}
+const AG=()=>{const {ar}=arghya();return ar};
+
+/* repeated short stages */
+function achList(){
+ return `<ol class="mini">${A.slice(1).map((x,i)=>`<li><details data-a="${i+1}"><summary><span><b>${x.m}</b></span></summary><p class="act" style="font-size:16px">${x.a}</p><div class="fg"></div></details></li>`).join('')}</ol>`;
+}
+const ACH={m:'ఓం ఆచమ్య',a:'Do the full āchamanam again, as in stage 2: three sips (కేశవాయ, నారాయణాయ, మాధవాయ స్వాహా), then the touches with the rest of the 24 names. Tap a name to see its picture.',t:'కేశవాది నామములతో ఆచమనము చేయవలెను.',h:achList,ach:1};
+const PRA={x:()=>pranayama(),a:'Three rounds of prāṇāyāmam, as in stage 4 (ప్రాణాయామం). Use the timer if you like.'};
+const NYL=()=>`<ol class="mini">${NY.map(x=>`<li><b>${x.m}</b><br><span class="small">${x.a}</span></li>`).join('')}</ol>`;
+
+const DIGS=[['ప్రాచ్యై','తూర్పు · East',0],['దక్షిణాయై','దక్షిణం · South',1],['ప్రతీచ్యై','పడమర · West',2],['ఉదీచ్యై','ఉత్తరం · North',3],['ఊర్ధ్వాయై','ఆకాశం · Up, the sky',4],['అధరాయై','భూమి · Down, the earth',5],['అంతరాయై','అష్ట దిశలు · The directions in between',6]];
+const GAY_FULL='ఓం భూః । ఓం భువః । ఓగ్ం సువః । ఓం మహః । ఓం జనః । ఓం తపః । ఓగ్ం సత్యమ్ ।\nఓం తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి । ధియో యో నః ప్రచోదయాత్ ॥\nఓమాపో జ్యోతీ రసోఽమృతం బ్రహ్మ భూర్భువస్సువరోమ్ ॥';
+const GAY='ఓం భూర్భువస్సువః ।\nఓం తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి ।\nధియో యో నః ప్రచోదయాత్ ॥';
+const APO='ఓం ఆపో హి ష్ఠా మయోభువః ।\nఓం తా న ఊర్జే దధాతన ।\nఓం మహే రణాయ చక్షసే ।\nఓం యో వః శివతమో రసః ।\nఓం తస్య భాజయతేహ నః ।\nఓం ఉశతీరివ మాతరః ।\nఓం తస్మా అరంగమామ వః ।\nఓం యస్య క్షయాయ జిన్వథ ।\nఓం ఆపో జనయథా చ నః ॥';
+const PURVOKTA='పూర్వోక్త ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ, మమోపాత్త దురితక్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం,\n';
+
+const J=[
+ {t:'శారీరక శుద్ధి',e:'Purifying the body',pg:'16',s:[
+  {m:'అపవిత్రః పవిత్రో వా సర్వావస్థాం గతోఽపి వా ।\nయః స్మరేత్ పుండరీకాక్షం స బాహ్యాభ్యంతరః శుచిః ॥\nఓం పుండరీకాక్షాయ నమః (×3)',a:'Take water in the uddharini. Saying the verse and the name three times, sprinkle water on your head with the right thumb, then over the rest of the body.',t:'క్రింది శ్లోకమును పఠించుచు ముమ్మారులు మార్జనము చేయవలెను: కుడిచేతి బొటనవ్రేలితో ఉద్ధరిణిలోని జలములను శిరస్సు మీద, మిగతా శరీర భాగముల మీద చల్లుకొనుట.',f:fg(A[0].d)}]},
+ {t:'ఆచమనం',e:'Āchamanam: sipping water and touching with the 24 names',pg:'16–18',s:A.slice(1).map(x=>({m:x.m,a:x.a,t:x.t,n:x.n,f:x.gok?SIP:fg(x.d)}))},
+ {t:'భూతోచ్చాటనం',e:'Sending away obstructing beings',pg:'19',s:[
+  {m:'ఉత్తిష్ఠంతు భూత పిశాచాః యే తే భూమి భారకాః ।\nయే తేషామవిరోధేన బ్రహ్మకర్మ సమారభే ॥\nఓం భూర్భువస్సువః',a:'Take a little water in the right palm. Say the verse, and at “ఓం భూర్భువస్సువః” let the water go into the plate.',t:'చేతిలో ఉదకమును పోసికొని శ్లోకము పఠించి, “ఓం భూర్భువస్సువః” అనుచు జలమును విడువవలెను.',f:SIP}]},
+ {t:'ప్రాణాయామం',e:'Breath control',pg:'19–20',s:[
+  {m:'ఓం ప్రణవస్య పరబ్రహ్మ ఋషిః । పరమాత్మా దేవతా । దైవీ గాయత్రీ ఛందః । ప్రాణాయామే వినియోగః ॥',a:VINI_A,t:VINI_T,f:vini},
+  {x:()=>pranayama(),a:'Sit steady with the back straight. Breathe in for 8 seconds, hold for 32 while saying the mantra in your mind, breathe out for 16. Three rounds.'}]},
+ {t:'సంకల్పం',e:'Sankalpam: today’s resolve, filled in from the panchangam',pg:'20–21',s:[
+  {x:()=>sankalpaTab(),a:'Say the sankalpam below. Today’s samvatsaram, masam, tithi and so on are filled in for your place. The last line changes with the sandhya.',m:V('… ప్రాతః సంధ్యాముపాసిష్యే','… మాధ్యాహ్నిక సంధ్యాముపాసిష్యే','… సాయం సంధ్యాముపాసిష్యే')}]},
+ {t:'ప్రథమ మార్జనం',e:'First sprinkling',pg:'21',s:[
+  {a:'Touch the water in the kalasham with the right ring finger, then take water in the uddharini.',t:'కలశమునందలి జలములను ఉంగరపు వ్రేలితో తాకి, ఉద్ధరిణితో నీటిని తీసుకోవాలి.',f:fg(TOUCHPOT)},
+  {m:APO,a:'At each of the nine lines, sprinkle water on your head with the right thumb: 9 times. Then pour what is left in the uddharini into the plate.',t:'తొమ్మిది మంత్రములను పఠించుచు బొటనవ్రేలితో ఉద్ధరిణినందలి నీటిని శిరముమీద తొమ్మిది సారులు చల్లుకోవలెను. మిగిలిన నీటిని పళ్ళెరములో వదలవలెను.',f:fg(fx(SPRINKLE,times(9)))}]},
+ {t:'మంత్రాచమనం',e:'Sipping water with a mantra',pg:'22–24',s:[
+  {m:V('ఓం సూర్యశ్చ ఇతి మంత్రస్య । అగ్నిర్ ఋషిః । గాయత్రీ ఛందః । సూర్యో దేవతా । అభ్యంతర శుద్ధ్యర్థం ఉదకప్రాశనే వినియోగః ॥','ఓం ఆపః పునంత్వితి మంత్రస్య । ఆపః ఋషిః । అనుష్టుప్ ఛందః । బ్రహ్మణస్పతిర్దేవతా । అపాం ప్రాశనే వినియోగః ॥','ఓం అగ్నిశ్చేతి మంత్రస్య । సూర్య ఋషిః । అనుష్టుప్ ఛందః । అగ్నిర్దేవతా । అభ్యంతర శుద్ధ్యర్థం ఉదకప్రాశనే వినియోగః ॥'),a:VINI_A,t:VINI_T,f:vini},
+  {m:V('ఓం సూర్యశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః । పాపేభ్యో రక్షంతామ్ ।\nయద్రాత్రియా పాపమకార్షమ్ । మనసా వాచా హస్తాభ్యామ్ । పద్భ్యాముదరేణ శిశ్నా ।\nరాత్రిస్తదవలుంపతు । యత్కించ దురితం మయి ।\nఇదమహం మామమృతయోనౌ । సూర్యే జ్యోతిషి జుహోమి స్వాహా ॥',
+    'ఓం ఆపః పునంతు పృథివీం పృథివీ పూతా పునాతు మామ్ ।\nపునంతు బ్రహ్మణస్పతిః బ్రహ్మపూతా పునాతు మామ్ ।\nయదుచ్ఛిష్టమభోజ్యం యద్వా దుశ్చరితం మమ ।\nసర్వం పునంతు మామాపోఽసతాం చ ప్రతిగ్రహగ్గ్ స్వాహా ॥',
+    'ఓం అగ్నిశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః । పాపేభ్యో రక్షంతామ్ ।\nయదహ్నా పాపమకార్షమ్ । మనసా వాచా హస్తాభ్యామ్ । పద్భ్యాముదరేణ శిశ్నా ।\nఅహస్తదవలుంపతు । యత్కించ దురితం మయి ।\nఇదమహం మామమృతయోనౌ । సత్యే జ్యోతిషి జుహోమి స్వాహా ॥'),
+   a:'Hold the right hand in the gokarna shape and pour in one uddharini of water. Recite the mantra and at స్వాహా sip the water, once, like an āchamanam.',t:'హస్తమును గోకర్ణాకృతిలో పెట్టి, ఒక ఉద్ధరిణెడు నీటిని పోసి, మంత్రము పఠించి ఆ నీటిని స్వీకరించవలెను.',f:SIP},
+  ACH]},
+ {t:'ద్వితీయ మార్జనం',e:'Second sprinkling',pg:'24–26',s:[
+  {m:'ఓం దధిక్రావ్ణ్ణ ఇతి మంత్రస్య । వామదేవ ఋషిః । అనుష్టుప్ ఛందః । సురభి మాతా దేవతా । మార్జనే వినియోగః ॥',a:VINI_A,t:VINI_T,f:vini},
+  {m:'ఓం దధిక్రావ్ణ్ణో అకారిషమ్ । జిష్ణోరశ్వస్య వాజినః ।\nసురభినో ముఖాకరత్ ప్రణ ఆయూగ్ంషి తారిషత్ ॥',a:'Two sentences, two sprinkles: dip the right thumb in the uddharini and sprinkle water on your head at each.',t:'రెండు వాక్యములను పఠించుచు రెండు మారులు బొటనవ్రేలితో ఉద్ధరిణెలోని నీటినితాకి శిరముపై చల్లుకోవలెను.',f:fg(fx(SPRINKLE,times(2)))},
+  {m:APO,a:'Nine lines again, nine sprinkles on the head, as in the first mārjanam.',t:'జలములతో తొమ్మిది మారులు మార్జనము చేసికోవలెను.',f:fg(fx(SPRINKLE,times(9)))},
+  {m:'హిరణ్యవర్ణాః శుచయః పావకాః యాసు జాతః కశ్యపో యాస్వింద్రః ।\nఅగ్నిం యా గర్భం దధిరే విరూపాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nయాసాగ్ం రాజా వరుణో యాతి మధ్యే సత్యానృతే అవపశ్యం జనానామ్ ।\nమధుశ్చుతః శుచయో యాః పావకాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nయాసాం దేవా దివి కృణ్వంతి భక్షం యా అంతరిక్షే బహుధా భవంతి ।\nయాః పృథివీం పయసోందంతి శుక్రాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nశివేన మా చక్షుషా పశ్యతాపశ్శివయా తనువోప స్పృశత త్వచం మే ।\nసర్వాగ్ం అగ్నీగ్ంరప్సుషదో హువే వో మయి వర్చో బలమోజో నిధత్త ॥',a:'Four verses, four sprinkles on the head.',t:'ఈ మంత్రమునందలి నాలుగు వాక్యములతో నాలుగు సారులు మార్జనము చేసికోవలెను.',f:fg(fx(SPRINKLE,times(4)))}]},
+ {t:'పాపవిమోచనం',e:'Releasing sins (aghamarshaṇam)',pg:'26',s:[
+  {m:'ద్రుపదాదివ ముముచానః స్విన్నః స్నాత్వీ మలాదివ ।\nపూతం పవిత్రేణేవాజ్యమ్ ఆపశ్శుంధంతు మైనసః ॥',a:'Hold the right hand in gokarna and pour in water. Charge it with the mantra, bring the hand near the nose, hold the breath, and throw the water away to your LEFT.',t:'కుడిహస్తమును గోకర్ణాకృతిలో బెట్టి ఉద్ధరిణెతో జలములను పోసి, మంత్రముతో అభిమంత్రించి హస్తమును నాసికవద్దకు గొనిపోయి, ఊపిరిని బంధించి ఆ నీటిని ఎడమవైపుకు చల్లుకోవలెను.',
+   f:fg({z:'face',R:R({ext:'mrl',tuck:[-5,-31]},[-21,-20],[152,104],98),ov:arrow('M196 120 Q226 130 238 160')+'<text x="246" y="178" text-anchor="end" class="lbl" style="font-size:9px">its left · ఎడమ</text>'})},
+  ACH,PRA]},
+ {t:'అర్ఘ్యప్రదానం',e:'Offering water to the sun',pg:'27–29',s:[
+  {m:V(PURVOKTA+'ప్రాతస్సంధ్యార్ఘ్య ప్రదానం యథాకాలోచిత అర్ఘ్యప్రదానం కరిష్యే ॥',PURVOKTA+'మాధ్యాహ్నిక సంధ్యార్ఘ్యత్రయ ప్రదానం కరిష్యే ॥',PURVOKTA+'సాయం సంధ్యార్ఘ్య ప్రదానం యథాకాలోచిత అర్ఘ్యప్రదానం కరిష్యే ॥'),a:'Say the short sankalpam (laghu sankalpam) and touch the water.',t:'లఘు సంకల్పము చెప్పి, నీటిని తాకవలెను.',f:fg(TOUCHPOT)},
+  {m:'ఓం ఓంకారస్య ఇతి మంత్రస్య । బ్రహ్మా ఋషిః । గాయత్రీ ఛందః । పరమాత్మా దేవతా । అర్ఘ్యప్రదానే వినియోగః ॥',a:VINI_A,t:VINI_T,f:vini},
+  {m:V(GAY_FULL.replace('ప్రచోదయాత్ ॥','ప్రచోదయాత్ స్వాహా ॥'),'ఓం హగ్ంసః శుచిషద్వసురంతరిక్షసద్ధోతా వేదిషదతిథిర్దురోణసత్ ।\nనృషద్వరసదృతసద్వ్యోమసదబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్ ॥\n\n(2వ, 3వ అర్ఘ్యం:)\n'+GAY,GAY_FULL),
+   a:V('Stand facing the sun (east). Fill both joined palms with water, lift the right heel slightly, recite, and let the water fall into the plate. Give 3 arghyas.','Stand facing the sun. Give 3 arghyas: the first with the హంసః శుచిషత్ mantra, the next two with Gayatri.','Sit facing the sun (west). Fill both joined palms and give 3 arghyas with Gayatri.'),
+   t:'దోసిలి నిండుగ నీటిని గ్రహించి, సూర్యాభిముఖముగ (ప్రాతః, మధ్యాహ్నం నిలబడి; సాయంకాలం కూర్చొని), కుడిమడమను కొంచెము ఎత్తి, మంత్రము పఠించి ఆ నీటిని పళ్ళెరమునందు వదలవలెను.',
+   n:'If the proper time has passed (కాలాతీతం), first give one extra prāyaśchitta arghya with the full Gayatri and the seven vyāhṛtis, then the main ones: 4 in all at morning and evening (book p. 27–28).',f:AG}]},
+ {t:'సజల ప్రదక్షిణం',e:'Turning around with water',pg:'29–30',s:[
+  {m:'ఓం ఉద్యంతమస్తం యంతమాదిత్యమభిధ్యాయన్ కుర్వన్ బ్రాహ్మణో విద్వాన్ సకలం భద్రమశ్నుతే అసావాదిత్యో బ్రహ్మేతి బ్రహ్మైవ సన్ బ్రహ్మాప్యేతి య ఏవం వేద ॥\nఅసావాదిత్యో బ్రహ్మ ॥',a:'Take water in the hand. Recite while turning around in place, clockwise. Then, saying “అసావాదిత్యో బ్రహ్మ”, circle the water clockwise around your head and let it go.',t:'చేతిలోనికి నీటినిగ్రైకొని, మంత్రమును పఠించుచు ప్రదక్షిణమును చేయాలి. తరువాత “అసావాదిత్యో బ్రహ్మ” అనుచు ఆ నీటిని శిరముచుట్టూ ప్రదక్షిణముగ త్రిప్పి విడువవలెను.',f:fg(fx(SPRINKLE,circleHead))},
+  ACH,PRA]},
+ {t:'సంధ్యాంగ తర్పణం',e:'Water offerings to the sandhya devatas',pg:'30–31',s:[
+  {m:V('పూర్వోక్త ప్రాతః సంధ్యాంగ తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం గాయత్రీం తర్పయామి ।\nఓం బ్రాహ్మీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥','మాధ్యాహ్నిక తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం సావిత్రీం తర్పయామి ।\nఓం రౌద్రీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥','ఓం సాయం సంధ్యాంగ తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం సరస్వతీం తర్పయామి ।\nఓం వైష్ణవీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥'),
+   a:'Take water in the right palm and let it flow out over the fingertips (deva-tīrtha) into the plate, once at each తర్పయామి: 4 times.',t:'జలమును చేతిలో పోసికొని, దేవతీర్థముతో (వ్రేళ్ళ చివరలతో) తర్పణమును విడువవలెను.',
+   f:fg({z:'body',R:R({ext:'imrl'},'m',[160,300],178,'imrl'),ov:drops(160,322)+drops(160,340)})},
+  ACH]},
+ {t:'గాయత్రీ ఆవాహనం',e:'Inviting Gayatri Devi',pg:'31–33',s:[
+  {m:'ఓమిత్యేకాక్షరం బ్రహ్మ । అగ్నిర్దేవతా । బ్రహ్మ ఇత్యార్షమ్ । గాయత్రం ఛందమ్ । పరమాత్మం సరూపమ్ । సాయుజ్యం వినియోగమ్ ॥',a:'Recite with the āvāhana mudra: palms open and joined, drawing them toward you as if inviting the Devi in.',t:'ఆవాహన ముద్రలతో ఈ క్రింది మంత్రములను పఠింపవలెను.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'ఆయాతు వరదా దేవీ అక్షరం బ్రహ్మ సమ్మితమ్ ।\nగాయత్రీం ఛందసాం మాతేదం బ్రహ్మ జుషస్వ మే ।\nయదహ్నాత్కురుతే పాపం తదహ్నాత్ప్రతిముచ్యతే ।\nయద్రాత్రియాత్కురుతే పాపం తద్రాత్రియాత్ప్రతిముచ్యతే ।\nసర్వవర్ణే మహాదేవి సంధ్యావిద్యే సరస్వతి ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'ఓజోఽసి సహోఽసి బలమసి భ్రాజోఽసి దేవానాం ధామనామాసి విశ్వమసి విశ్వాయుః సర్వమసి సర్వాయురభిభూరోమ్ ।\nగాయత్రీమావాహయామి । సావిత్రీమావాహయామి । సరస్వతీమావాహయామి ।\nఛందర్షీనావాహయామి । శ్రియమావాహయామి । బలమావాహయామి ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'గాయత్ర్యా గాయత్రీ ఛందో విశ్వామిత్ర ఋషిః సవితా దేవతా ।\nఅగ్నిర్ముఖమ్ । బ్రహ్మా శిరః । విష్ణుర్హృదయమ్ । రుద్రః శిఖా । పృథివీ యోనిః ।\nప్రాణాపాన వ్యానోదాన సమానా సప్రాణా శ్వేతవర్ణా సాంఖ్యాయన సగోత్రా గాయత్రీ చతుర్విగ్ంశత్యక్షరా త్రిపదా షట్కుక్షిః పంచశీర్షోపనయనే వినియోగః ॥',a:'Say the Gayatri viniyoga.'},
+  {...PRA,a:'Prāṇāyāmam with the full Gayatri mantra (shown in the timer), then āchamanam on the next screen.'},ACH]},
+ {t:'గాయత్రీ జప సంకల్పం',e:'Resolve for the Gayatri japa',pg:'33',s:[
+  {...PRA,a:'Say “ఓం భూః … సువరోమ్” in full and do prāṇāyāmam.'},
+  {m:V(PURVOKTA+'ప్రాతః సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'మాధ్యాహ్నిక సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'సాయం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥'),a:'Say the japa sankalpam and touch the water with a finger. If you will do 108, you may say అష్టోత్తరశత; for 28, అష్టావింశతి.',t:'యని నీటిని వ్రేలితో తాకవలెను. (అష్టోత్తరశత, అష్టావింశతి సంఖ్యానుసారము మార్చుకోవలెను.)',f:fg(TOUCHPOT)}]},
+ {t:'కరన్యాసం',e:'Touches on the hands',pg:'33–34',s:K.map(x=>({m:x.m,a:x.a,t:x.t,f:()=>twoHands(x.pose,x.hl,x.note)}))},
+ {t:'అంగన్యాసం',e:'Touches on the body',pg:'34–35',s:G.map(x=>({m:x.m,a:x.a,t:x.t,f:fg(x.d)}))},
+ {t:'ధ్యానం',e:'Meditating on Gayatri Devi',pg:'35',s:[
+  {m:'ముక్తా విద్రుమ హేమ నీల ధవళచ్ఛాయైర్ముఖైస్త్రీక్షణైః\nయుక్తామిందు నిబద్ధ రత్న మకుటాం తత్త్వార్థ వర్ణాత్మికామ్ ।\nగాయత్రీం వరదాభయాంకుశ కశాః శుభ్రం కపాలం గదాం\nశంఖం చక్రమథారవింద యుగళం హస్తైర్వహంతీం భజే ॥\n\nయో దేవః సవితాఽస్మాకం ధియో ధర్మాది గోచరాః ।\nప్రేరయేత్తస్య యద్భర్గస్తద్వరేణ్యముపాస్మహే ॥',a:'Sit still, close your eyes, and picture Gayatri Devi: five faces in the colours of pearl, coral, gold, blue and white, three eyes each, a crown with the moon, holding the boon and fearless gestures, goad, whip, skull, mace, conch, discus and two lotuses.',f:fg({})}]},
+ {t:'చతుర్వింశతి ముద్రలు',e:'The 24 mudras before japa',pg:'36–38',s:[
+  {wide:1,h:()=>`<ol class="mini" style="columns:2 12em">${'సుముఖం సంపుటం వితతం విస్తృతం ద్విముఖం త్రిముఖం చతుర్ముఖం పంచముఖం షణ్ముఖం అధోముఖం వ్యాపకాంజలికం శకటం యమపాశం గ్రథితం సమ్ముఖోన్ముఖం ప్రలంబం ముష్టికం మత్స్యం కూర్మం వరాహకం సింహాక్రాంతం మహాక్రాంతం ముద్గరం పల్లవం'.split(' ').map(x=>`<li>${x}</li>`).join('')}</ol><p class="te">చతుర్వింశతి ముద్రావై గాయత్ర్యాం సుప్రతిష్ఠితాః । ఇతి ముద్రా న జానాతి గాయత్రీ నిష్ఫలా భవేత్ ॥</p>`,a:'Show the 24 mudras one after the other, following the pictures from your book. Learn them from your guru.',t:'గాయత్రీ ముద్రలను గురువుద్వారా అభ్యసించి, జప ప్రారంభములో 24 ముద్రలను ప్రదర్శింపవలెను.',f:()=>`<div class="mud"><a href="img/m24a.jpg" target="_blank"><img src="img/m24a.jpg" alt="Gayatri mudras 1 to 12, from the book page 37"></a><a href="img/m24b.jpg" target="_blank"><img src="img/m24b.jpg" alt="Gayatri mudras 13 to 24, from the book page 38"></a></div>`}]},
+ {t:'గాయత్రీ జపం',e:'Gayatri japa',pg:'36, 39',s:[
+  {m:GAY,a:V('Stand for the morning japa. Cover the right hand with a cloth and count on the finger segments with the thumb. 108 times, or at least 28.','Sit for the midday japa. Cover the right hand with a cloth and count on the finger segments. 108 times, or at least 28.','Sit for the evening japa. Cover the right hand with a cloth and count on the finger segments. 108 times, or at least 28.'),t:'ప్రాతః కాలమునందు నిలబడియు, మధ్యాహ్న సాయం సంధ్యల యందు కూర్చొనియు జపింపవలెను. ప్రతిదినము 108 లేదా 28 పర్యాయములు.',x:()=>japa()}]},
+ {t:'అష్ట ముద్రలు · సమర్పణం',e:'The 8 closing mudras and offering the japa',pg:'39–40',s:[
+  {m:'సురభిర్జ్ఞాన చక్రే చ యోనిః కూర్మోఽథ పంకజమ్ ।\nలింగం నిర్యాణ ముద్రా చేత్యష్ట ముద్రాః ప్రకీర్తితాః ॥\n\nఓం తత్సత్ బ్రహ్మార్పణమస్తు ॥',a:'Show the 8 closing mudras. Then take water in the hand and, saying ఓం తత్సత్ బ్రహ్మార్పణమస్తు, let it go into the plate.',t:'అష్టముద్రలను ప్రదర్శించి “ఓం తత్సత్ బ్రహ్మార్పణమస్తు” యని నీటిని చేతిలో పోసికొని, పళ్ళెరములో వదలవలెను.',wide:1,f:()=>`<div class="mud" style="grid-template-columns:1fr"><img src="img/m8.jpg" alt="The 8 closing mudras, from the book page 40" style="max-width:420px;margin:auto"></div>`}]},
+ {t:'జపానంతరం',e:'After japa: undoing the seal',pg:'39',s:[
+  ACH,PRA,
+  {a:'Say the japa sankalpam again, then repeat the karanyāsam and anganyāsam (stages 15–16).',t:'తిరిగి పూర్వము తెలుపబడిన విధముగ సంకల్పములను ఆచరించి, కరన్యాస, అంగన్యాసములను గావించవలెను.',h:NYL},
+  {m:'ఓం భూర్భువస్సువరోమితి దిగ్విమోకః ॥',a:'Release the binding of the directions: hands up, palms facing, snap the middle finger against the thumb, as in digbandha.',t:'“ఓం భూర్భువస్సువరోమితి దిగ్విమోకః” యని చెప్పుకొని, దిగ్బంధనములను విడిచిపెట్టవలెను.',f:fg(G[6].d)}]},
+ {t:'ఉపస్పర్శనం',e:'Āchamanam with touches, before sūryopasthānam',pg:'41',s:[
+  {m:'ఓం ఆచమ్య … ఓం',a:'Saying ఓం, sip water three times as in āchamanam.',t:'“ఓం” యని ఉచ్చరింపుచు మూడుసారులు జలమును పుచ్చుకోవలెను.',f:SIP},
+  {m:'ద్విః పరిమృజ్య',a:'Pour water into the palm, dip the right thumb in it, and wipe the lips with it: left to right, then right to left.',t:'నీటిని అరచేతిలోపోసికొని, ఆ నీటిలో కుడి చేతిబొటన వ్రేలినిముంచి, ఆ వ్రేలితో ఎడమ నుండి కుడికి, కుడి నుండి ఎడమకు పెదవులను తుడుచుకోవలెను.',f:fg(A[3].d)},
+  {m:'సకృదుపస్పృశ్య',a:'With water, wipe the left palm with the right palm, and the right palm with the left.',t:'జలముతో ఎడమ అరచేతిని కుడి అరచేతితోను, కుడి అరచేతిని ఎడమ అరచేతితోను తుడుచుకోవలెను.',f:fg(A[2].d)},
+  {m:'యత్సవ్యం పాణిమ్',a:'Sprinkle water on the palms in the same way.',t:'నీటిని పైవిధముగనే అరచేతులయందు చల్లుకోవలెను.',f:fg(A[6].d)},
+  {m:'పాదమ్',a:'With the right hand, sprinkle water on the right and left feet.',t:'కుడిచేతితో నీటిని కుడి, ఎడమపాదములపై చల్లుకోవలెను.',f:fg(A[7].d)},
+  {m:'ప్రోక్షిత శిరః',a:'Pour water into the right hand and sprinkle it on the head.',t:'జలమును కుడిచేతిలో పోసికొని, శిరము మీద ప్రోక్షించుకోవలెను.',f:fg(A[8].d)},
+  {m:'చక్షుషీ',a:'Sprinkle water on the right and left eyes.',t:'కుడి, ఎడమ నేత్రములమీద జలమును ప్రోక్షించుకోవలెను.',f:fg({...A[12].d,ring:['eyeR','eyeL']})},
+  {m:'నాసికే',a:'Sprinkle water on the right and left sides of the nose.',t:'నాసికమీద కుడిప్రక్క ఎడమప్రక్క జలమును ప్రోక్షించుకోవలెను.',f:fg(A[10].d)},
+  {m:'శ్రోత్రే',a:'Sprinkle water on the right and left ears.',t:'కుడి, ఎడమచెవులమీద జలమును ప్రోక్షించుకోవలెను.',f:fg({...A[14].d,ring:['earR','earL']})},
+  {m:'హృదయమాలభ్య',a:'Sprinkle water on the heart. Then stand up and face the sun.',t:'హృదయము మీద జలమును ప్రోక్షించుకోవలెను. (పిమ్మట లేచి, సూర్యభగవానుని కెదురుగ నిలబడి, సూర్యోపస్థాన మంత్రములను పఠింపవలెను.)',f:fg(A[16].d)}]},
+ {t:'సూర్యోపస్థానం',e:'Praising the sun, standing',pg:'42–44',s:[
+  {m:V('ఓం మిత్రస్య చర్షణీధృతః శ్రవో దేవస్య సానసిమ్ । సత్యం చిత్రశ్రవస్తమమ్ ॥\nమిత్రో జనాన్ యాతయతి ప్రజానన్ మిత్రో దాధార పృథివీముత ద్యామ్ ।\nమిత్రః కృష్టీరనిమిషాఽభిచష్టే సత్యాయ హవ్యం ఘృతవద్విధేమ ॥\nప్ర స మిత్ర మర్తో అస్తు ప్రయస్వాన్ యస్త ఆదిత్య శిక్షతి వ్రతేన ।\nన హన్యతే న జీయతే త్వోతో నైనమగ్ంహో అశ్నోత్యంతితో న దూరాత్ ॥',
+   'ఓం ఆ సత్యేన రజసా వర్తమానో నివేశయన్నమృతం మర్త్యం చ ।\nహిరణ్యయేన సవితా రథేనాఽఽదేవో యాతి భువనా విపశ్యన్ ॥\nఉద్వయం తమసస్పరి పశ్యంతో జ్యోతిరుత్తరమ్ ।\nదేవం దేవత్రా సూర్యమగన్మ జ్యోతిరుత్తమమ్ ॥\nఉదుత్యం జాతవేదసం దేవం వహంతి కేతవః । దృశే విశ్వాయ సూర్యమ్ ॥\nచిత్రం దేవానాముదగాదనీకం చక్షుర్మిత్రస్య వరుణస్యాగ్నేః ।\nఆప్రా ద్యావాపృథివీ అంతరిక్షగ్ం సూర్య ఆత్మా జగతస్తస్థుషశ్చ ॥\nతచ్చక్షుర్దేవహితం పురస్తాచ్ఛుక్రముచ్చరత్ ।\nపశ్యేమ శరదశ్శతం జీవేమ శరదశ్శతం నందామ శరదశ్శతం మోదామ శరదశ్శతం\nభవామ శరదశ్శతగ్ం శృణవామ శరదశ్శతం ప్రబ్రవామ శరదశ్శతమజీతాస్స్యామ శరదశ్శతం\nజ్యోక్చ సూర్యం దృశే ॥\nయ ఉదగాన్మహతోఽర్ణవాద్విభ్రాజమానస్సరిరస్య మధ్యాత్\nస మా వృషభో లోహితాక్షస్సూర్యో విపశ్చిన్మనసా పునాతు ॥',
+   'ఓం ఇమం మే వరుణ శ్రుధీ హవమద్యా చ మృడయ । త్వామవస్యురాచకే ॥\nతత్త్వా యామి బ్రహ్మణా వందమానస్తదాశాస్తే యజమానో హవిర్భిః ।\nఅహేడమానో వరుణేహ బోధ్యురుశగ్ంస మా న ఆయుః ప్రమోషీః ॥\nయచ్చిద్ధి తే విశో యథా ప్రదేవ వరుణ వ్రతమ్ । మినీమసి ద్యవిద్యవి ॥\nయత్కించేదం వరుణ దైవ్యే జనేఽభిద్రోహం మనుష్యాశ్చరామసి ।\nఅచిత్తీ యత్తవ ధర్మా యుయోపిమ మా నస్తస్మాదేనసో దేవ రీరిషః ॥\nకితవాసో యద్రిరిపుర్న దీవి యద్వా ఘా సత్యముత యన్న విద్మ ।\nసర్వా తా విష్య శిథిరేవ దేవాథా తే స్యామ వరుణ ప్రియాసః ॥'),
+   a:V('Stand facing the sun (east) with palms joined and recite.','Stand facing the sun with palms joined and recite.','Stand facing west with palms joined and recite.'),t:'సూర్యభగవానుని కెదురుగ నిలబడి, సూర్యోపస్థాన మంత్రములను పఠింపవలెను.',f:namaskarFig}]},
+ {t:'దిగ్దేవతా నమస్కారం',e:'Bowing to the directions',pg:'45–46',s:DIGS.map(([w,lab,k],i)=>({m:`${i?'':'ఓం '}నమః ${w} దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంత్యేతాభ్యశ్చ నమః ॥`,a:`Turn to face ${lab.split(' · ')[1]} and bow.${i===0?' Go round clockwise, one direction at each line.':''}`,t:`${lab.split(' · ')[0]} వైపు తిరిగి నమస్కరించవలెను.${i===0?' (మంత్రములను పఠించుచు ఆ యా దిశలకు తిరిగి, ప్రదక్షిణముగా నమస్కరించవలెను.)':''}`,f:()=>compass(k)}))},
+ {t:'మునులకు నమస్కారం',e:'Bowing to the sages',pg:'46',s:[
+  {m:'నమో గంగా యమునయోర్మధ్యే యే వసంతి తే మే ప్రసన్నాత్మానశ్చిరంజీవితం వర్ధయంతి ।\nనమో గంగా యమునయోర్మునిభ్యశ్చ నమో నమో గంగా యమునయోర్మునిభ్యశ్చ నమః ॥',a:'Bow with joined palms.',f:namaskarFig}]},
+ {t:'సంధ్యాదేవతా నమస్కారం',e:'Bowing to the sandhya devatas',pg:'46–47',s:[
+  {m:'సంధ్యాయై నమః । సావిత్ర్యై నమః । గాయత్ర్యై నమః । సరస్వత్యై నమః ।\nసర్వాభ్యో దేవతాభ్యో నమః । దేవేభ్యో నమః । ఋషిభ్యో నమః । మునిభ్యో నమః ।\nగురుభ్యో నమః । పితృభ్యో నమః ।\nకామోఽకార్షీన్నమో నమః । మన్యురకార్షీన్నమో నమః ।\nపృథివ్యాపస్తేజో వాయురాకాశాత్ । ఓం నమో భగవతే వాసుదేవాయ ॥\nయాగ్ం సదా సర్వభూతాని చరాణి స్థావరాణి చ ।\nసాయం ప్రాతర్నమస్యంతి సా మా సంధ్యాఽభిరక్షతు ॥',a:'Bow with joined palms.',f:namaskarFig}]},
+ {t:'హరిహర స్మరణం',e:'Remembering Shiva and Vishnu as one',pg:'47',s:[
+  {m:'శివాయ విష్ణురూపాయ శివరూపాయ విష్ణవే ।\nశివస్య హృదయం విష్ణుః విష్ణోశ్చ హృదయగ్ం శివః ॥\nయథా శివమయో విష్ణుః ఏవం విష్ణుమయః శివః ।\nయథాఽంతరం న పశ్యామి తథా మే స్వస్తిరాయుషి ॥\nనమో బ్రహ్మణ్యదేవాయ గోబ్రాహ్మణ హితాయ చ ।\nజగద్ధితాయ కృష్ణాయ గోవిందాయ నమో నమః ॥',a:'Recite with joined palms.',f:namaskarFig}]},
+ {t:'గాయత్రీ ఉద్వాసనం',e:'Bidding farewell to Gayatri Devi',pg:'47–48',s:[
+  {m:'ఉత్తమే శిఖరే జాతే భూమ్యాం పర్వతమూర్ధని ।\nబ్రాహ్మణేభ్యోఽభ్యనుజ్ఞాతా గచ్ఛ దేవి యథాసుఖమ్ ॥\nస్తుతో మయా వరదా వేదమాతా ప్రచోదయంతీ పవనే ద్విజాతా ।\nఆయుః పృథివ్యాం ద్రవిణం బ్రహ్మవర్చసం మహ్యం దత్త్వా ప్రజాతుం బ్రహ్మలోకమ్ ॥',a:'Recite with joined palms, bidding the Devi farewell.',f:namaskarFig}]},
+ {t:'నారాయణ నమస్కారం',e:'Bowing to Narayana',pg:'48',s:[
+  {m:'నమోఽస్త్వనంతాయ సహస్రమూర్తయే సహస్రపాదాక్షి శిరోరుబాహవే ।\nసహస్రనామ్నే పురుషాయ శాశ్వతే సహస్రకోటి యుగధారిణే నమః ॥',a:'Bow with joined palms.',f:namaskarFig}]},
+ {t:'భూమ్యాకాశ వందనం',e:'Bowing to the earth and the sky',pg:'48',s:[
+  {m:'ఇదం ద్యావాపృథివీ సత్యమస్తు । పితర్మాతర్యదిహోపబ్రువే వామ్ ।\nభూతం దేవానామవమే అవోభిః । విద్యామేషం వృజినం జీరదానుమ్ ॥',a:'Bow to the earth and the sky.',n:'The book gives only the mantra. Many touch the ground, then raise the joined palms to the sky. Follow your family’s way.',f:()=>compass(5)}]},
+ {t:'వాసుదేవ స్మరణం',e:'Remembering Vasudeva',pg:'48',s:[
+  {m:'ఆకాశాత్పతితం తోయం యథా గచ్ఛతి సాగరమ్ ।\nసర్వదేవ నమస్కారః కేశవం ప్రతిగచ్ఛతి ॥\nసర్వవేదేషు యత్పుణ్యం సర్వతీర్థేషు యత్ఫలమ్ ।\nతత్ఫలం పురుష ఆప్నోతి స్తుత్వా దేవం జనార్దనమ్ ॥ స్తుత్వా దేవం జనార్దనం ఓం నమ ఇతి ॥\nవాసనాద్వాసుదేవస్య వాసితం భువనత్రయమ్ ।\nసర్వభూత నివాసోఽసి వాసుదేవ నమోఽస్తు తే ॥ శ్రీ వాసుదేవ నమోఽస్తు తే ఓం నమ ఇతి ॥',a:'Recite with joined palms.',f:namaskarFig}]},
+ {t:'అభివాదం',e:'Introducing yourself with your lineage',pg:'49',s:[{x:abhivadana}]},
+ {t:'పరమేశ్వరార్పణం',e:'Offering it all to Parameshvara',pg:'49',s:[
+  ACH,
+  {m:'కాయేన వాచా మనసేంద్రియైర్వా బుద్ధ్యాఽఽత్మనా వా ప్రకృతేః స్వభావాత్ ।\nకరోమి యద్యత్సకలం పరస్మై నారాయణాయేతి సమర్పయామి ॥\n\nహరిః ఓం తత్సత్ । శ్రీ పరమేశ్వరార్పణమస్తు ॥',a:'Take water in the hand, recite, and offer the fruit of the whole sandhyavandanam to Parameshvara by letting the water go into the plate.',t:'ఉదకమునుగైకొని, శ్లోకమును చదువుచు కర్మఫలమును పరమేశ్వర అర్పణమని చెప్పి జలమును పళ్ళెరములో వదలవలెను.',f:SIP,end:1}]}
+];
+
+function abhivadana(){
+ const {ab}=arghya(),v=k=>esc(sk[k]||'');
+ view.innerHTML=`<div class="grid"><div class="stage">${ab}</div><div class="panel">
+ <p class="act">Cross your arms: the left hand holds the right ear and the right hand holds the left ear. Say your pravara, gotra, sūtra, śākhā and name, then bow.</p>
+ <p class="te">తన ఎడమ చేతితో కుడిచెవిని, కుడిచేతితో ఎడమచెవిని పట్టుకొని, ప్రవర, గోత్రము, సూత్రము, వేదశాఖ, నామములను చెప్పుకొని నమస్కార భావమును పొందవలెను.</p>
+ <div class="mantra long" id="abt"></div>
+ <details style="margin-top:10px"><summary class="small" style="min-height:44px;display:flex;align-items:center;cursor:pointer">✎ Fill in your pravara, gotra, sūtra, śākhā, name</summary>
+ <style>.f2{display:grid;gap:4px;margin:0 0 10px}.f2 label{font-size:14px;color:var(--mut)}.f2 input{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}</style>
+ ${[['pravara','ప్రవర','ఉదా: ఆంగీరస బార్హస్పత్య భారద్వాజ త్రయార్షేయ'],['gotra','గోత్రం','ఉదా: భారద్వాజ'],['sutra','సూత్రం','ఉదా: ఆపస్తంబ'],['shakha','శాఖ','ఉదా: కృష్ణయజుశ్శాఖ'],['name','నామధేయం','ఉదా: … శర్మ']].map(([k,l,p])=>`<div class="f2"><label for="ab_${k}">${l}</label><input id="ab_${k}" data-k="${k}" value="${v(k)}" placeholder="${p}"></div>`).join('')}
+ </details></div></div>`;
+ const draw=()=>{const g=(k,ph)=>sk[k]&&sk[k].trim()?`<mark style="background:none;color:var(--red)">${esc(sk[k].trim())}</mark>`:`<span class="small">${ph}</span>`;
+  document.getElementById('abt').innerHTML=`చతుస్సాగర పర్యంతం గోబ్రాహ్మణేభ్యః శుభం భవతు ।\n${g('pravara','(ప్రవర)')} ప్రవరాన్విత ${g('gotra','(గోత్ర)')} గోత్రః ${g('sutra','(సూత్ర)')} సూత్రః ${g('shakha','(శాఖ)')} అధ్యాయీ ${g('name','(నామ)')} శర్మా అహం భో అభివాదయే ॥`};
+ draw();view.querySelectorAll('input[data-k]').forEach(i=>i.oninput=()=>{sk[i.dataset.k]=i.value;skSave();draw()});
+}
+
+/* flatten */
+const SCR=[];J.forEach((g,gi)=>g.s.forEach((s,k)=>SCR.push({g:gi,k,s})));
+const hasV=s=>Object.values(s).some(v=>v&&v.V);
+const guessTime=()=>{const h=new Date().getHours();return h<11?0:h<16?1:2};
+const st={i:0,time:guessTime(),mode:'j',seen:0};
+try{const o=JSON.parse(localStorage.getItem('sv2')||'{}');if(o.i>=0&&o.i<SCR.length)st.i=o.i;st.seen=o.seen||0;if(o.day===new Date().toDateString()&&o.time!=null)st.time=o.time}catch(e){}
+const save=()=>{try{localStorage.setItem('sv2',JSON.stringify({i:st.i,time:st.time,seen:Math.max(st.seen,st.i),day:new Date().toDateString()}))}catch(e){}};
+const main=$('#main'),side=$('#side');
+
+function renderSide(){
+ const cur=SCR[st.i].g;
+ side.innerHTML=`<div class="close"><b>అన్ని దశలు · All stages</b><button id="sclose">✕ Close</button></div><ol>${J.map((g,gi)=>{const first=SCR.findIndex(x=>x.g===gi),tv=g.s.some(hasV);
+  return `<li><button class="st${gi<cur?' done':''}" data-go="${first}" aria-current="${gi===cur}"><b>${gi+1}</b><span>${g.t}<small>${g.e}</small></span>${tv?`<span class="tk" title="Changes with the time of day">${TMI[st.time]}</span>`:''}</button></li>`}).join('')}</ol>`;
+}
+function renderSeg(){$('#seg').innerHTML=TM.map((t,i)=>`<button data-time="${i}" aria-pressed="${st.time===i}">${TMI[i]} ${t}</button>`).join('')}
+
+function render(){
+ clearInterval(pt);pt=null;clearInterval(jt);clearInterval(skTimer);
+ renderSeg();save();
+ if(st.mode==='book'){side.style.display='none';main.innerHTML=`<p><button class="hb" style="background:var(--sf)" data-back="1">← సంధ్యావందనానికి తిరిగి · Back to the journey</button></p><div id="host"></div>`;view=$('#host');bookTab();$('.foot').style.display='none';return}
+ side.style.display='';$('.foot').style.display='';
+ const S=SCR[st.i],G=J[S.g],s=S.s,n=G.s.length;
+ renderSide();
+ $('#barf').style.width=((st.i+1)/SCR.length*100)+'%';
+ const m=rv(s.m),fig=s.f?s.f():'';
+ const txt=`${m?`<div class="mantra${m.length>60?' long':''}">${m}</div>`:''}${s.a?`<p class="act">${rv(s.a)}</p>`:''}${s.t?`<p class="te">${rv(s.t)}</p>`:''}${s.n?`<p class="note">${rv(s.n)}</p>`:''}${s.h?s.h():''}
+  ${s.end?`<div class="fin"><div class="big">సంధ్యావందనం సమాప్తమ్</div><p class="small">Sandhyavandanam is complete. 🙏</p></div>`:''}`;
+ main.innerHTML=`<div class="kick"><span>దశ ${S.g+1} / ${J.length} · Stage ${S.g+1} of ${J.length}</span><span class="pg">పుస్తకం పేజీ ${G.pg}</span></div>
+ <h2 class="sth">${G.t}<small>${G.e}</small></h2>
+ ${hasV(s)?`<span class="tpill">${TMI[st.time]} ${TM[st.time]} సంధ్య · this part changes with the time of day</span>`:''}
+ ${n>1?`<div class="dots">${G.s.map((_,k)=>`<i class="${k===S.k?'on':k<S.k?'past':''}"></i>`).join('')}<span>${S.k+1} / ${n}</span></div>`:'<div style="height:10px"></div>'}
+ ${s.x?`${txt.trim()?`<div class="panel" style="margin-bottom:16px">${txt}</div>`:''}<div id="host"></div>`:fig&&s.wide?`<div class="stage" style="position:static;margin-bottom:16px">${fig}</div><div class="panel">${txt}</div>`:fig?`<div class="grid"><div class="stage">${fig}</div><div class="panel">${txt}</div></div>`:`<div class="panel">${txt}</div>`}`;
+ if(s.x){view=$('#host');s.x()}
+ $('#prev').disabled=st.i===0;
+ const nx=SCR[st.i+1];$('#next').innerHTML=nx?(nx.g!==S.g?`తరువాత →<small>${J[nx.g].t}</small>`:'తరువాత →<small>Next</small>'):'✓ పూర్తి<small>Done</small>';
+ $('#next').disabled=!nx;
+}
+function go(i){i=Math.max(0,Math.min(SCR.length-1,i));if(i===st.i&&st.mode==='j')return;st.i=i;st.mode='j';side.classList.remove('open');render();scrollTo({top:0,behavior:'auto'})}
+
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-t],[data-mv],[data-go]');if(!t)return;
- if(t.dataset.t){if(st.tab===t.dataset.t)return;clearInterval(pt);clearInterval(jt);st.tab=t.dataset.t}
- const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;
- if(t.dataset.mv)st[key]=Math.max(0,Math.min(Lst.length-1,st[key]+ +t.dataset.mv));
- if(t.dataset.go)st[key]=+t.dataset.go;
- render();if(t.dataset.mv||t.dataset.go)toStage();else if(t.dataset.t)scrollTo({top:0});
+ const t=e.target.closest('[data-go],[data-time],#prev,#next,#listb,#sclose,#bookb,[data-back]');if(!t)return;
+ if(t.id==='prev')go(st.i-1);else if(t.id==='next')go(st.i+1);
+ else if(t.id==='listb'){side.classList.add('open');side.querySelector('[aria-current=true]')?.scrollIntoView({block:'center'})}
+ else if(t.id==='sclose')side.classList.remove('open');
+ else if(t.id==='bookb'){st.mode=st.mode==='book'?'j':'book';render();scrollTo({top:0})}
+ else if(t.dataset.back){st.mode='j';render()}
+ else if(t.dataset.time!=null){st.time=+t.dataset.time;render()}
+ else if(t.dataset.go!=null)go(+t.dataset.go);
 });
-document.addEventListener('keydown',e=>{if(!['achaman','nyasa'].includes(st.tab))return;const key=st.tab==='achaman'?'a':'k',Lst=st.tab==='achaman'?A:NY;if(e.key==='ArrowRight'){st[key]=Math.min(Lst.length-1,st[key]+1);render()}if(e.key==='ArrowLeft'){st[key]=Math.max(0,st[key]-1);render()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.a&&d.open){const x=A[+d.dataset.a],b=d.querySelector('.fg');if(!b.innerHTML)b.innerHTML=x.gok?gokarna():figure(x.d)}},true);
+document.addEventListener('keydown',e=>{if(st.mode!=='j'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(st.i+1);if(e.key==='ArrowLeft')go(st.i-1)});
+let sx=null,sy=null;
+main.addEventListener('touchstart',e=>{if(e.target.closest('input,select,textarea,#pages')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+main.addEventListener('touchend',e=>{if(sx==null||st.mode!=='j')return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8)go(st.i+(dx<0?1:-1))},{passive:true});
 if(!IN_CLAUDE){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='icon-192.png';document.head.appendChild(ai);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-if(st.a>=A.length)st.a=0;if(st.k>=NY.length)st.k=0;
 render();
 }
+
 </script>
 
 </body>

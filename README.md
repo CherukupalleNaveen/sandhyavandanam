@@ -1,6 +1,6 @@
 # సంధ్యావందనం — సంకల్పం
 
-A static web app: Telugu panchangam (amanta, Lahiri), auto-filled sankalpam, and illustrated sandhyavandanam steps.
+A static web app that walks through the whole sandhyavandanam as a journey (33 stages, book pp. 16–49), with morning, midday and evening versions, illustrated hand actions, mudra pictures from the book, a Telugu panchangam (amanta, Lahiri) and an auto-filled sankalpam.
 No server or build step: just these files.
 
 ## Host on GitHub Pages
@@ -22,7 +22,7 @@ Nothing is sent anywhere. On a new phone or browser, enter them once again.
 
 ## The book (PDF)
 
-The పుస్తకం tab opens the PDF inside the app. Each person picks the PDF once (for example from WhatsApp downloads); it is then saved on that phone.
+The 📖 పుస్తకం button opens the PDF inside the app. Each person picks the PDF once (for example from WhatsApp downloads); it is then saved on that phone.
 If you add the file to this repository as `book.pdf`, it opens automatically for everyone. Note that a public repository makes the book downloadable by anyone, so only do this if you're comfortable sharing it publicly.
 
 ## Updating
