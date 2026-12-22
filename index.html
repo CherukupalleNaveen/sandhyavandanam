@@ -91,7 +91,7 @@ h2.sth small{display:block;font:500 15px "Noto Sans Telugu",system-ui,sans-serif
 .foot .mid{flex:0 0 58px;font-size:22px}
 .foot button:disabled{opacity:.4}
 .vini{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vini figure{margin:0;text-align:center;font-size:13px;color:var(--mut)}.vini svg{max-height:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.cards figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.cards .mi{background:#fffaf2;padding:10px;height:190px}.cards img{width:100%;height:100%;object-fit:contain;display:block}.cards figcaption{padding:8px 10px 10px;display:grid;gap:3px;font-size:14px;line-height:1.45}.cards b{font:700 19px 'Anek Telugu',sans-serif;color:var(--red)}.cards .tt{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.cards figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.cards .mi{background:#fffaf2;padding:10px;height:190px}.cards img{width:100%;height:100%;object-fit:contain;display:block}.cards figcaption{padding:8px 10px 10px;display:grid;gap:3px;font-size:14px;line-height:1.45}.cards b{font:700 19px 'Anek Telugu',sans-serif;color:var(--red)}.cards .tt{color:var(--mut)}.cards .mi{position:relative}.cards .mi>svg{width:100%;height:100%;max-height:none}.cards .bk1{position:absolute;right:4px;bottom:4px;width:58px;height:62px;background:#fffaf2;border:1px solid var(--line);border-radius:8px;padding:3px;text-align:center}.cards .bk1 img{height:40px}.cards .bk1 i{display:block;font:500 10px/1.2 'Noto Sans Telugu',sans-serif;color:#7a5a40}.cards figcaption a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
 ol.mini{margin:6px 0;padding-inline-start:1.4em}ol.mini li{margin:2px 0}
 ol.mini details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
 ol.mini details[open]{background:var(--bg);border-radius:10px;padding:0 8px 8px}
@@ -100,7 +100,7 @@ ol.mini details .fg svg{max-height:240px;width:100%}
 .jc .n{font:700 34px "Anek Telugu";color:var(--red);min-width:4.5em;text-align:center;line-height:1}.jc .n small{display:block;font:400 13px sans-serif;color:var(--mut)}
 .jc .rs{flex:0 0 auto;background:transparent;color:var(--ink);border:2px solid var(--sf);font-size:15px;padding:0 12px}
 .fin{text-align:center;padding:16px}.fin .big{font:700 40px "Anek Telugu";color:var(--red)}
-@media(max-width:700px){.cards{grid-template-columns:1fr 1fr;gap:8px}.cards .mi{height:130px;padding:6px}.cards figcaption{font-size:13px}.top h1{font-size:19px}.seg button{padding:0 7px;font-size:13px}.hb{padding:0 9px}.layout{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.cards{grid-template-columns:1fr 1fr;gap:8px}.cards .mi{height:130px;padding:6px}.cards .mi:has(.bk1){height:auto}.cards .mi>svg{height:118px}.cards .bk1{position:static;width:auto;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}.cards .bk1 img{width:auto;height:36px}.cards figcaption{font-size:13px}.top h1{font-size:19px}.seg button{padding:0 7px;font-size:13px}.hb{padding:0 9px}.layout{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
  .stage svg{max-height:31vh}.grid{gap:12px}.hb .bt{display:none}.topin{gap:6px}.panel{padding:14px;border-radius:14px}.stage{padding:6px;border-radius:14px}
  .ctl{position:static}.sk>.panel:last-child{order:-1}}
 </style>
@@ -213,7 +213,7 @@ function figure(d){
  const hands={R:d.R||REST.R,L:d.L||REST.L};
  let arms='',hs='';
  for(const sd of['L','R']){const h=place(hands[sd]);arms+=arm(SH[sd],h.wrist,sd);hs+=h.svg}
- const vb=d.z==='face'?'70 6 180 236':d.z==='chest'?'60 110 200 262':'0 0 320 420';
+ const vb=d.vb?d.vb:d.z==='face'?'70 6 180 236':d.z==='chest'?'60 110 200 262':'0 0 320 420';
  return `<svg viewBox="${vb}" role="img" aria-label="figure showing the action">${DEFS}
  <ellipse cx="160" cy="396" rx="150" ry="14" fill="#000" opacity=".07"/>
  <path d="M64 372 Q118 386 196 350" stroke="var(--ol)" stroke-width="27" fill="none" stroke-linecap="round"/><path d="M64 372 Q118 386 196 350" stroke="url(#gS)" stroke-width="24" fill="none" stroke-linecap="round"/>
@@ -327,11 +327,11 @@ const A=[
 ];
 
 const K=[
- {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.',pose:{touch:'i'},hl:'t'},
- {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'i'},hl:'i'},
- {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'m'},hl:'m'},
- {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'r'},hl:'r'},
- {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'l'},hl:'l'},
+ {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.',pose:{touch:'i',ext:'imrl'},hl:'t'},
+ {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'i',ext:'imrl'},hl:'i'},
+ {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'m',ext:'imrl'},hl:'m'},
+ {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'r',ext:'imrl'},hl:'r'},
+ {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'l',ext:'imrl'},hl:'l'},
  {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.',pose:{ext:'timrl'},hl:'P',note:'<path d="M150 150 h60" stroke="var(--sf)" stroke-width="3" marker-start="url(#ar2)" marker-end="url(#ar2)"/><defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sf)"/></marker></defs><text x="180" y="140" text-anchor="middle" class="lbl">rub</text>'}
 ];
 const G=[
@@ -721,24 +721,43 @@ const MUP=[['సుముఖం','Hold the hands side by side with the fingers b
  ['యమపాశం','Make loose fists and hook the two index fingers together, like a noose.','పిడికిళ్ళు పట్టి, చూపుడువ్రేళ్ళను ఒకదానిలో ఒకటి మెలిక వేయాలి.'],
  ['గ్రథితం','Interlock the fingers of both hands.','రెండు చేతుల వ్రేళ్ళను ఒకదానిలో ఒకటి పెనవేయాలి.'],
  ['సమ్ముఖోన్ముఖం','One hand points up, the other points down onto it, with the fingertips meeting. Then change over.','ఒక చేయి పైకి, మరొకటి క్రిందికి ఉంచి వ్రేళ్ళ కొనలు కలపాలి; తరువాత మార్చాలి.'],
- ['ప్రలంబం','Hold the hands apart with the fingers loosely bent. Some teachers raise them to the shoulders.','చేతులను వేరుగా ఉంచి వ్రేళ్ళను కొద్దిగా వంచాలి.'],
- ['ముష్టికం','Make a fist with each hand.','రెండు చేతులను పిడికిలి పట్టాలి.'],
+ ['ప్రలంబం','Raise both hands beside the shoulders and bend the fingers in, thumbs toward the ears. The book draws the hands low in front.','రెండు చేతులను భుజముల ప్రక్కకు ఎత్తి వ్రేళ్ళను వంచాలి.'],
+ ['ముష్టికం','Close both raised hands into fists, thumbs pointing toward the ears. The book draws the fists together in front.','ఎత్తిన రెండు చేతులను పిడికిలి పట్టి, బొటనవ్రేళ్ళను చెవుల వైపు ఉంచాలి.'],
  ['మత్స్యం','The fish. The book draws the arched hands meeting; many place one palm on the back of the other, thumbs out like fins.','చేప ఆకారము (పుస్తకంలో “మీనము”).'],
  ['కూర్మం','The tortoise: one hand rests over the other like a shell. The finger holds are best learnt from a guru.','తాబేలు ఆకారము. వ్రేళ్ళ అమరికను గురువు వద్ద నేర్చుకోవాలి.'],
  ['వరాహకం','The boar: cross the forearms in front of the chest, one hand holding the other.','ముంజేతులను ఛాతీ ముందు చేర్చి, ఒక చేతితో మరొకటి పట్టుకోవాలి.'],
- ['సింహాక్రాంతం','Hands raised beside the ears with the fingers folded, as the book draws it. Some teachers raise both arms high.','చేతులను చెవుల ప్రక్కకు ఎత్తి వ్రేళ్ళను ముడవాలి.'],
- ['మహాక్రాంతం','Hands beside the ears, palms open and fingers straight.','చేతులను చెవుల ప్రక్కన, అరచేతులు తెరచి ఉంచాలి.'],
- ['ముద్గరం','The mace: right fist upright, supported by the left hand. Many rest the right elbow on the left palm.','కుడి పిడికిలిని నిలిపి, ఎడమ చేతితో ఆనించాలి.'],
- ['పల్లవం','The tender leaf: right hand open with loose fingers. The book shows it over the head.','కుడిచేతిని చిగురుటాకు వలె తెరచి ఉంచాలి.']];
+ ['సింహాక్రాంతం','Raise both arms high. The book draws folded hands beside the ears.','రెండు చేతులను పైకి ఎత్తాలి.'],
+ ['మహాక్రాంతం','Stretch both arms out to the sides. The book draws open palms beside the ears.','రెండు చేతులను ఇరువైపులా చాపాలి.'],
+ ['ముద్గరం','The mace: rest the right elbow on the left palm and hold the right fist upright. The book draws the left hand holding the fist.','కుడి మోచేతిని ఎడమ అరచేతిపై ఆనించి, పిడికిలిని నిలపాలి.'],
+ ['పల్లవం','The tender leaf: from mudgaram, open the right hand and spread the fingers. The book draws the hand over the head.','ముద్గరము నుండి కుడిచేతి వ్రేళ్ళను చిగురుటాకు వలె విప్పాలి.']];
 const MUU=[['సురభి','The cow: fingers pointing down, right little finger to left ring, left little to right ring, and index to middle in the same crossed way.','వ్రేళ్ళు క్రిందికి: చిటికెన–ఉంగరపు, చూపుడు–మధ్య వ్రేళ్ళను అడ్డముగా కలపాలి.'],
- ['జ్ఞానం','Join the thumb and index fingertips on both hands; keep the other fingers straight.','బొటన, చూపుడు వ్రేళ్ళ కొనలు కలిపి, మిగతా వ్రేళ్ళు చాపాలి.'],
+ ['జ్ఞానం','Join the thumb and index fingertips, other fingers straight, and hold both hands low in front, palms open. The book draws them beside the head.','బొటన, చూపుడు వ్రేళ్ళ కొనలు కలిపి, మిగతా వ్రేళ్ళు చాపి, చేతులను ముందుకు ఉంచాలి.'],
  ['చక్రం','The wheel: lay one palm crosswise on the other with the fingers spread.','ఒక అరచేతిపై మరొకటి అడ్డముగా ఉంచి వ్రేళ్ళను విస్తరించాలి.'],
  ['యోని','Hands joined with the fingers linked and the tips meeting in front. Learn the finger hold from a guru.','చేతులు కలిపి వ్రేళ్ళను పెనవేసి కొనలు చేర్చాలి; గురువు వద్ద నేర్చుకోవాలి.'],
  ['కూర్మం','The tortoise, as in the first set.','మొదటి ముద్రలలోని కూర్మము వలెనే.'],
  ['పంకజం','The lotus: heels of the hands together, fingers opening like petals.','మణికట్టులు కలిపి వ్రేళ్ళను పద్మము వలె విప్పాలి.'],
- ['లింగం','One fist above the other with the upper thumb pointing straight up.','ఒక పిడికిలిపై మరొకటి ఉంచి, బొటనవ్రేలిని నిలపాలి.'],
+ ['లింగం','Rest the right fist on the open left palm with the thumb pointing straight up. The book stacks one fist on the other.','ఎడమ అరచేతిపై కుడి పిడికిలిని ఉంచి, బొటనవ్రేలిని నిలపాలి.'],
  ['నిర్యాణం','Cross the wrists and join the palms. This is the closing mudra.','మణికట్టులను అడ్డముగా దాటించి అరచేతులు కలపాలి.']];
-const cards=(L,k,a,b)=>`<div class="cards">${L.slice(a,b).map(([n,e,t],i)=>`<figure><div class="mi"><img src="img/m/${k}${a+i+1}.svg" alt="${n} mudra"></div><figcaption><b>${a+i+1}. ${n}</b><span>${e}</span><span class="tt">${t}</span></figcaption></figure>`).join('')}</div>`;
+/* Own drawings of the mudras whose form in the linked videos differs from the book's drawing */
+const limb=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ol)" stroke-width="${w+3}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--skin)" stroke-width="${w}" stroke-linecap="round"/>`;
+const OPEN={ext:'timrl',a:{i:-6,m:0,r:6,l:14}},SPREAD={ext:'timrl',a:{t:-48,i:-16,m:-2,r:12,l:28}},FIST={ext:''},THUMB={ext:'t',a:{t:-86},L:{t:36}};
+const both=(pose,at,rot,vb,hl)=>figure({z:'chest',vb,R:{...R(pose,[0,-20],at,rot,hl||'timrlP'),mx:-1},L:{...L(pose,[0,-20],[320-at[0],at[1]],-rot,hl||'timrlP'),mx:1}});
+const onPalm=(pose,up,cap)=>`<svg viewBox="0 0 440 290" role="img" aria-label="${cap}">${DEFS}${up?limb(176,222,176,150,34):limb(14,214,150,190,34)}${limb(430,250,262,246,30)}
+ ${place({mx:-1,s:1.5,pose:{ext:'timrl',view:'palm',a:{i:4,m:0,r:-3,l:-7,t:-20}},anchor:[0,10],at:[268,246],rot:-90}).svg}
+ ${place({mx:1,s:1.65,pose,anchor:[0,10],at:up?[176,150]:[140,190],rot:up?0:90,hl:'timrlP'}).svg}</svg>`;
+const MV={
+ p16:()=>both({ext:'timrl',a:{t:-78,i:-4,m:0,r:4,l:8},L:{t:30,i:17,m:18,r:17,l:14}},[62,92],-6,'0 10 320 240'),
+ p17:()=>both({ext:'t',a:{t:-80},L:{t:32}},[62,92],-4,'0 10 320 240'),
+ p21:()=>both({...OPEN,view:'palm'},[78,38],-8,'-10 -30 340 280'),
+ p22:()=>both({...OPEN,view:'palm'},[-40,158],-84,'-90 20 500 260'),
+ p23:()=>onPalm(FIST,1,'right fist upright, elbow on the left palm'),
+ p24:()=>onPalm(SPREAD,1,'right hand open, elbow on the left palm'),
+ u2:()=>twoHands({touch:'i',ext:'imrl'},'ti').replace('0 0 360 262','0 0 440 262'),
+ u7:()=>onPalm(THUMB,0,'right fist with the thumb up, resting on the left palm')};
+const VID={p:['WwYc_a99d6I',[33,36,40,43,44,46,47,49,51,54,56,61,62,66,68,71,73,75,78,89,102,104,105,106]],u:['Ek4t1pqLZP8',[25,32,38,43,51,66,74,78]]};
+const cards=(L,k,a,b)=>`<div class="cards">${L.slice(a,b).map(([n,e,t],i)=>{const q=a+i,id=k+(q+1),im=`<img src="img/m/${id}.svg" alt="${n} mudra, book drawing">`;
+ return `<figure><div class="mi">${MV[id]?MV[id]()+`<div class="bk1">${im}<i>పుస్తకం</i></div>`:im}</div><figcaption><b>${q+1}. ${n}</b><span>${e}</span><span class="tt">${t}</span><a href="https://www.youtube.com/watch?v=${VID[k][0]}&t=${VID[k][1][q]}s" target="_blank" rel="noopener" aria-label="${n}: see it in the video">▶ వీడియోలో చూడండి</a></figcaption></figure>`}).join('')}</div>
+ <p class="small" style="margin:12px 4px 0">Drawings: the book, and our own where the video shows a different form (the book’s version is in the corner). Video links: <a href="https://www.youtube.com/@saismartha111" target="_blank" rel="noopener">Sanathana Bhakthi</a> on YouTube.</p>`;
 
 const J=[
  {t:'శారీరక శుద్ధి',e:'Purifying the body',pg:'16',s:[
