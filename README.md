@@ -1,6 +1,6 @@
 # సంధ్యావందనం — సంకల్పం
 
-A static web app that walks through the whole sandhyavandanam as a journey (33 stages, book pp. 16–49), with morning, midday and evening versions, illustrated hand actions, mudra pictures from the book, a Telugu panchangam (amanta, Lahiri) and an auto-filled sankalpam.
+A static web app that walks through the whole sandhyavandanam as a journey (33 stages, book pp. 16–49), with morning, midday and evening versions, illustrated hand actions, one picture per mudra (traced from the book), a Telugu panchangam (amanta, Lahiri) and an auto-filled sankalpam.
 No server or build step: just these files.
 
 ## Host on GitHub Pages
