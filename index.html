@@ -91,7 +91,7 @@ h2.sth small{display:block;font:500 15px "Noto Sans Telugu",system-ui,sans-serif
 .foot .mid{flex:0 0 58px;font-size:22px}
 .foot button:disabled{opacity:.4}
 .vini{display:grid;grid-template-columns:1fr 1fr;gap:6px}.vini figure{margin:0;text-align:center;font-size:13px;color:var(--mut)}.vini svg{max-height:none}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.cards figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.cards .mi{background:#fffaf2;padding:10px;height:190px}.cards img{width:100%;height:100%;object-fit:contain;display:block}.cards figcaption{padding:8px 10px 10px;display:grid;gap:3px;font-size:14px;line-height:1.45}.cards b{font:700 19px 'Anek Telugu',sans-serif;color:var(--red)}.cards .tt{color:var(--mut)}.cards .mi{position:relative}.cards .mi>svg{width:100%;height:100%;max-height:none}.cards .ph{padding:0;height:auto;aspect-ratio:4/3}.cards .ph img{object-fit:cover}.cards figcaption a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.cards figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}.cards .mi{background:#fffaf2;padding:10px;height:190px}.cards img{width:100%;height:100%;object-fit:contain;display:block}.cards figcaption{padding:8px 10px 10px;display:grid;gap:3px;font-size:14px;line-height:1.45}.cards b{font:700 19px 'Anek Telugu',sans-serif;color:var(--red)}.cards .tt{color:var(--mut)}.shot{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}.cr{margin:6px 6px 2px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}.cr a{color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}.cards .mi{position:relative}.cards .mi>svg{width:100%;height:100%;max-height:none}.cards .ph{padding:0;height:auto;aspect-ratio:4/3}.cards .ph img{object-fit:cover}.cards figcaption a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
 ol.mini{margin:6px 0;padding-inline-start:1.4em}ol.mini li{margin:2px 0}
 ol.mini details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
 ol.mini details[open]{background:var(--bg);border-radius:10px;padding:0 8px 8px}
@@ -204,7 +204,6 @@ const drops=(x,y)=>[-7,0,7].map((d,i)=>`<path d="M${x+d} ${y-10+(i%2)*5} q-3.2 6
 const arrow=d=>`<path d="${d}" stroke="var(--sf)" stroke-width="2.6" fill="none" marker-end="url(#ar)"/>`;
 const circleHead=`<path d="M100 85 A60 60 0 1 1 112 121" stroke="var(--sf)" stroke-width="2.6" fill="none" stroke-dasharray="6 5" marker-end="url(#ar)"/>`;
 const ring=k=>{const [x,y]=P[k];return `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--hl)" stroke-width="2.2" class="pulse"/>`};
-const sparks=(x,y)=>`<g stroke="var(--sf)" stroke-width="2.5" stroke-linecap="round">${[-50,-20,10,40].map(a=>`<line x1="${f1(x+Math.sin(rad(a))*10)}" y1="${f1(y-Math.cos(rad(a))*10)}" x2="${f1(x+Math.sin(rad(a))*18)}" y2="${f1(y-Math.cos(rad(a))*18)}"/>`).join('')}</g>`;
 
 const P={crown:[160,43],shikha:[174,40],brow:[160,72],eyeR:[145,81],eyeL:[175,81],earR:[116,88],earL:[204,88],nosR:[150,100],nosL:[170,100],mouth:[160,112],lipU:[160,109],lipD:[160,115],chin:[160,127],shR:[112,170],shL:[208,170],armR:[90,214],armL:[230,214],heart:[168,200],navel:[160,262],palmL:[196,262],feetR:[206,334],feetL:[114,340]};
 
@@ -327,23 +326,23 @@ const A=[
 ];
 
 const K=[
- {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.',pose:{touch:'i',ext:'imrl'},hl:'t'},
- {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'i',ext:'imrl'},hl:'i'},
- {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'m',ext:'imrl'},hl:'m'},
- {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'r',ext:'imrl'},hl:'r'},
- {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.',pose:{touch:'l',ext:'imrl'},hl:'l'},
- {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.',pose:{ext:'timrl'},hl:'P',note:'<path d="M150 150 h60" stroke="var(--sf)" stroke-width="3" marker-start="url(#ar2)" marker-end="url(#ar2)"/><defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sf)"/></marker></defs><text x="180" y="140" text-anchor="middle" class="lbl">rub</text>'}
+ {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.'}
 ];
 const G=[
- {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః',a:'Place the right palm on your heart.',t:'హృదయమును స్పృశించాలి.',d:{z:'body',R:{...PALMHEART,hl:'P'}}},
- {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా',a:'Touch the top of your head with the fingertips.',t:'శిరమును స్పృశించాలి.',d:{z:'face',R:{...HEADTOUCH,hl:'imrl'}}},
- {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్',a:'Touch your shikha (the tuft at the back of the crown).',t:'శిఖను స్పృశించాలి.',d:{z:'face',R:R({ext:'imr'},'m',[172,40],48,'imr')}},
- {m:'ఓం ధీమహి సత్యాత్మనే కవచాయ హుమ్',a:'Cross your arms over the chest, with the left hand on the right upper arm and the right hand on the left upper arm. Do it once.',t:'ఎడమచేతితో కుడిభుజమును, కుడిచేతితో ఎడమభుజమును ఒకసారి తాకాలి.',d:{z:'body',R:R({ext:'imrl'},[0,-30],[228,214],100,'P'),L:L({ext:'imrl'},[0,-30],[92,214],-100,'P')}},
- {m:'ఓం ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్',a:'Touch both eyes and the point between the eyebrows with the right index, middle and ring fingers. Then circle the hand clockwise around your head and clap it into the left palm (see the next step).',t:'కుడిచేతి వేళ్లతో నేత్రాలు, భ్రూమధ్యమును తాకి, చేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతిలో కొట్టాలి.',d:{z:'face',R:R({ext:'imr',a:{i:-17,m:0,r:17},L:{i:34,r:34}},'m',[160,72],4,'imr'),ov:circleHead}},
- {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయ ఫట్',a:'Circle the right hand clockwise around your head, then clap it into the open left palm.',t:'కుడిచేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతితో కొట్టాలి.',d:{z:'body',L:LPALM,R:R({ext:'imrl'},'m',[204,250],128,'P'),ov:circleHead+sparks(194,252)}},
- {m:'ఓం భూర్భువస్సువరోమితి దిగ్బంధః',a:'Bring the palms to face each other and hook the two middle fingers together, like a lock. This seals the directions for the japa.',t:'అరచేతులను ఎదురెదురుగ యుంచి, మధ్యవ్రేళ్ళను మెలిక వేయవలెను.',h:'lock'}
+ {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః',a:'Place the right palm on your heart.',t:'హృదయమును స్పృశించాలి.'},
+ {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా',a:'Touch the top of your head with the fingertips.',t:'శిరమును స్పృశించాలి.'},
+ {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్',a:'Touch your shikha (the tuft at the back of the crown).',t:'శిఖను స్పృశించాలి.'},
+ {m:'ఓం ధీమహి సత్యాత్మనే కవచాయ హుమ్',a:'Cross your arms over the chest, with the left hand on the right upper arm and the right hand on the left upper arm. Do it once.',t:'ఎడమచేతితో కుడిభుజమును, కుడిచేతితో ఎడమభుజమును ఒకసారి తాకాలి.'},
+ {m:'ఓం ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్',a:'Touch both eyes and the point between the eyebrows with the right index, middle and ring fingers. Then circle the hand clockwise around your head and clap it into the left palm (see the next step).',t:'కుడిచేతి వేళ్లతో నేత్రాలు, భ్రూమధ్యమును తాకి, చేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతిలో కొట్టాలి.'},
+ {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయ ఫట్',a:'Circle the right hand clockwise around your head, then clap it into the open left palm.',t:'కుడిచేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతితో కొట్టాలి.'},
+ {m:'ఓం భూర్భువస్సువరోమితి దిగ్బంధః',a:'Bring the palms to face each other and hook the two middle fingers together, like a lock. This seals the directions for the japa.',t:'అరచేతులను ఎదురెదురుగ యుంచి, మధ్యవ్రేళ్ళను మెలిక వేయవలెను.'}
 ];
-function hookFig(open){
+function hookFig(open=1){
  const g=open?30:0,fist=(x,mx)=>place({mx,s:1.75,pose:{ext:'',L:{}},anchor:[-4,-42],at:[x,150],rot:mx*-90*-1,hl:''}).svg;
  const f=(d,c)=>`<path d="${d}" stroke="var(--ol)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="19" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
  const a=`M${112-g} 142 H${182-g} Q${202-g} 142 ${202-g} 160 Q${202-g} 176 ${184-g} 176`,b=`M${248+g} 158 H${184+g} Q${162+g} 158 ${162+g} 141 Q${162+g} 122 ${180+g} 122`;
@@ -706,8 +705,10 @@ const GAY='ఓం భూర్భువస్సువః ।\nఓం తత్�
 const APO='ఓం ఆపో హి ష్ఠా మయోభువః ।\nఓం తా న ఊర్జే దధాతన ।\nఓం మహే రణాయ చక్షసే ।\nఓం యో వః శివతమో రసః ।\nఓం తస్య భాజయతేహ నః ।\nఓం ఉశతీరివ మాతరః ।\nఓం తస్మా అరంగమామ వః ।\nఓం యస్య క్షయాయ జిన్వథ ।\nఓం ఆపో జనయథా చ నః ॥';
 const PURVOKTA='పూర్వోక్త ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ, మమోపాత్త దురితక్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం,\n';
 
+const NT={k:[74,79,84,89,95,102],a:[120,124,128,132,137,141,146]};
+const photo=(k,i,x)=>`<img class="shot" src="img/n/${k}${i+1}.webp" width="592" height="444" alt="${esc(x.a)}"><p class="small cr"><a href="https://www.youtube.com/watch?v=r9ND9OXA-QI&t=${NT[k][i]}s" target="_blank" rel="noopener">▶ వీడియోలో చూడండి</a><span>Photo: Sanathana Bhakthi (YouTube), used with permission</span></p>`;
 const MUP=[['సుముఖం','Join the two palms flat, fingers straight, pointing forward.','రెండు అరచేతులను కలిపి, వ్రేళ్ళను నిటారుగా ముందుకు ఉంచాలి.'],
- ['సంపుటం','Fold the fingers of both hands in and bring the two hands together so the folded fingers meet.','రెండు చేతుల వ్రేళ్ళను ముడిచి, ముడిచిన వ్రేళ్ళు కలిసేలా చేతులను చేర్చాలి.'],
+ ['సంపుటం','Cup the two hands together with a hollow inside, fingertips meeting and thumbs side by side.','లోపల ఖాళీ ఉండేలా రెండు చేతులను కలిపి, వ్రేళ్ళ కొనలను, బొటనవ్రేళ్ళను చేర్చాలి.'],
  ['వితతం','Open the hands and hold them a little apart, palms facing each other, fingers straight.','అరచేతులను తెరచి, ఎదురెదురుగా కొద్ది దూరములో ఉంచాలి.'],
  ['విస్తృతం','Move the hands wider apart and spread the fingers.','చేతులను మరింత దూరముగా విస్తరించి వ్రేళ్ళను విడదీయాలి.'],
  ['ద్విముఖం','Touch the little and ring fingertips of the two hands together: two pairs.','చిటికెన, ఉంగరపు వ్రేళ్ళ కొనలు కలపాలి (రెండు జతలు).'],
@@ -803,8 +804,8 @@ const J=[
  {t:'గాయత్రీ జప సంకల్పం',e:'Resolve for the Gayatri japa',pg:'33',s:[
   {...PRA,a:'Say “ఓం భూః … సువరోమ్” in full and do prāṇāyāmam.'},
   {m:V(PURVOKTA+'ప్రాతః సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'మాధ్యాహ్నిక సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'సాయం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥'),a:'Say the japa sankalpam and touch the water with a finger. If you will do 108, you may say అష్టోత్తరశత; for 28, అష్టావింశతి.',t:'యని నీటిని వ్రేలితో తాకవలెను. (అష్టోత్తరశత, అష్టావింశతి సంఖ్యానుసారము మార్చుకోవలెను.)',f:fg(TOUCHPOT)}]},
- {t:'కరన్యాసం',e:'Touches on the hands',pg:'33–34',s:K.map(x=>({m:x.m,a:x.a,t:x.t,f:()=>twoHands(x.pose,x.hl,x.note)}))},
- {t:'అంగన్యాసం',e:'Touches on the body',pg:'34–35',s:G.map(x=>({m:x.m,a:x.a,t:x.t,f:x.h?()=>hookFig(0):fg(x.d)}))},
+ {t:'కరన్యాసం',e:'Touches on the hands',pg:'33–34',s:K.map((x,i)=>({...x,f:()=>photo('k',i,x)}))},
+ {t:'అంగన్యాసం',e:'Touches on the body',pg:'34–35',s:G.map((x,i)=>({...x,f:()=>photo('a',i,x)}))},
  {t:'ధ్యానం',e:'Meditating on Gayatri Devi',pg:'35',s:[
   {m:'ముక్తా విద్రుమ హేమ నీల ధవళచ్ఛాయైర్ముఖైస్త్రీక్షణైః\nయుక్తామిందు నిబద్ధ రత్న మకుటాం తత్త్వార్థ వర్ణాత్మికామ్ ।\nగాయత్రీం వరదాభయాంకుశ కశాః శుభ్రం కపాలం గదాం\nశంఖం చక్రమథారవింద యుగళం హస్తైర్వహంతీం భజే ॥\n\nయో దేవః సవితాఽస్మాకం ధియో ధర్మాది గోచరాః ।\nప్రేరయేత్తస్య యద్భర్గస్తద్వరేణ్యముపాస్మహే ॥',a:'Sit still, close your eyes, and picture Gayatri Devi: five faces in the colours of pearl, coral, gold, blue and white, three eyes each, a crown with the moon, holding the boon and fearless gestures, goad, whip, skull, mace, conch, discus and two lotuses.',f:fg({})}]},
  {t:'చతుర్వింశతి ముద్రలు',e:'The 24 mudras before japa',pg:'36–38',s:[0,6,12,18].map(n=>({wide:1,f:()=>cards(MUP,'p',n,n+6),a:`Mudras ${n+1} to ${n+6}. Show them one after the other.`,t:n?'':'గాయత్రీ ముద్రలను గురువుద్వారా అభ్యసించి, జప ప్రారంభములో 24 ముద్రలను ప్రదర్శింపవలెను.',m:n<18?'':'చతుర్వింశతి ముద్రా వై గాయత్ర్యాం సుప్రతిష్ఠితాః ।\nఇతి ముద్రా న జానాతి గాయత్రీ నిష్ఫలా భవేత్ ॥'}))},
@@ -813,7 +814,7 @@ const J=[
  {t:'జపానంతరం',e:'After japa: nyāsam again and undoing the seal',pg:'39',s:[
   ACH,PRA,
   {a:'Say the sankalpam again, then repeat the karanyāsam and anganyāsam exactly as in stages 15 and 16. The last line, digbandha, is replaced by digvimokam on the next screen.',t:'తిరిగి పూర్వము తెలుపబడిన విధముగ సంకల్పములను ఆచరించి, కరన్యాస, అంగన్యాసములను గావించవలెను.',h:NYL},
-  {m:'ఓం భూర్భువస్సువరోమితి దిగ్విమోకః ॥',a:'Undo the lock: hook the middle fingers as in digbandha, then release them and part the hands.',t:'“ఓం భూర్భువస్సువరోమితి దిగ్విమోకః” యని చెప్పుకొని, దిగ్బంధనములను విడిచిపెట్టవలెను.',f:()=>hookFig(1)},
+  {m:'ఓం భూర్భువస్సువరోమితి దిగ్విమోకః ॥',a:'Undo the lock: hook the middle fingers as in digbandha, then release them and part the hands.',t:'“ఓం భూర్భువస్సువరోమితి దిగ్విమోకః” యని చెప్పుకొని, దిగ్బంధనములను విడిచిపెట్టవలెను.',f:()=>hookFig()},
   {m:'యో దేవః సవితాఽస్మాకం ధియో ధర్మాది గోచరాః ।\nప్రేరయేత్తస్య యద్భర్గస్తద్వరేణ్యముపాస్మహే ॥',a:'Dhyānam once more: sit still and meditate on the light of Savita.',t:'ధ్యానము.',f:fg({})}]},
  {t:'అష్ట ముద్రలు · సమర్పణం',e:'The 8 closing mudras and offering the japa',pg:'39–40',s:[
   {m:'సురభిర్జ్ఞాన చక్రే చ యోనిః కూర్మోఽథ పంకజమ్ ।\nలింగం నిర్యాణ ముద్రా చేత్యష్ట ముద్రాః ప్రకీర్తితాః ॥\n\nఓం తత్సత్ బ్రహ్మార్పణమస్తు ॥',a:'Show the 8 closing mudras. Then take water in the hand and, saying ఓం తత్సత్ బ్రహ్మార్పణమస్తు, let it go into the plate.',t:'అష్టముద్రలను ప్రదర్శించి “ఓం తత్సత్ బ్రహ్మార్పణమస్తు” యని నీటిని చేతిలో పోసికొని, పళ్ళెరములో వదలవలెను.',wide:1,f:()=>cards(MUU,'u',0,8)}]},
