@@ -80,8 +80,8 @@ h2.sth small{display:block;font:500 15px "Noto Sans Telugu",system-ui,sans-serif
 .dots{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 12px;align-items:center}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sf);transform:scale(1.35)}.dots i.past{background:light-dark(#f3b77f,#8a5426)}
 .dots span{font-size:13px;color:var(--mut);margin-inline-start:6px}
-.mantra{white-space:pre-line}.panel .act{font-weight:500}
-.mantra.long{font-weight:600;color:var(--ink);font-size:clamp(19px,2.2vw,22px);line-height:1.8;background:light-dark(#fffaf2,#24160d);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:12px;padding:10px 14px}
+.mantra{white-space:pre-line;font-family:"Noto Sans Telugu","Noto Serif Telugu",sans-serif}.mantra i{font:500 .62em "Noto Sans Telugu",sans-serif;background:light-dark(#ffe3c4,#4a2c16);color:var(--ink);border-radius:6px;padding:1px 6px;white-space:nowrap}.key{margin:0 0 8px}:root{--ms:1}.panel .act{font-weight:500}
+.mantra.long{font-weight:600;color:var(--ink);font-size:calc(clamp(20px,2.2vw,23px)*var(--ms));line-height:2;background:light-dark(#fffaf2,#24160d);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:12px;padding:10px 14px}
 .lab{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
 .foot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 .footin{max-width:760px;margin:0 auto;display:flex;gap:10px}
@@ -100,14 +100,14 @@ ol.mini details .fg svg{max-height:240px;width:100%}
 .jc .n{font:700 34px "Anek Telugu";color:var(--red);min-width:4.5em;text-align:center;line-height:1}.jc .n small{display:block;font:400 13px sans-serif;color:var(--mut)}
 .jc .rs{flex:0 0 auto;background:transparent;color:var(--ink);border:2px solid var(--sf);font-size:15px;padding:0 12px}
 .fin{text-align:center;padding:16px}.fin .big{font:700 40px "Anek Telugu";color:var(--red)}
-@media(max-width:700px){.cards{grid-template-columns:1fr 1fr;gap:8px}.cards .mi{height:130px;padding:6px}.cards .ph{padding:0;height:auto}.cards figcaption{font-size:13px}.top h1{font-size:19px}.seg button{padding:0 7px;font-size:13px}.hb{padding:0 9px}.layout{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.grid.read>.panel{order:-1}.cards{grid-template-columns:1fr 1fr;gap:8px}.cards .mi{height:130px;padding:6px}.cards .ph{padding:0;height:auto}.cards figcaption{font-size:13px}.top h1{font-size:19px}.seg button{padding:0 7px;font-size:13px}.hb{padding:0 9px}.layout{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
  .stage svg{max-height:31vh}.grid{gap:12px}.hb .bt{display:none}.topin{gap:6px}.panel{padding:14px;border-radius:14px}.stage{padding:6px;border-radius:14px}
  .ctl{position:static}.sk>.panel:last-child{order:-1}}
 </style>
 <header class="top"><div class="topin">
 <h1>సంధ్యావందనం</h1>
 <div class="seg" role="group" aria-label="Which sandhya" id="seg"></div>
-<button class="hb" id="bookb" aria-label="Book">📖<span class="bt"> పుస్తకం</span></button>
+<button class="hb" id="sizeb" aria-label="Mantra text size">అ+</button><button class="hb" id="bookb" aria-label="Book">📖<span class="bt"> పుస్తకం</span></button>
 </div><div class="bar"><i id="barf"></i></div></header>
 <div class="layout">
 <nav class="side" id="side" aria-label="All stages"></nav>
@@ -326,21 +326,21 @@ const A=[
 ];
 
 const K=[
- {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.'},
- {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
- {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం తత్స॑వి॒తుః బ్రహ్మాత్మనే అంగుష్ఠాభ్యాం నమః',a:'On both hands at once, bend the index finger down and touch it to the thumb tip. The thumbs are being honoured.',t:'రెండు చేతుల బొటనవేళ్లను చూపుడువేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం వరే᳚ణ్యం విష్ణ్వాత్మనే తర్జనీభ్యాం నమః',a:'Touch the index fingers with the thumbs.',t:'చూపుడు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం భర్గో॑ దే॒వస్య॑ రుద్రాత్మనే మధ్యమాభ్యాం నమః',a:'Touch the middle fingers with the thumbs.',t:'మధ్యమ వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
  {m:'ఓం ధీమహి సత్యాత్మనే అనామికాభ్యాం నమః',a:'Touch the ring fingers with the thumbs.',t:'ఉంగరపు వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
- {m:'ఓం ధియో యో నః జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
- {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.'}
+ {m:'ఓం ధియో॒ యో నః॑ జ్ఞానాత్మనే కనిష్ఠికాభ్యాం నమః',a:'Touch the little fingers with the thumbs.',t:'చిటికెన వేళ్లను బొటనవేళ్లతో స్పృశించాలి.'},
+ {m:'ఓం ప్రచో॒దయా᳚త్ సర్వాత్మనే కరతల కరపృష్ఠాభ్యాం నమః',a:'Stroke each palm and the back of each hand with the other hand.',t:'అరచేతులను, చేతి వెనుక భాగాలను స్పృశించాలి.'}
 ];
 const G=[
- {m:'ఓం తత్సవితుః బ్రహ్మాత్మనే హృదయాయ నమః',a:'Place the right palm on your heart.',t:'హృదయమును స్పృశించాలి.'},
- {m:'ఓం వరేణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా',a:'Touch the top of your head with the fingertips.',t:'శిరమును స్పృశించాలి.'},
- {m:'ఓం భర్గో దేవస్య రుద్రాత్మనే శిఖాయై వషట్',a:'Touch your shikha (the tuft at the back of the crown).',t:'శిఖను స్పృశించాలి.'},
+ {m:'ఓం తత్స॑వి॒తుః బ్రహ్మాత్మనే హృదయాయ నమః',a:'Place the right palm on your heart.',t:'హృదయమును స్పృశించాలి.'},
+ {m:'ఓం వరే᳚ణ్యం విష్ణ్వాత్మనే శిరసే స్వాహా',a:'Touch the top of your head with the fingertips.',t:'శిరమును స్పృశించాలి.'},
+ {m:'ఓం భర్గో॑ దే॒వస్య॑ రుద్రాత్మనే శిఖాయై వషట్',a:'Touch your shikha (the tuft at the back of the crown).',t:'శిఖను స్పృశించాలి.'},
  {m:'ఓం ధీమహి సత్యాత్మనే కవచాయ హుమ్',a:'Cross your arms over the chest, with the left hand on the right upper arm and the right hand on the left upper arm. Do it once.',t:'ఎడమచేతితో కుడిభుజమును, కుడిచేతితో ఎడమభుజమును ఒకసారి తాకాలి.'},
- {m:'ఓం ధియో యో నః జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్',a:'Touch both eyes and the point between the eyebrows with the right index, middle and ring fingers. Then circle the hand clockwise around your head and clap it into the left palm (see the next step).',t:'కుడిచేతి వేళ్లతో నేత్రాలు, భ్రూమధ్యమును తాకి, చేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతిలో కొట్టాలి.'},
- {m:'ఓం ప్రచోదయాత్ సర్వాత్మనే అస్త్రాయ ఫట్',a:'Circle the right hand clockwise around your head, then clap it into the open left palm.',t:'కుడిచేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతితో కొట్టాలి.'},
- {m:'ఓం భూర్భువస్సువరోమితి దిగ్బంధః',a:'Bring the palms to face each other and hook the two middle fingers together, like a lock. This seals the directions for the japa.',t:'అరచేతులను ఎదురెదురుగ యుంచి, మధ్యవ్రేళ్ళను మెలిక వేయవలెను.'}
+ {m:'ఓం ధియో॒ యో నః॑ జ్ఞానాత్మనే నేత్రత్రయాయ వౌషట్',a:'Touch both eyes and the point between the eyebrows with the right index, middle and ring fingers. Then circle the hand clockwise around your head and clap it into the left palm (see the next step).',t:'కుడిచేతి వేళ్లతో నేత్రాలు, భ్రూమధ్యమును తాకి, చేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతిలో కొట్టాలి.'},
+ {m:'ఓం ప్రచో॒దయా᳚త్ సర్వాత్మనే అస్త్రాయ ఫట్',a:'Circle the right hand clockwise around your head, then clap it into the open left palm.',t:'కుడిచేతిని ప్రదక్షిణముగా శిరము చుట్టూ తిప్పి ఎడమ అరచేతితో కొట్టాలి.'},
+ {m:'ఓం భూర్భువ॒స్సువ॒రోమితి దిగ్బంధః',a:'Bring the palms to face each other and hook the two middle fingers together, like a lock. This seals the directions for the japa.',t:'అరచేతులను ఎదురెదురుగ యుంచి, మధ్యవ్రేళ్ళను మెలిక వేయవలెను.'}
 ];
 function hookFig(open=1){
  const g=open?30:0,fist=(x,mx)=>place({mx,s:1.75,pose:{ext:'',L:{}},anchor:[-4,-42],at:[x,150],rot:mx*-90*-1,hl:''}).svg;
@@ -699,10 +699,10 @@ const ACH={m:'ఓం ఆచమ్య',a:'Do the full āchamanam again, as in sta
 const PRA={x:()=>pranayama(),get m(){return GAY_FULL},a:'Three rounds of prāṇāyāmam, as in stage 4 (ప్రాణాయామం). Use the timer if you like.'};
 const NYL=()=>`<ol class="mini">${NY.slice(0,-1).map(x=>`<li><b>${x.m}</b><br><span class="small">${x.a}</span></li>`).join('')}</ol>`;
 
-const DIGS=[['ఓం నమః ప్రాచ్యై','తూర్పు · East',0],['నమో దక్షిణాయై','దక్షిణం · South',1],['నమః ప్రతీచ్యై','పడమర · West',2],['నమః ఉదీచ్యై','ఉత్తరం · North',3],['నమః ఊర్ధ్వాయై','ఆకాశం · the sky',4],['నమః ధరాయై','భూమి · the earth',5],['నమోఽవాంతరాయై','అష్ట దిశలు · all eight directions',6]];
-const GAY_FULL='ఓం భూః । ఓం భువః । ఓగ్ం సువః । ఓం మహః । ఓం జనః । ఓం తపః । ఓగ్ం సత్యమ్ ।\nఓం తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి । ధియో యో నః ప్రచోదయాత్ ॥\nఓమాపో జ్యోతీ రసోఽమృతం బ్రహ్మ భూర్భువస్సువరోమ్ ॥';
-const GAY='ఓం భూర్భువస్సువః ।\nఓం తత్సవితుర్వరేణ్యం భర్గో దేవస్య ధీమహి ।\nధియో యో నః ప్రచోదయాత్ ॥';
-const APO='ఓం ఆపో హి ష్ఠా మయోభువః ।\nఓం తా న ఊర్జే దధాతన ।\nఓం మహే రణాయ చక్షసే ।\nఓం యో వః శివతమో రసః ।\nఓం తస్య భాజయతేహ నః ।\nఓం ఉశతీరివ మాతరః ।\nఓం తస్మా అరంగమామ వః ।\nఓం యస్య క్షయాయ జిన్వథ ।\nఓం ఆపో జనయథా చ నః ॥';
+const DIGS=[['ఓం నమః॒ ప్రాచ్యై॑','తూర్పు · East',0],['నమో॒ దక్షి॑ణాయై','దక్షిణం · South',1],['నమః॒ ప్రతీ᳚చ్యై','పడమర · West',2],['నమ॒ ఉదీ᳚చ్యై','ఉత్తరం · North',3],['నమ॑ ఊ॒ర్ధ్వాయై॑','ఆకాశం · the sky',4],['నమోఽధ॑రాయై','భూమి · the earth',5],['నమో॑ఽవాంత॒రాయై॑','అష్ట దిశలు · all eight directions',6]];
+const GAY_FULL='ఓం భూః । ఓం భువః । ఓగ్ం సువః । ఓం మహః । ఓం జనః । ఓం తపః । ఓగ్ం స॒త్యమ్ ।\nఓం తత్స॑వి॒తుర్వరే᳚ణ్యం॒ భర్గో॑ దే॒వస్య॑ ధీమహి । ధియో॒ యో నః॑ ప్రచో॒దయా᳚త్ ॥\nఓమాపో॒ జ్యోతీ॒ రసో॒ఽమృతం॒ బ్రహ్మ॒ భూర్భువ॒స్సువ॒రోమ్ ॥';
+const GAY='ఓం భూర్భువ॒స్సువః॑ ।\nఓం తత్స॑వి॒తుర్వరే᳚ణ్యం॒ భర్గో॑ దే॒వస్య॑ ధీమహి ।\nధియో॒ యో నః॑ ప్రచో॒దయా᳚త్ ॥';
+const APO='ఓం ఆపో॒ హి ష్ఠా మ॑యో॒భువః॑ ।\nఓం తా న॑ ఊ॒ర్జే ద॑ధాతన ।\nఓం మ॒హే రణా॑య॒ చక్ష॑సే ।\nఓం యో వః॑ శి॒వత॑మో॒ రసః॑ ।\nఓం తస్య॑ భాజయతే॒హ నః॑ ।\nఓం ఉ॒శ॒తీరి॑వ మా॒తరః॑ ।\nఓం తస్మా॒ అరం॑గమామ వః ।\nఓం యస్య॒ క్షయా॑య॒ జిన్వ॑థ ।\nఓం ఆపో॑ జ॒నయ॑థా చ నః ॥';
 const PURVOKTA='పూర్వోక్త ఏవంగుణ విశేషణ విశిష్టాయాం శుభతిథౌ, మమోపాత్త దురితక్షయద్వారా శ్రీ పరమేశ్వర ముద్దిశ్య శ్రీ పరమేశ్వర ప్రీత్యర్థం,\n';
 
 const NT={k:[74,79,84,89,95,102],a:[120,124,128,132,137,141,146]};
@@ -752,10 +752,10 @@ const cards=(L,k,a,b)=>`<div class="cards">${L.slice(a,b).map(([n,e,t],i)=>{cons
 
 const J=[
  {t:'శారీరక శుద్ధి',e:'Purifying the body',pg:'16',s:[
-  {m:'అపవిత్రః పవిత్రో వా సర్వావస్థాం గతోఽపి వా ।\nయః స్మరేత్ పుండరీకాక్షం స బాహ్యాభ్యంతరః శుచిః ॥\nఓం పుండరీకాక్షాయ నమః (×3)',a:'Take water in the uddharini. Saying the verse and the name three times, sprinkle water on your head with the right thumb, then over the rest of the body.',t:'క్రింది శ్లోకమును పఠించుచు ముమ్మారులు మార్జనము చేయవలెను: కుడిచేతి బొటనవ్రేలితో ఉద్ధరిణిలోని జలములను శిరస్సు మీద, మిగతా శరీర భాగముల మీద చల్లుకొనుట.',f:fg(A[0].d)}]},
+  {m:'అపవిత్రః పవిత్రో వా సర్వావస్థాం గతోఽపి వా ।\nయః స్మరేత్ పుండరీకాక్షం స బాహ్యాభ్యంతరః శుచిః ॥\nఓం పుండరీకాక్షాయ నమః । ఓం పుండరీకాక్షాయ నమః । ఓం పుండరీకాక్షాయ నమః ॥',a:'Take water in the uddharini. Saying the verse and the name three times, sprinkle water on your head with the right thumb, then over the rest of the body.',t:'క్రింది శ్లోకమును పఠించుచు ముమ్మారులు మార్జనము చేయవలెను: కుడిచేతి బొటనవ్రేలితో ఉద్ధరిణిలోని జలములను శిరస్సు మీద, మిగతా శరీర భాగముల మీద చల్లుకొనుట.',f:fg(A[0].d)}]},
  {t:'ఆచమనం',e:'Āchamanam: sipping water and touching with the 24 names',pg:'16–18',s:A.slice(1).map(x=>({m:x.m,a:x.a,t:x.t,n:x.n,f:x.gok?SIP:fg(x.d)}))},
  {t:'భూతోచ్చాటనం',e:'Sending away obstructing beings',pg:'19',s:[
-  {m:'ఉత్తిష్ఠంతు భూత పిశాచాః యే తే భూమి భారకాః ।\nయే తేషామవిరోధేన బ్రహ్మకర్మ సమారభే ॥\nఓం భూర్భువస్సువః',a:'Take a little water in the right palm. Say the verse, and at “ఓం భూర్భువస్సువః” let the water go into the plate.',t:'చేతిలో ఉదకమును పోసికొని శ్లోకము పఠించి, “ఓం భూర్భువస్సువః” అనుచు జలమును విడువవలెను.',f:SIP}]},
+  {m:'ఉత్తిష్ఠంతు భూత పిశాచాః యే తే భూమి భారకాః ।\nఏతేషామవిరోధేన బ్రహ్మకర్మ సమారభే ॥\nఓం భూర్భువస్సువః',a:'Take a little water in the right palm. Say the verse, and at “ఓం భూర్భువస్సువః” let the water go into the plate.',t:'చేతిలో ఉదకమును పోసికొని శ్లోకము పఠించి, “ఓం భూర్భువస్సువః” అనుచు జలమును విడువవలెను.',f:SIP}]},
  {t:'ప్రాణాయామం',e:'Breath control',pg:'19–20',s:[
   {m:'ఓం ప్రణవస్య పరబ్రహ్మ ఋషిః । పరమాత్మా దేవతా । దైవీ గాయత్రీ ఛందః । ప్రాణాయామే వినియోగః ॥',a:'Sit in padmasana or another steady seat, back straight and mind collected, and say this viniyoga.',t:'పద్మాసనమాదిగా గల స్థిరమగు ఆసనమునందు కూర్చొని, శరీరము వంగని భంగిమలోనుండి, ఏకాగ్రతతో చేయవలెను.',f:fg({})},
   {x:()=>pranayama(),m:GAY_FULL,a:' Breathe in for 8 seconds, hold for 32 while saying the mantra in your mind, breathe out for 16. Three rounds.'}]},
@@ -766,29 +766,29 @@ const J=[
   {m:APO,a:'At each of the nine lines, sprinkle water on your head with the right thumb: 9 times. Then pour what is left in the uddharini into the plate.',t:'తొమ్మిది మంత్రములను పఠించుచు బొటనవ్రేలితో ఉద్ధరిణినందలి నీటిని శిరముమీద తొమ్మిది సారులు చల్లుకోవలెను. మిగిలిన నీటిని పళ్ళెరములో వదలవలెను.',f:fg(fx(SPRINKLE,times(9)))}]},
  {t:'మంత్రాచమనం',e:'Sipping water with a mantra',pg:'22–24',s:[
   {m:V('ఓం సూర్యశ్చ ఇతి మంత్రస్య । అగ్నిర్ ఋషిః । గాయత్రీ ఛందః । సూర్యో దేవతా । అభ్యంతర శుద్ధ్యర్థం ఉదకప్రాశనే వినియోగః ॥','ఓం ఆపః పునంత్వితి మంత్రస్య । ఆపః ఋషిః । అనుష్టుప్ ఛందః । బ్రహ్మణస్పతిర్దేవతా । అపాం ప్రాశనే వినియోగః ॥','ఓం అగ్నిశ్చేతి మంత్రస్య । సూర్య ఋషిః । అనుష్టుప్ ఛందః । అగ్నిర్దేవతా । అభ్యంతర శుద్ధ్యర్థం ఉదకప్రాశనే వినియోగః ॥'),a:VINI_A,t:VINI_T,f:vini},
-  {m:V('ఓం సూర్యశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః । పాపేభ్యో రక్షంతామ్ ।\nయద్రాత్రియా పాపమకార్షమ్ । మనసా వాచా హస్తాభ్యామ్ । పద్భ్యాముదరేణ శిశ్నా ।\nరాత్రిస్తదవలుంపతు । యత్కించ దురితం మయి ।\nఇదమహం మామమృతయోనౌ । సూర్యే జ్యోతిషి జుహోమి స్వాహా ॥',
-    'ఓం ఆపః పునంతు పృథివీం పృథివీ పూతా పునాతు మామ్ ।\nపునంతు బ్రహ్మణస్పతిః బ్రహ్మపూతా పునాతు మామ్ ।\nయదుచ్ఛిష్టమభోజ్యం యద్వా దుశ్చరితం మమ ।\nసర్వం పునంతు మామాపోఽసతాం చ ప్రతిగ్రహగ్గ్ స్వాహా ॥',
-    'ఓం అగ్నిశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యుకృతేభ్యః । పాపేభ్యో రక్షంతామ్ ।\nయదహ్నా పాపమకార్షమ్ । మనసా వాచా హస్తాభ్యామ్ । పద్భ్యాముదరేణ శిశ్నా ।\nఅహస్తదవలుంపతు । యత్కించ దురితం మయి ।\nఇదమహం మామమృతయోనౌ । సత్యే జ్యోతిషి జుహోమి స్వాహా ॥'),
+  {m:V('ఓం సూర్యశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యు॑కృతే॒భ్యః । పాపేభ్యో॑ రక్షం॒తామ్ ।\nయద్రాత్రియా పాప॑మకా॒ర్షమ్ । మనసా వాచా॑ హస్తా॒భ్యామ్ । పద్భ్యాముదరే॑ణ శి॒శ్నా ।\nరాత్రి॒స్తద॑వలుం॒పతు । యత్కించ॑ దురి॒తం మయి॑ ।\nఇదమహం మామమృ॑తయో॒నౌ । సూర్యే జ్యోతిషి జుహో॑మి స్వా॒హా ॥',
+    'ఓం ఆపః॑ పునంతు పృథి॒వీం పృ॑థి॒వీ పూ॒తా పు॑నాతు॒ మామ్ ।\nపు॒నంతు॒ బ్రహ్మ॑ణ॒స్పతి॒ర్బ్రహ్మ॑పూ॒తా పు॑నాతు॒ మామ్ ।\nయదుచ్ఛి॑ష్ట॒మభో᳚జ్యం॒ యద్వా॑ దు॒శ్చరి॑తం॒ మమ॑ ।\nసర్వం॑ పునంతు॒ మామాపో॑ఽస॒తాం చ॑ ప్రతి॒గ్రహ॒గ్గ్ స్వాహా᳚ ॥',
+    'ఓం అగ్నిశ్చ మా మన్యుశ్చ మన్యుపతయశ్చ మన్యు॑కృతే॒భ్యః । పాపేభ్యో॑ రక్షం॒తామ్ ।\nయదహ్నా పాప॑మకా॒ర్షమ్ । మనసా వాచా॑ హస్తా॒భ్యామ్ । పద్భ్యాముదరే॑ణ శి॒శ్నా ।\nఅహ॒స్తద॑వలుం॒పతు । యత్కించ॑ దురి॒తం మయి॑ ।\nఇదమహం మామమృ॑తయో॒నౌ । సత్యే జ్యోతిషి జుహో॑మి స్వా॒హా ॥'),
    a:'Hold the right hand in the gokarna shape and pour in one uddharini of water. Recite the mantra and at స్వాహా sip the water, once, like an āchamanam.',t:'హస్తమును గోకర్ణాకృతిలో పెట్టి, ఒక ఉద్ధరిణెడు నీటిని పోసి, మంత్రము పఠించి ఆ నీటిని స్వీకరించవలెను.',f:SIP},
   ACH]},
  {t:'ద్వితీయ మార్జనం',e:'Second sprinkling',pg:'24–26',s:[
   {m:'ఓం దధిక్రావ్ణ్ణ ఇతి మంత్రస్య । వామదేవ ఋషిః । అనుష్టుప్ ఛందః । సురభి మాతా దేవతా । మార్జనే వినియోగః ॥',a:VINI_A,t:VINI_T,f:vini},
-  {m:'ఓం దధిక్రావ్ణ్ణో అకారిషమ్ । జిష్ణోరశ్వస్య వాజినః ।\nసురభినో ముఖాకరత్ ప్రణ ఆయూగ్ంషి తారిషత్ ॥',a:'Two sentences, two sprinkles: dip the right thumb in the uddharini and sprinkle water on your head at each.',t:'రెండు వాక్యములను పఠించుచు రెండు మారులు బొటనవ్రేలితో ఉద్ధరిణెలోని నీటినితాకి శిరముపై చల్లుకోవలెను.',f:fg(fx(SPRINKLE,times(2)))},
+  {m:'ఓం ద॒ధి॒క్రావ్ణ్ణో॑ అకారిషమ్ । జి॒ష్ణోరశ్వ॑స్య వా॒జినః॑ ।\nసు॒ర॒భినో॒ ముఖా॑కర॒త్ ప్రణ॒ ఆయూగ్ం॑షి తారిషత్ ॥',a:'Two sentences, two sprinkles: dip the right thumb in the uddharini and sprinkle water on your head at each.',t:'రెండు వాక్యములను పఠించుచు రెండు మారులు బొటనవ్రేలితో ఉద్ధరిణెలోని నీటినితాకి శిరముపై చల్లుకోవలెను.',f:fg(fx(SPRINKLE,times(2)))},
   {m:APO,a:'Nine lines again, nine sprinkles on the head, as in the first mārjanam.',t:'జలములతో తొమ్మిది మారులు మార్జనము చేసికోవలెను.',f:fg(fx(SPRINKLE,times(9)))},
-  {m:'హిరణ్యవర్ణాః శుచయః పావకాః యాసు జాతః కశ్యపో యాస్వింద్రః ।\nఅగ్నిం యా గర్భం దధిరే విరూపాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nయాసాగ్ం రాజా వరుణో యాతి మధ్యే సత్యానృతే అవపశ్యం జనానామ్ ।\nమధుశ్చుతః శుచయో యాః పావకాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nయాసాం దేవా దివి కృణ్వంతి భక్షం యా అంతరిక్షే బహుధా భవంతి ।\nయాః పృథివీం పయసోందంతి శుక్రాస్తా న ఆపశ్శగ్గ్ స్యోనా భవంతు ॥\nశివేన మా చక్షుషా పశ్యతాపశ్శివయా తనువోప స్పృశత త్వచం మే ।\nసర్వాగ్ం అగ్నీగ్ంరప్సుషదో హువే వో మయి వర్చో బలమోజో నిధత్త ॥',a:'Four verses, four sprinkles on the head.',t:'ఈ మంత్రమునందలి నాలుగు వాక్యములతో నాలుగు సారులు మార్జనము చేసికోవలెను.',f:fg(fx(SPRINKLE,times(4)))}]},
+  {m:'హిర॑ణ్యవర్ణాః॒ శుచ॑యః పావ॒కా యాసు॑ జా॒తః క॒శ్యపో॒ యాస్వింద్రః॑ ।\nఅ॒గ్నిం యా గర్భం॑ దధి॒రే విరూ॑పా॒స్తా న॒ ఆప॒శ్శగ్గ్ స్యో॒నా భ॑వంతు ॥\nయాసా॒గ్ం॒ రాజా॒ వరు॑ణో॒ యాతి॒ మధ్యే॑ సత్యానృ॒తే అ॑వ॒పశ్యం॒ జనా॑నామ్ ।\nమ॒ధు॒శ్చుతః॒ శుచ॑యో॒ యాః పా॑వ॒కాస్తా న॒ ఆప॒శ్శగ్గ్ స్యో॒నా భ॑వంతు ॥\nయాసాం᳚ దే॒వా ది॒వి కృ॒ణ్వంతి॑ భ॒క్షం యా అం॒తరి॑క్షే బహు॒ధా భవం॑తి ।\nయాః పృ॑థి॒వీం పయ॑సోం॒దంతి॑ శు॒క్రాస్తా న॒ ఆప॒శ్శగ్గ్ స్యో॒నా భ॑వంతు ॥\nశి॒వేన॑ మా॒ చక్షు॑షా పశ్యతాపశ్శి॒వయా॑ త॒నువోప॑ స్పృశత॒ త్వచం॑ మే ।\nసర్వాగ్ం॑ అ॒గ్నీగ్ంర॑ప్సు॒షదో॑ హువే వో॒ మయి॒ వర్చో॒ బల॒మోజో॒ నిధ॑త్త ॥',a:'Four verses, four sprinkles on the head.',t:'ఈ మంత్రమునందలి నాలుగు వాక్యములతో నాలుగు సారులు మార్జనము చేసికోవలెను.',f:fg(fx(SPRINKLE,times(4)))}]},
  {t:'పాపవిమోచనం',e:'Releasing sins (aghamarshaṇam)',pg:'26',s:[
-  {m:'ద్రుపదాదివ ముంచతు । ద్రుపదాదివేన్ముముచానః ।\nస్విన్నః స్నాత్వీ మలాదివ ।\nపూతం పవిత్రేణేవాజ్యమ్ ఆపశ్శుంధంతు మైనసః ॥',a:'Hold the right hand in gokarna and pour in water. Charge it with the mantra, bring the hand near the nose, hold the breath, and throw the water away to your LEFT.',t:'కుడిహస్తమును గోకర్ణాకృతిలో బెట్టి ఉద్ధరిణెతో జలములను పోసి, మంత్రముతో అభిమంత్రించి హస్తమును నాసికవద్దకు గొనిపోయి, ఊపిరిని బంధించి ఆ నీటిని ఎడమవైపుకు చల్లుకోవలెను.',
+  {m:'ద్రు॒ప॒దాది॑వ ముంచతు । ద్రు॒ప॒దాది॒వేన్ము॑ముచా॒నః ।\nస్వి॒న్నః స్నా॒త్వీ మలా॑దివ ।\nపూ॒తం ప॒విత్రే॑ణే॒వాజ్య᳚మ్ ఆప॑శ్శుంధంతు॒ మైన॑సః ॥',a:'Hold the right hand in gokarna and pour in water. Charge it with the mantra, bring the hand near the nose, hold the breath, and throw the water away to your LEFT.',t:'కుడిహస్తమును గోకర్ణాకృతిలో బెట్టి ఉద్ధరిణెతో జలములను పోసి, మంత్రముతో అభిమంత్రించి హస్తమును నాసికవద్దకు గొనిపోయి, ఊపిరిని బంధించి ఆ నీటిని ఎడమవైపుకు చల్లుకోవలెను.',
    f:fg({z:'face',R:R({ext:'mrl',tuck:[-5,-31]},[-21,-20],[152,104],98),ov:arrow('M196 120 Q226 130 238 160')+'<text x="246" y="178" text-anchor="end" class="lbl" style="font-size:9px">its left · ఎడమ</text>'})},
   ACH,PRA]},
  {t:'అర్ఘ్యప్రదానం',e:'Offering water to the sun',pg:'27–29',s:[
   {m:V(PURVOKTA+'ప్రాతస్సంధ్యార్ఘ్య ప్రదానం యథాకాలోచిత అర్ఘ్యప్రదానం కరిష్యే ॥',PURVOKTA+'మాధ్యాహ్నిక సంధ్యార్ఘ్యత్రయ ప్రదానం కరిష్యే ॥',PURVOKTA+'సాయం సంధ్యార్ఘ్య ప్రదానం యథాకాలోచిత అర్ఘ్యప్రదానం కరిష్యే ॥'),a:'Say the short sankalpam (laghu sankalpam) and touch the water.',t:'లఘు సంకల్పము చెప్పి, నీటిని తాకవలెను.',f:fg(TOUCHPOT)},
   {m:'ఓం ఓంకారస్య ఇతి మంత్రస్య । బ్రహ్మా ఋషిః । గాయత్రీ ఛందః । పరమాత్మా దేవతా । అర్ఘ్యప్రదానే వినియోగః ॥',a:VINI_A,t:VINI_T,n:'The book prints this viniyoga under the morning arghya (p. 27).',f:vini},
-  {m:V(GAY_FULL.replace('ప్రచోదయాత్ ॥','ప్రచోదయాత్ స్వాహా ॥'),'ఓం హగ్ంసః శుచిషద్వసురంతరిక్షసద్ధోతా వేదిషదతిథిర్దురోణసత్ ।\nనృషద్వరసదృతసద్వ్యోమసదబ్జా గోజా ఋతజా అద్రిజా ఋతం బృహత్ ॥\n\n(2వ, 3వ అర్ఘ్యం:)\n'+GAY,GAY_FULL),
+  {m:V(GAY_FULL.replace('ప్రచో॒దయా᳚త్ ॥','ప్రచో॒దయా᳚త్ స్వాహా ॥'),'ఓం హ॒గ్ం॒సః శు॑చి॒షద్వసు॑రంతరిక్ష॒సద్ధోతా॑ వేది॒షదతి॑థిర్దురోణ॒సత్ ।\nనృ॒షద్వ॑ర॒సదృ॑త॒సద్వ్యో॑మ॒సద॒బ్జా గో॒జా ఋ॑త॒జా అ॑ద్రి॒జా ఋ॒తం బృ॒హత్ ॥\n\n(2వ, 3వ అర్ఘ్యం:)\n'+GAY,GAY_FULL),
    a:V('Stand facing the sun (east). Fill both joined palms with water, lift the right heel slightly, recite, and let the water fall into the plate. Give 3 arghyas.','Stand facing the sun. Give 3 arghyas: the first with the హంసః శుచిషత్ mantra, the next two with Gayatri.','Sit facing the sun (west). Fill both joined palms and give 3 arghyas with Gayatri.'),
    t:'దోసిలి నిండుగ నీటిని గ్రహించి, సూర్యాభిముఖముగ (ప్రాతః, మధ్యాహ్నం నిలబడి; సాయంకాలం కూర్చొని), కుడిమడమను కొంచెము ఎత్తి, మంత్రము పఠించి ఆ నీటిని పళ్ళెరమునందు వదలవలెను.',
    n:V('Late (కాలాతీతం)? First give one extra prāyaśchitta arghya with this same full Gayatri, then the 3 main ones: 4 in all.','If you are late at midday, the book still says 3 arghyas (p. 28).','Late (కాలాతీతం)? First give one extra prāyaśchitta arghya with this same full Gayatri, then the 3 main ones: 4 in all.'),f:AG}]},
  {t:'సజల ప్రదక్షిణం',e:'Turning around with water',pg:'29–30',s:[
-  {m:'ఓం ఉద్యంతమస్తం యంతమాదిత్యమభిధ్యాయన్ కుర్వన్ బ్రాహ్మణో విద్వాన్ సకలం భద్రమశ్నుతే అసావాదిత్యో బ్రహ్మేతి బ్రహ్మైవ సన్ బ్రహ్మాప్యేతి య ఏవం వేద ॥\nఅసావాదిత్యో బ్రహ్మ ॥',a:'Take water in the hand. Recite while turning around in place, clockwise. Then, saying “అసావాదిత్యో బ్రహ్మ”, circle the water clockwise around your head and let it go.',t:'చేతిలోనికి నీటినిగ్రైకొని, మంత్రమును పఠించుచు ప్రదక్షిణమును చేయాలి. తరువాత “అసావాదిత్యో బ్రహ్మ” అనుచు ఆ నీటిని శిరముచుట్టూ ప్రదక్షిణముగ త్రిప్పి విడువవలెను.',f:fg(fx(SPRINKLE,circleHead))},
+  {m:'ఓం ఉ॒ద్యంత॑మస్తం॒ యంత॑మాది॒త్యమ॑భిధ్యా॒యన్ కు॒ర్వన్ బ్రా᳚హ్మ॒ణో వి॒ద్వాన్ స॒కలం॑ భ॒ద్రమ॑శ్నుతే॒ఽసావా॑ది॒త్యో బ్ర॒హ్మేతి॒ బ్రహ్మై॒వ సన్ బ్రహ్మా॒ప్యేతి॒ య ఏ॒వం వేద॑ ॥\nఅ॒సావా॑ది॒త్యో బ్ర॒హ్మ ॥',a:'Take water in the hand. Recite while turning around in place, clockwise. Then, saying “అసావాదిత్యో బ్రహ్మ”, circle the water clockwise around your head and let it go.',t:'చేతిలోనికి నీటినిగ్రైకొని, మంత్రమును పఠించుచు ప్రదక్షిణమును చేయాలి. తరువాత “అసావాదిత్యో బ్రహ్మ” అనుచు ఆ నీటిని శిరముచుట్టూ ప్రదక్షిణముగ త్రిప్పి విడువవలెను.',f:fg(fx(SPRINKLE,circleHead))},
   ACH,PRA]},
  {t:'సంధ్యాంగ తర్పణం',e:'Water offerings to the sandhya devatas',pg:'30–31',s:[
   {m:V('పూర్వోక్త ప్రాతః సంధ్యాంగ తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం గాయత్రీం తర్పయామి ।\nఓం బ్రాహ్మీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥','మాధ్యాహ్నిక తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం సావిత్రీం తర్పయామి ।\nఓం రౌద్రీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥','ఓం సాయం సంధ్యాంగ తర్పణం కరిష్యే ॥\nఓం సంధ్యాం తర్పయామి । ఓం సరస్వతీం తర్పయామి ।\nఓం వైష్ణవీం తర్పయామి । ఓం నిమృజీం తర్పయామి ॥'),
@@ -796,10 +796,10 @@ const J=[
    f:fg({z:'body',R:R({ext:'imrl'},'m',[160,300],178,'imrl'),ov:drops(160,322)+drops(160,340)})},
   ACH]},
  {t:'గాయత్రీ ఆవాహనం',e:'Inviting Gayatri Devi',pg:'31–33',s:[
-  {m:'ఓమిత్యేకాక్షరం బ్రహ్మ । అగ్నిర్దేవతా । బ్రహ్మ ఇత్యార్షమ్ । గాయత్రం ఛందమ్ । పరమాత్మం సరూపమ్ । సాయుజ్యం వినియోగమ్ ॥',a:'Recite with the āvāhana mudra: palms open and joined, drawing them toward you as if inviting the Devi in.',t:'ఆవాహన ముద్రలతో ఈ క్రింది మంత్రములను పఠింపవలెను.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
-  {m:'ఆయాతు వరదా దేవీ అక్షరం బ్రహ్మ సమ్మితమ్ ।\nగాయత్రీం ఛందసాం మాతేదం బ్రహ్మ జుషస్వ మే ।\nయదహ్నాత్కురుతే పాపం తదహ్నాత్ప్రతిముచ్యతే ।\nయద్రాత్రియాత్కురుతే పాపం తద్రాత్రియాత్ప్రతిముచ్యతే ।\nసర్వవర్ణే మహాదేవి సంధ్యావిద్యే సరస్వతి ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
-  {m:'ఓజోఽసి సహోఽసి బలమసి భ్రాజోఽసి దేవానాం ధామనామాసి విశ్వమసి విశ్వాయుః సర్వమసి సర్వాయురభిభూరోమ్ ।\nగాయత్రీమావాహయామి । సావిత్రీమావాహయామి । సరస్వతీమావాహయామి ।\nఛందర్షీనావాహయామి । శ్రియమావాహయామి । బలమావాహయామి ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
-  {m:'గాయత్ర్యా గాయత్రీ ఛందో విశ్వామిత్ర ఋషిః సవితా దేవతా ।\nఅగ్నిర్ముఖమ్ । బ్రహ్మా శిరః । విష్ణుర్హృదయమ్ । రుద్రః శిఖా । పృథివీ యోనిః ।\nప్రాణాపాన వ్యానోదాన సమానా సప్రాణా శ్వేతవర్ణా సాంఖ్యాయన సగోత్రా గాయత్రీ చతుర్విగ్ంశత్యక్షరా త్రిపదా షట్కుక్షిః పంచశీర్షోపనయనే వినియోగః ॥',a:'Say the Gayatri viniyoga.'},
+  {m:'ఓమిత్యేకాక్ష॑రం బ్ర॒హ్మ । అగ్నిర్దేవతా । బ్రహ్మ॑ ఇత్యా॒ర్షమ్ । గాయత్రం ఛందమ్ । పరమాత్మం॑ సరూ॒పమ్ । సాయుజ్యం వి॑నియో॒గమ్ ॥',a:'Recite with the āvāhana mudra: palms open and joined, drawing them toward you as if inviting the Devi in.',t:'ఆవాహన ముద్రలతో ఈ క్రింది మంత్రములను పఠింపవలెను.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'ఓం ఆయా॑తు॒ వర॑దా దే॒వీ॒ అ॒క్షరం॑ బ్రహ్మ॒ సమ్మి॑తమ్ ।\nగా॒య॒త్రీం᳚ ఛంద॑సాం మా॒తేదం బ్ర॑హ్మ జు॒షస్వ॑ మే ।\nయదహ్నా᳚త్కురు॑తే పా॒పం॒ తదహ్నా᳚త్ప్రతి॒ముచ్య॑తే ।\nయద్రాత్రియా᳚త్కురు॑తే పా॒పం॒ తద్రాత్రియా᳚త్ప్రతి॒ముచ్య॑తే ।\nసర్వ॑వ॒ర్ణే మ॑హాదే॒వి॒ సం॒ధ్యావి॑ద్యే స॒రస్వ॑తి ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'ఓజో॑ఽసి॒ సహో॑ఽసి॒ బల॑మసి॒ భ్రాజో॑ఽసి దే॒వానాం॒ ధామ॒నామా॑సి॒ విశ్వ॑మసి వి॒శ్వాయుః॒ సర్వ॑మసి స॒ర్వాయురభిభూరోమ్ ।\nగాయత్రీమావా॑హయా॒మి॒ । సావిత్రీమావా॑హయా॒మి॒ । సరస్వతీమావా॑హయా॒మి॒ ।\nఛందర్షీనావా॑హయా॒మి॒ । శ్రియమావా॑హయా॒మి॒ । బలమావా॑హయా॒మి॒ ॥',a:'Keep the āvāhana mudra.',f:()=>twoHands({ext:'timrl'},'P',arrow('M180 40 L180 90'))},
+  {m:'గాయత్ర్యా గాయత్రీ ఛందో విశ్వామిత్ర ఋషిః సవితా దేవతా ।\nఅగ్నిర్ముఖం బ్రహ్మా శిరో విష్ణుర్హృదయగ్ం రుద్రః శిఖా పృథివీ యోనిః ।\nప్రాణాపాన వ్యానోదాన సమానా సప్రాణా శ్వేతవర్ణా సాంఖ్యాయన సగోత్రా\nగాయత్రీ చతుర్విగ్ంశత్యక్షరా త్రిపదా॑ షట్కు॒క్షిః॒ పంచశీర్షోపనయనే వి॑నియో॒గః॒ ॥',a:'Say the Gayatri viniyoga.'},
   {...PRA,a:'Prāṇāyāmam with the full Gayatri mantra (shown in the timer), then āchamanam on the next screen.'},ACH]},
  {t:'గాయత్రీ జప సంకల్పం',e:'Resolve for the Gayatri japa',pg:'33',s:[
   {...PRA,a:'Say “ఓం భూః … సువరోమ్” in full and do prāṇāyāmam.'},
@@ -808,13 +808,13 @@ const J=[
  {t:'అంగన్యాసం',e:'Touches on the body',pg:'34–35',s:G.map((x,i)=>({...x,f:()=>photo('a',i,x)}))},
  {t:'ధ్యానం',e:'Meditating on Gayatri Devi',pg:'35',s:[
   {m:'ముక్తా విద్రుమ హేమ నీల ధవళచ్ఛాయైర్ముఖైస్త్రీక్షణైః\nయుక్తామిందు నిబద్ధ రత్న మకుటాం తత్త్వార్థ వర్ణాత్మికామ్ ।\nగాయత్రీం వరదాభయాంకుశ కశాః శుభ్రం కపాలం గదాం\nశంఖం చక్రమథారవింద యుగళం హస్తైర్వహంతీం భజే ॥\n\nయో దేవః సవితాఽస్మాకం ధియో ధర్మాది గోచరాః ।\nప్రేరయేత్తస్య యద్భర్గస్తద్వరేణ్యముపాస్మహే ॥',a:'Sit still, close your eyes, and picture Gayatri Devi: five faces in the colours of pearl, coral, gold, blue and white, three eyes each, a crown with the moon, holding the boon and fearless gestures, goad, whip, skull, mace, conch, discus and two lotuses.',f:fg({})}]},
- {t:'చతుర్వింశతి ముద్రలు',e:'The 24 mudras before japa',pg:'36–38',s:[0,6,12,18].map(n=>({wide:1,f:()=>cards(MUP,'p',n,n+6),a:`Mudras ${n+1} to ${n+6}. Show them one after the other.`,t:n?'':'గాయత్రీ ముద్రలను గురువుద్వారా అభ్యసించి, జప ప్రారంభములో 24 ముద్రలను ప్రదర్శింపవలెను.',m:n<18?'':'చతుర్వింశతి ముద్రా వై గాయత్ర్యాం సుప్రతిష్ఠితాః ।\nఇతి ముద్రా న జానాతి గాయత్రీ నిష్ఫలా భవేత్ ॥'}))},
+ {t:'చతుర్వింశతి ముద్రలు',e:'The 24 mudras before japa',pg:'36–38',s:[0,6,12,18].map(n=>({wide:1,f:()=>cards(MUP,'p',n,n+6),a:`Mudras ${n+1} to ${n+6}. Show them one after the other.`,t:n?'':'గాయత్రీ ముద్రలను గురువుద్వారా అభ్యసించి, జప ప్రారంభములో 24 ముద్రలను ప్రదర్శింపవలెను.',m:['సుముఖం సంపుటం చైవ వితతం విస్తృతం తథా ।\nద్విముఖం త్రిముఖం చైవ చతుః పంచముఖం తథా ॥\nషణ్ముఖోఽధోముఖం చైవ వ్యాపకాంజలికం తథా ।\nశకటం యమపాశం చ గ్రథితం సమ్ముఖోన్ముఖమ్ ॥\nప్రలంబం ముష్టికం చైవ మత్స్యః కూర్మో వరాహకమ్ ।\nసింహాక్రాంతం మహాక్రాంతం ముద్గరం పల్లవం తథా ॥','(ద్విముఖం త్రిముఖం చైవ) చతుః పంచముఖం తథా ॥\nషణ్ముఖోఽధోముఖం చైవ వ్యాపకాంజలికం తథా । శకటం …','(శకటం) యమపాశం చ గ్రథితం సమ్ముఖోన్ముఖమ్ ॥\nప్రలంబం ముష్టికం చైవ మత్స్యః …','(మత్స్యః) కూర్మో వరాహకమ్ ।\nసింహాక్రాంతం మహాక్రాంతం ముద్గరం పల్లవం తథా ॥\n\nచతుర్వింశతి ముద్రా వై గాయత్ర్యాం సుప్రతిష్ఠితాః ।\nఇతి ముద్రా న జానాతి గాయత్రీ నిష్ఫలా భవేత్ ॥'][n/6]}))},
  {t:'గాయత్రీ జపం',e:'Gayatri japa',pg:'36, 39',s:[
   {m:GAY,a:V('Stand for the morning japa. Cover the right hand with a cloth and count on the finger segments with the thumb. 108 times, or at least 28.','Sit for the midday japa. Cover the right hand with a cloth and count on the finger segments. 108 times, or at least 28.','Sit for the evening japa. Cover the right hand with a cloth and count on the finger segments. 108 times, or at least 28.'),t:'ప్రాతః కాలమునందు నిలబడియు, మధ్యాహ్న సాయం సంధ్యల యందు కూర్చొనియు జపింపవలెను. ప్రతిదినము 108 లేదా 28 పర్యాయములు.',x:()=>japa()}]},
  {t:'జపానంతరం',e:'After japa: nyāsam again and undoing the seal',pg:'39',s:[
   ACH,PRA,
-  {a:'Say the sankalpam again, then repeat the karanyāsam and anganyāsam exactly as in stages 15 and 16. The last line, digbandha, is replaced by digvimokam on the next screen.',t:'తిరిగి పూర్వము తెలుపబడిన విధముగ సంకల్పములను ఆచరించి, కరన్యాస, అంగన్యాసములను గావించవలెను.',h:NYL},
-  {m:'ఓం భూర్భువస్సువరోమితి దిగ్విమోకః ॥',a:'Undo the lock: hook the middle fingers as in digbandha, then release them and part the hands.',t:'“ఓం భూర్భువస్సువరోమితి దిగ్విమోకః” యని చెప్పుకొని, దిగ్బంధనములను విడిచిపెట్టవలెను.',f:()=>hookFig()},
+  {m:V(PURVOKTA+'ప్రాతః సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'మాధ్యాహ్నిక సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥',PURVOKTA+'సాయం సంధ్యాంగ యథాశక్తి గాయత్రీ మహామంత్ర జపం కరిష్యే ॥'),a:'Say the sankalpam again, then repeat the karanyāsam and anganyāsam exactly as in stages 15 and 16. The last line, digbandha, is replaced by digvimokam on the next screen.',t:'తిరిగి పూర్వము తెలుపబడిన విధముగ సంకల్పములను ఆచరించి, కరన్యాస, అంగన్యాసములను గావించవలెను.',h:NYL},
+  {m:'ఓం భూర్భువ॒స్సువ॒రోమితి దిగ్విమోకః ॥',a:'Undo the lock: hook the middle fingers as in digbandha, then release them and part the hands.',t:'“ఓం భూర్భువస్సువరోమితి దిగ్విమోకః” యని చెప్పుకొని, దిగ్బంధనములను విడిచిపెట్టవలెను.',f:()=>hookFig()},
   {m:'యో దేవః సవితాఽస్మాకం ధియో ధర్మాది గోచరాః ।\nప్రేరయేత్తస్య యద్భర్గస్తద్వరేణ్యముపాస్మహే ॥',a:'Dhyānam once more: sit still and meditate on the light of Savita.',t:'ధ్యానము.',f:fg({})}]},
  {t:'అష్ట ముద్రలు · సమర్పణం',e:'The 8 closing mudras and offering the japa',pg:'39–40',s:[
   {m:'సురభిర్జ్ఞాన చక్రే చ యోనిః కూర్మోఽథ పంకజమ్ ।\nలింగం నిర్యాణ ముద్రా చేత్యష్ట ముద్రాః ప్రకీర్తితాః ॥\n\nఓం తత్సత్ బ్రహ్మార్పణమస్తు ॥',a:'Show the 8 closing mudras. Then take water in the hand and, saying ఓం తత్సత్ బ్రహ్మార్పణమస్తు, let it go into the plate.',t:'అష్టముద్రలను ప్రదర్శించి “ఓం తత్సత్ బ్రహ్మార్పణమస్తు” యని నీటిని చేతిలో పోసికొని, పళ్ళెరములో వదలవలెను.',wide:1,f:()=>cards(MUU,'u',0,8)}]},
@@ -824,29 +824,29 @@ const J=[
   {m:'సకృదుపస్పృశ్య',a:'With water, wipe the left palm with the right palm, and the right palm with the left.',t:'జలముతో ఎడమ అరచేతిని కుడి అరచేతితోను, కుడి అరచేతిని ఎడమ అరచేతితోను తుడుచుకోవలెను.',f:fg(A[2].d)},
   {m:'యత్సవ్యం పాణిమ్',a:'Sprinkle water on the palms in the same way.',t:'నీటిని పైవిధముగనే అరచేతులయందు చల్లుకోవలెను.',f:fg(A[6].d)},
   {m:'పాదమ్',a:'With the right hand, sprinkle water on the right and left feet.',t:'కుడిచేతితో నీటిని కుడి, ఎడమపాదములపై చల్లుకోవలెను.',f:fg(A[7].d)},
-  {m:'ప్రోక్షిత శిరః',a:'Pour water into the right hand and sprinkle it on the head.',t:'జలమును కుడిచేతిలో పోసికొని, శిరము మీద ప్రోక్షించుకోవలెను.',f:fg(A[8].d)},
+  {m:'ప్రోక్షతి శిరః',a:'Pour water into the right hand and sprinkle it on the head.',t:'జలమును కుడిచేతిలో పోసికొని, శిరము మీద ప్రోక్షించుకోవలెను.',f:fg(A[8].d)},
   {m:'చక్షుషీ',a:'Sprinkle water on the right and left eyes.',t:'కుడి, ఎడమ నేత్రములమీద జలమును ప్రోక్షించుకోవలెను.',f:fg({...A[12].d,ring:['eyeR','eyeL']})},
   {m:'నాసికే',a:'Sprinkle water on the right and left sides of the nose.',t:'నాసికమీద కుడిప్రక్క ఎడమప్రక్క జలమును ప్రోక్షించుకోవలెను.',f:fg(A[10].d)},
   {m:'శ్రోత్రే',a:'Sprinkle water on the right and left ears.',t:'కుడి, ఎడమచెవులమీద జలమును ప్రోక్షించుకోవలెను.',f:fg({...A[14].d,ring:['earR','earL']})},
   {m:'హృదయమాలభ్య',a:'Sprinkle water on the heart. Then stand up and face the sun.',t:'హృదయము మీద జలమును ప్రోక్షించుకోవలెను. (పిమ్మట లేచి, సూర్యభగవానుని కెదురుగ నిలబడి, సూర్యోపస్థాన మంత్రములను పఠింపవలెను.)',f:fg(A[16].d)}]},
  {t:'సూర్యోపస్థానం',e:'Praising the sun, standing',pg:'42–44',s:[
-  {m:V('ఓం మిత్రస్య చర్షణీధృతః శ్రవో దేవస్య సానసిమ్ । సత్యం చిత్రశ్రవస్తమమ్ ॥\nమిత్రో జనాన్ యాతయతి ప్రజానన్ మిత్రో దాధార పృథివీముత ద్యామ్ ।\nమిత్రః కృష్టీరనిమిషాఽభిచష్టే సత్యాయ హవ్యం ఘృతవద్విధేమ ॥\nప్ర స మిత్ర మర్తో అస్తు ప్రయస్వాన్ యస్త ఆదిత్య శిక్షతి వ్రతేన ।\nన హన్యతే న జీయతే త్వోతో నైనమగ్ంహో అశ్నోత్యంతితో న దూరాత్ ॥',
-   'ఓం ఆ సత్యేన రజసా వర్తమానో నివేశయన్నమృతం మర్త్యం చ ।\nహిరణ్యయేన సవితా రథేనాఽఽదేవో యాతి భువనా విపశ్యన్ ॥\nఉద్వయం తమసస్పరి పశ్యంతో జ్యోతిరుత్తరమ్ ।\nదేవం దేవత్రా సూర్యమగన్మ జ్యోతిరుత్తమమ్ ॥\nఉదుత్యం జాతవేదసం దేవం వహంతి కేతవః । దృశే విశ్వాయ సూర్యమ్ ॥\nచిత్రం దేవానాముదగాదనీకం చక్షుర్మిత్రస్య వరుణస్యాగ్నేః ।\nఆప్రా ద్యావాపృథివీ అంతరిక్షగ్ం సూర్య ఆత్మా జగతస్తస్థుషశ్చ ॥\nతచ్చక్షుర్దేవహితం పురస్తాచ్ఛుక్రముచ్చరత్ ।\nపశ్యేమ శరదశ్శతం జీవేమ శరదశ్శతం నందామ శరదశ్శతం మోదామ శరదశ్శతం\nభవామ శరదశ్శతగ్ం శృణవామ శరదశ్శతం ప్రబ్రవామ శరదశ్శతమజీతాస్స్యామ శరదశ్శతం\nజ్యోక్చ సూర్యం దృశే ॥\nయ ఉదగాన్మహతోఽర్ణవాద్విభ్రాజమానస్సరిరస్య మధ్యాత్\nస మా వృషభో లోహితాక్షస్సూర్యో విపశ్చిన్మనసా పునాతు ॥',
-   'ఓం ఇమం మే వరుణ శ్రుధీ హవమద్యా చ మృడయ । త్వామవస్యురాచకే ॥\nతత్త్వా యామి బ్రహ్మణా వందమానస్తదాశాస్తే యజమానో హవిర్భిః ।\nఅహేడమానో వరుణేహ బోధ్యురుశగ్ంస మా న ఆయుః ప్రమోషీః ॥\nయచ్చిద్ధి తే విశో యథా ప్రదేవ వరుణ వ్రతమ్ । మినీమసి ద్యవిద్యవి ॥\nయత్కించేదం వరుణ దైవ్యే జనేఽభిద్రోహం మనుష్యాశ్చరామసి ।\nఅచిత్తీ యత్తవ ధర్మా యుయోపిమ మా నస్తస్మాదేనసో దేవ రీరిషః ॥\nకితవాసో యద్రిరిపుర్న దీవి యద్వా ఘా సత్యముత యన్న విద్మ ।\nసర్వా తా విష్య శిథిరేవ దేవాథా తే స్యామ వరుణ ప్రియాసః ॥'),
+  {m:V('ఓం మి॒త్రస్య॑ చర్షణీ॒ధృతః॒ శ్రవో॑ దే॒వస్య॑ సాన॒సిమ్ । స॒త్యం చి॒త్రశ్ర॑వస్తమమ్ ॥\nమి॒త్రో జనాన్॑ యాతయతి ప్రజా॒నన్ మి॒త్రో దా॑ధార పృథి॒వీము॒త ద్యామ్ ।\nమి॒త్రః కృ॒ష్టీరని॑మిషా॒ఽభిచ॑ష్టే స॒త్యాయ॑ హ॒వ్యం ఘృ॒తవ॑ద్విధేమ ॥\nప్ర స మి॑త్ర॒ మర్తో॑ అస్తు॒ ప్రయ॑స్వా॒న్ యస్త॑ ఆదిత్య॒ శిక్ష॑తి వ్ర॒తేన॑ ।\nన హ॑న్యతే॒ న జీ॑యతే॒ త్వోతో॒ నైన॒మగ్ంహో॑ అశ్నో॒త్యంతి॑తో॒ న దూ॒రాత్ ॥',
+   'ఓం ఆ స॒త్యేన॒ రజ॑సా॒ వర్త॑మానో నివే॒శయ॑న్న॒మృతం॒ మర్త్యం॑ చ ।\nహి॒ర॒ణ్యయే॑న సవి॒తా రథే॒నాఽఽదే॒వో యా॑తి॒ భువ॑నా వి॒పశ్యన్॑ ॥\nఉద్వ॒యం తమ॑స॒స్పరి॒ పశ్యం॑తో॒ జ్యోతి॒రుత్త॑రమ్ ।\nదే॒వం దే॑వ॒త్రా సూర్య॒మగ॑న్మ॒ జ్యోతి॑రుత్త॒మమ్ ॥\nఉదు॒త్యం జా॒తవే॑దసం దే॒వం వ॑హంతి కే॒తవః॑ । దృ॒శే విశ్వా॑య॒ సూర్య᳚మ్ ॥\nచి॒త్రం దే॒వానా॒ముద॑గా॒దనీ॑కం॒ చక్షు॑ర్మి॒త్రస్య॒ వరు॑ణస్యా॒గ్నేః ।\nఆప్రా॒ ద్యావా॑పృథి॒వీ అం॒తరి॑క్ష॒గ్ం॒ సూర్య॑ ఆ॒త్మా జగ॑తస్త॒స్థుష॑శ్చ ॥\nతచ్చక్షు॑ర్దే॒వహి॑తం పు॒రస్తా᳚చ్ఛు॒క్రము॒చ్చర॑త్ ।\nపశ్యే॑మ శ॒రద॑శ్శ॒తం జీవే॑మ శ॒రద॑శ్శ॒తం నందా॑మ శ॒రద॑శ్శ॒తం మోదా॑మ శ॒రద॑శ్శ॒తం\nభవా॑మ శ॒రద॑శ్శ॒తగ్ం శృ॒ణవా॑మ శ॒రద॑శ్శ॒తం ప్రబ్ర॑వామ శ॒రద॑శ్శ॒తమజీ॑తాస్స్యామ శ॒రద॑శ్శ॒తం\nజ్యోక్చ॒ సూర్యం॑ దృ॒శే ॥\nయ ఉద॑గాన్మహ॒తోఽర్ణవా᳚ద్వి॒భ్రాజ॑మానస్సరి॒రస్య॒ మధ్యా॒త్\nస మా॑ వృష॒భో లో॑హితా॒క్షస్సూర్యో॑ విప॒శ్చిన్మన॑సా పునాతు ॥',
+   'ఓం ఇ॒మం మే॑ వరుణ శ్రుధీ॒ హవ॑మ॒ద్యా చ॑ మృడయ । త్వామ॑వ॒స్యురాచ॑కే ॥\nతత్త్వా॑ యామి॒ బ్రహ్మ॑ణా॒ వంద॑మాన॒స్తదాశా᳚స్తే॒ యజ॑మానో హ॒విర్భిః॑ ।\nఅహే॑డమానో వరుణే॒హ బో॒ధ్యురు॑శగ్ంస॒ మా న॒ ఆయుః॒ ప్రమో॑షీః ॥\nయచ్చి॒ద్ధి తే॒ విశో॑ యథా॒ ప్రదే॑వ వరుణ వ్ర॒తమ్ । మి॒నీ॒మసి॒ ద్యవి॑ద్యవి ॥\nయత్కించే॒దం వ॑రుణ॒ దైవ్యే॒ జనే॑ఽభిద్రో॒హం మ॑ను॒ష్యా᳚శ్చరా॑మసి ।\nఅచి॑త్తీ॒ యత్తవ॒ ధర్మా॑ యుయోపి॒మ మా న॒స్తస్మా॒దేన॑సో దేవ రీరిషః ॥\nకి॒త॒వాసో॒ యద్రి॑రి॒పుర్న దీ॒వి యద్వా॑ ఘా స॒త్యము॒త యన్న వి॒ద్మ ।\nసర్వా॒ తా విష్య॑ శిథి॒రేవ॑ దే॒వాథా॑ తే స్యామ వరుణ ప్రి॒యాసః॑ ॥'),
    a:V('Stand facing the sun (east) with palms joined and recite.','Stand facing the sun with palms joined and recite.','Stand facing west with palms joined and recite.'),t:'సూర్యభగవానుని కెదురుగ నిలబడి, సూర్యోపస్థాన మంత్రములను పఠింపవలెను.',f:namaskarFig}]},
- {t:'దిగ్దేవతా నమస్కారం',e:'Bowing to the directions',pg:'45–46',s:DIGS.map(([w,lab,k],i)=>({m:`${w} దిశే యాశ్చ దేవతా ఏతస్యాం ప్రతివసంత్యేతాభ్యశ్చ నమః ॥`,a:`${k===4?'Look up to the sky':k===5?'Bow down to the earth':k===6?'Bow to all eight directions':'Turn to face '+lab.split(' · ')[1]+' and bow'}.${i===0?' Go round clockwise, one direction at each line.':''}`,t:`${lab.split(' · ')[0]} వైపు తిరిగి నమస్కరించవలెను.${i===0?' (మంత్రములను పఠించుచు ఆ యా దిశలకు తిరిగి, ప్రదక్షిణముగా నమస్కరించవలెను.)':''}`,f:()=>compass(k)}))},
+ {t:'దిగ్దేవతా నమస్కారం',e:'Bowing to the directions',pg:'45–46',s:DIGS.map(([w,lab,k],i)=>({m:`${w} ది॒శే యాశ్చ॑ దే॒వతా॑ ఏ॒తస్యాం॒ ప్రతి॑వసంత్యే॒తాభ్య॑శ్చ॒ నమః॑ ॥`,a:`${k===4?'Look up to the sky':k===5?'Bow down to the earth':k===6?'Bow to all eight directions':'Turn to face '+lab.split(' · ')[1]+' and bow'}.${i===0?' Go round clockwise, one direction at each line.':''}`,t:`${lab.split(' · ')[0]} వైపు తిరిగి నమస్కరించవలెను.${i===0?' (మంత్రములను పఠించుచు ఆ యా దిశలకు తిరిగి, ప్రదక్షిణముగా నమస్కరించవలెను.)':''}`,n:k===5?'The book prints “నమః ధరాయై” here; this is the standard Vedic reading, నమోఽధరాయై (the direction below).':'',f:()=>compass(k)}))},
  {t:'మునులకు నమస్కారం',e:'Bowing to the sages',pg:'46',s:[
-  {m:'నమో గంగా యమునయోర్మధ్యే యే వసంతి తే మే ప్రసన్నాత్మానశ్చిరంజీవితం వర్ధయంతి ।\nనమో గంగా యమునయోర్మునిభ్యశ్చ నమో గంగా యమునయోర్మునిభ్యశ్చ నమః ॥',a:'Bow with joined palms.',f:namaskarFig}]},
+  {m:'నమో గంగాయమునయోర్మధ్యే యే॑ వసం॒తి॒ తే మే ప్రసన్నాత్మానశ్చిరంజీవితం వ॑ర్ధయం॒తి॒ ।\nనమో గంగాయమునయోర్ముని॑భ్యశ్చ॒ నమో॒\nనమో గంగాయమునయోర్ముని॑భ్యశ్చ॒ నమః ॥',n:'The book prints “నమో” once between the two lines; the standard text says it twice, as here.',a:'Bow with joined palms.',f:namaskarFig}]},
  {t:'సంధ్యాదేవతా నమస్కారం',e:'Bowing to the sandhya devatas',pg:'46–47',s:[
-  {m:'సంధ్యాయై నమః । సావిత్ర్యై నమః । గాయత్ర్యై నమః । సరస్వత్యై నమః ।\nసర్వాభ్యో దేవతాభ్యో నమః । దేవేభ్యో నమః । ఋషిభ్యో నమః । మునిభ్యో నమః ।\nగురుభ్యో నమః । పితృభ్యో నమః ।\nకామోఽకార్షీన్నమో నమః । మన్యురకార్షీన్నమో నమః ।\nపృథివ్యాపస్తేజో వాయురాకాశాత్ । ఓం నమో భగవతే వాసుదేవాయ ॥\nయాగ్ం సదా సర్వభూతాని చరాణి స్థావరాణి చ ।\nసాయం ప్రాతర్నమస్యంతి సా మా సంధ్యాఽభిరక్షతు ॥',a:'Bow with joined palms.',f:namaskarFig}]},
+  {m:'సంధ్యా॑యై॒ నమః॑ । సావి॑త్ర్యై॒ నమః॑ । గాయ॑త్ర్యై॒ నమః॑ । సర॑స్వత్యై॒ నమః॑ ।\nసర్వా᳚భ్యో దే॒వతా᳚భ్యో॒ నమః॑ । దే॒వేభ్యో॒ నమః॑ । ఋషి॑భ్యో॒ నమః॑ । ముని॑భ్యో॒ నమః॑ ।\nగురు॑భ్యో॒ నమః॑ । పితృ॑భ్యో॒ నమః॑ ।\nకామోఽకార్షీ᳚న్నమో॒ నమః । మన్యురకార్షీ᳚న్నమో॒ నమః ।\nపృథివ్యాపస్తేజో వాయు॑రాకా॒శాత్ । ఓం నమో భగవతే వాసు॑దేవా॒య ॥\nయాగ్ం సదా॑ సర్వభూతా॒ని॒ చ॒రాణి॑ స్థావ॒రాణి॑ చ ।\nసా॒యం॒ ప్రా॒తర్న॑మస్యం॒తి॒ సా॒ మా॒ సంధ్యా॑ఽభి॒రక్ష॑తు ॥',a:'Bow with joined palms.',f:namaskarFig}]},
  {t:'హరిహర స్మరణం',e:'Remembering Shiva and Vishnu as one',pg:'47',s:[
   {m:'శివాయ విష్ణురూపాయ శివరూపాయ విష్ణవే ।\nశివస్య హృదయం విష్ణుః విష్ణోశ్చ హృదయగ్ం శివః ॥\nయథా శివమయో విష్ణుః ఏవం విష్ణుమయః శివః ।\nయథాఽంతరం న పశ్యామి తథా మే స్వస్తిరాయుషి ॥\nనమో బ్రహ్మణ్యదేవాయ గోబ్రాహ్మణ హితాయ చ ।\nజగద్ధితాయ కృష్ణాయ గోవిందాయ నమో నమః ॥',a:'Recite with joined palms.',f:namaskarFig}]},
  {t:'గాయత్రీ ఉద్వాసనం',e:'Bidding farewell to Gayatri Devi',pg:'47–48',s:[
-  {m:'ఉత్తమే శిఖరే జాతే భూమ్యాం పర్వతమూర్ధని ।\nబ్రాహ్మణేభ్యోఽభ్యనుజ్ఞాతా గచ్ఛ దేవి యథాసుఖమ్ ॥\nస్తుతో మయా వరదా వేదమాతా ప్రచోదయంతీ పవనే ద్విజాతా ।\nఆయుః పృథివ్యాం ద్రవిణం బ్రహ్మవర్చసం మహ్యం దత్త్వా ప్రజాతుం బ్రహ్మలోకమ్ ॥',a:'Recite with joined palms, bidding the Devi farewell.',f:namaskarFig}]},
+  {m:'ఉ॒త్తమే॑ శిఖ॑రే జా॒తే॒ భూ॒మ్యాం ప॑ర్వత॒మూర్ధ॑ని ।\nబ్రా॒హ్మణే᳚భ్యోఽభ్య॑నుజ్ఞా॒తా॒ గ॒చ్ఛ దే॑వి య॒థాసు॑ఖమ్ ॥\nస్తుతో మయా వరదా వే॑దమా॒తా॒ ప్రచోదయంతీ పవనే᳚ ద్విజా॒తా ।\nఆయుః పృథివ్యాం ద్రవిణం బ్ర॑హ్మవ॒ర్చ॒సం॒ మహ్యం దత్త్వా ప్రజాతుం బ్ర॑హ్మలో॒కమ్ ॥',a:'Recite with joined palms, bidding the Devi farewell.',f:namaskarFig}]},
  {t:'నారాయణ నమస్కారం',e:'Bowing to Narayana',pg:'48',s:[
   {m:'నమోఽస్త్వనంతాయ సహస్రమూర్తయే సహస్రపాదాక్షి శిరోరుబాహవే ।\nసహస్రనామ్నే పురుషాయ శాశ్వతే సహస్రకోటి యుగధారిణే నమః ॥',a:'Bow with joined palms.',f:namaskarFig}]},
  {t:'భూమ్యాకాశ వందనం',e:'Bowing to the earth and the sky',pg:'48',s:[
-  {m:'ఇదం ద్యావాపృథివీ సత్యమస్తు । పితర్మాతర్యదిహోపబ్రువే వామ్ ।\nభూతం దేవానామవమే అవోభిః । విద్యామేషం వృజినం జీరదానుమ్ ॥',a:'Bow to the earth and the sky.',n:'The book gives only the mantra. Many touch the ground, then raise the joined palms to the sky. Follow your family’s way.',f:()=>compass(5)}]},
+  {m:'ఇ॒దం ద్యా॑వాపృథి॒వీ స॒త్యమ॑స్తు । పిత॒ర్మాత॒ర్యది॒హోప॑బ్రు॒వే వా᳚మ్ ।\nభూ॒తం దే॒వానా॑మవ॒మే అవో॑భిః । వి॒ద్యామే॒షం వృ॒జినం॑ జీ॒రదా॑నుమ్ ॥',a:'Bow to the earth and the sky.',n:'The book gives only the mantra. Many touch the ground, then raise the joined palms to the sky. Follow your family’s way.',f:()=>compass(5)}]},
  {t:'వాసుదేవ స్మరణం',e:'Remembering Vasudeva',pg:'48',s:[
   {m:'ఆకాశాత్పతితం తోయం యథా గచ్ఛతి సాగరమ్ ।\nసర్వదేవ నమస్కారః కేశవం ప్రతిగచ్ఛతి ॥\nసర్వవేదేషు యత్పుణ్యం సర్వతీర్థేషు యత్ఫలమ్ ।\nతత్ఫలం పురుష ఆప్నోతి స్తుత్వా దేవం జనార్దనమ్ ॥ స్తుత్వా దేవం జనార్దనం ఓం నమ ఇతి ॥\nవాసనాద్వాసుదేవస్య వాసితం తే జగత్త్రయమ్ ।\nసర్వభూత నివాసోఽసి వాసుదేవ నమోఽస్తు తే ॥ శ్రీ వాసుదేవ నమోఽస్తు తే ఓం నమ ఇతి ॥',a:'Recite with joined palms.',f:namaskarFig}]},
  {t:'అభివాదం',e:'Introducing yourself with your lineage',pg:'49',s:[{x:abhivadana}]},
@@ -865,8 +865,8 @@ function abhivadana(){
  <style>.f2{display:grid;gap:4px;margin:0 0 10px}.f2 label{font-size:14px;color:var(--mut)}.f2 input{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}</style>
  ${[['pravara','ప్రవర','ఉదా: ఆంగీరస బార్హస్పత్య భారద్వాజ త్రయార్షేయ'],['gotra','గోత్రం','ఉదా: భారద్వాజ'],['sutra','సూత్రం','ఉదా: ఆపస్తంబ'],['shakha','శాఖ','ఉదా: కృష్ణయజుశ్శాఖ'],['name','నామధేయం','ఉదా: … శర్మ']].map(([k,l,p])=>`<div class="f2"><label for="ab_${k}">${l}</label><input id="ab_${k}" data-k="${k}" value="${v(k)}" placeholder="${p}"></div>`).join('')}
  </details></div></div>`;
- const draw=()=>{const g=(k,ph)=>sk[k]&&sk[k].trim()?`<mark style="background:none;color:var(--red)">${esc(sk[k].trim())}</mark>`:`<span class="small">${ph}</span>`;
-  document.getElementById('abt').innerHTML=`చతుస్సాగర పర్యంతం గోబ్రాహ్మణేభ్యః శుభం భవతు ।\n${g('pravara','(ప్రవర)')} ప్రవరాన్విత ${g('gotra','(గోత్ర)')} గోత్రః ${g('sutra','(సూత్ర)')} సూత్రః ${g('shakha','(శాఖ)')} అధ్యాయీ ${g('name','(నామ)')} శర్మా అహం భో అభివాదయే ॥`};
+ const draw=()=>{const g=(k,ph,f=x=>x,z='')=>{const t=(sk[k]||'').trim();return t?`<mark style="background:none;color:var(--red)">${esc(f(t))}</mark>`:`<span class="small">${ph}</span>${z}`};
+  document.getElementById('abt').innerHTML=`చతుస్సాగర పర్యంతం గోబ్రాహ్మణేభ్యః శుభం భవతు ।\n${g('pravara','(ప్రవర)')} ప్రవరాన్విత ${g('gotra','(గోత్ర)')} గోత్రః ${g('sutra','(సూత్ర)')} సూత్రః ${g('shakha','(వేద)',v=>/శాఖ$/.test(v)?v+'ాధ్యాయీ':v+' శాఖాధ్యాయీ',' శాఖాధ్యాయీ')} ${g('name','(నామ)',v=>/శర్మ$/.test(v)?v+'ా':/శర్మా$/.test(v)?v:v+' శర్మా',' శర్మా')} అహం భో అభివాదయే ॥`};
  draw();view.querySelectorAll('input[data-k]').forEach(i=>i.oninput=()=>{sk[i.dataset.k]=i.value;skSave();draw()});
 }
 
@@ -886,6 +886,8 @@ function renderSide(){
  side.innerHTML=`<div class="close"><b>అన్ని దశలు · All stages</b><button id="sclose">✕ Close</button></div><ol>${J.map((g,gi)=>{const first=SCR.findIndex(x=>x.g===gi),tv=g.s.some(hasV);
   return `<li><button class="st${gi<cur?' done':''}" data-go="${first}" aria-current="${gi===cur}"><b>${gi+1}</b><span>${g.t}<small>${g.e}</small></span>${tv?`<span class="tk" title="Changes with the time of day">${TMI[st.time]}</span>`:''}</button></li>`}).join('')}</ol>`;
 }
+let size=1;const setSize=n=>{size=n;document.documentElement.style.setProperty('--ms',[1,1.2,1.45][n-1]);try{localStorage.setItem('ms',n)}catch(e){}};
+try{setSize(+localStorage.getItem('ms')||1)}catch(e){}
 function renderSeg(){$('#seg').innerHTML=TM.map((t,i)=>`<button data-time="${i}" aria-pressed="${st.time===i}">${TMI[i]} ${t}</button>`).join('')}
 
 function render(){
@@ -896,14 +898,14 @@ function render(){
  const S=SCR[st.i],G=J[S.g],s=S.s,n=G.s.length;
  renderSide();const cs=side.querySelector('[aria-current=true]');side.scrollTop=cs.offsetTop-side.clientHeight/2;
  $('#barf').style.width=((st.i+1)/SCR.length*100)+'%';
- const m=rv(s.m),fig=s.f?s.f():'';
- const txt=`${m?`<div class="mantra${m.length>60?' long':''}">${m}</div>`:''}${s.a?`<p class="act">${rv(s.a)}</p>`:''}${s.t?`<p class="te">${rv(s.t)}</p>`:''}${s.n?`<p class="note">${rv(s.n)}</p>`:''}${s.h?s.h():''}
+ const m0=rv(s.m)||'',long=m0.length>60,m=s.a===VINI_A?m0.replace(/ఋషిః/,'ఋషిః <i>శిరస్సు</i>').replace(/ఛందః/,'ఛందః <i>నోరు</i>').replace(/దేవతా(?= ।)|ర్దేవతా(?= ।)/,x=>x+' <i>హృదయం</i>').replace(/వినియోగః/,'వినియోగః <i>ఆపాదమస్తకం</i>'):m0,fig=s.f?s.f():'';
+ const txt=`${m?`<div class="mantra${long?' long':''}">${m.replace(/ (?=[।॥])/g,'\u00a0')}</div>${/[॒॑᳚]/.test(m)?'<p class="small key">స్వరాలు: ◌॒ తగ్గించి · ◌॑ పెంచి · ◌᳚ పెంచి, సాగదీసి</p>':''}`:''}${s.a?`<p class="act">${rv(s.a)}</p>`:''}${s.t?`<p class="te">${rv(s.t)}</p>`:''}${s.n?`<p class="note">${rv(s.n)}</p>`:''}${s.h?s.h():''}
   ${s.end?`<div class="fin"><div class="big">సంధ్యావందనం సమాప్తమ్</div><p class="small">Sandhyavandanam is complete. 🙏</p></div>`:''}`;
  main.innerHTML=`<div class="kick"><span>దశ ${S.g+1} / ${J.length} · Stage ${S.g+1} of ${J.length}</span><span class="pg">పుస్తకం పేజీ ${rv(S.p)}</span></div>
  <h2 class="sth">${G.t}<small>${G.e}</small></h2>
  ${hasV(s)?`<span class="tpill">${TMI[st.time]} ${TM[st.time]} సంధ్య · this part changes with the time of day</span>`:''}
  ${n>1?`<div class="dots">${G.s.map((_,k)=>`<i class="${k===S.k?'on':k<S.k?'past':''}"></i>`).join('')}<span>${S.k+1} / ${n}</span></div>`:'<div style="height:10px"></div>'}
- ${s.x?`${txt.trim()?`<div class="panel" style="margin-bottom:16px">${txt}</div>`:''}<div id="host"></div>`:fig&&s.wide?`<div class="stage" style="position:static;margin-bottom:16px">${fig}</div><div class="panel">${txt}</div>`:fig?`<div class="grid"><div class="stage">${fig}</div><div class="panel">${txt}</div></div>`:`<div class="panel">${txt}</div>`}`;
+ ${s.x?`${txt.trim()?`<div class="panel" style="margin-bottom:16px">${txt}</div>`:''}<div id="host"></div>`:fig&&s.wide?`<div class="panel" style="margin-bottom:16px">${txt}</div><div class="stage" style="position:static">${fig}</div>`:fig?`<div class="grid${long?' read':''}"><div class="stage">${fig}</div><div class="panel">${txt}</div></div>`:`<div class="panel">${txt}</div>`}`;
  if(s.x){view=$('#host');s.x()}
  $('#prev').disabled=st.i===0;
  const nx=SCR[st.i+1];$('#next').innerHTML=nx?(nx.g!==S.g?`తరువాత →<small>${J[nx.g].t}</small>`:'తరువాత →<small>Next</small>'):'✓ పూర్తి<small>Done</small>';
@@ -912,9 +914,10 @@ function render(){
 function go(i){i=Math.max(0,Math.min(SCR.length-1,i));if(i===st.i&&st.mode==='j')return;st.i=i;st.mode='j';side.classList.remove('open');render();scrollTo({top:0,behavior:'auto'})}
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-go],[data-time],#prev,#next,#listb,#sclose,#bookb,[data-back]');if(!t)return;
+ const t=e.target.closest('[data-go],[data-time],#sizeb,#prev,#next,#listb,#sclose,#bookb,[data-back]');if(!t)return;
  if(t.id==='prev')go(st.i-1);else if(t.id==='next')go(st.i+1);
  else if(t.id==='listb'){side.classList.add('open');side.querySelector('[aria-current=true]')?.scrollIntoView({block:'center'})}
+ else if(t.id==='sizeb')setSize(size%3+1);
  else if(t.id==='sclose')side.classList.remove('open');
  else if(t.id==='bookb'){st.mode=st.mode==='book'?'j':'book';render();scrollTo({top:0})}
  else if(t.dataset.back){st.mode='j';render()}
