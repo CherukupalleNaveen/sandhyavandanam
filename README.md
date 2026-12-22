@@ -1,6 +1,6 @@
 # సంధ్యావందనం — సంకల్పం
 
-A static web app that walks through the whole sandhyavandanam as a journey (33 stages, book pp. 16–49), with morning, midday and evening versions, illustrated hand actions, one picture per mudra (traced from the book), a Telugu panchangam (amanta, Lahiri) and an auto-filled sankalpam.
+A static web app that walks through the whole sandhyavandanam as a journey (33 stages, book pp. 16–49), with morning, midday and evening versions, illustrated hand actions, a photo for each mudra, a Telugu panchangam (amanta, Lahiri) and an auto-filled sankalpam.
 No server or build step: just these files.
 
 ## Host on GitHub Pages
@@ -28,3 +28,7 @@ If you add the file to this repository as `book.pdf`, it opens automatically for
 ## Updating
 
 Replace `index.html` and change `VERSION` in `sw.js` (e.g. `sandhya-v2`) so installed copies pick up the new version.
+
+## Credits
+
+Mudra photos and linked videos: Sanathana Bhakthi (https://www.youtube.com/@saismartha111), used with permission.
